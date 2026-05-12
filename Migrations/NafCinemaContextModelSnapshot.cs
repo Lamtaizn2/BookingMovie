@@ -22,30 +22,6 @@ namespace nafCine.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("nafCine.Models.BookedSeat", b =>
-                {
-                    b.Property<int>("BookedSeatId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookedSeatId"));
-
-                    b.Property<int>("BookingId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SeatId")
-                        .HasColumnType("int");
-
-                    b.HasKey("BookedSeatId")
-                        .HasName("PK__BookedSe__7508A7384376F859");
-
-                    b.HasIndex("BookingId");
-
-                    b.HasIndex("SeatId");
-
-                    b.ToTable("BookedSeats");
-                });
-
             modelBuilder.Entity("nafCine.Models.Booking", b =>
                 {
                     b.Property<int>("BookingId")
@@ -54,28 +30,101 @@ namespace nafCine.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingId"));
 
-                    b.Property<DateTime>("BookingDate")
+                    b.Property<DateTime?>("BookingDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime")
+                        .HasColumnType("datetime2")
                         .HasDefaultValueSql("(getdate())");
+
+                    b.Property<string>("BookingStatus")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Đã đặt");
+
+                    b.Property<string>("BookingType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerPhone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ShowtimeId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalAmount")
-                        .HasColumnType("decimal(10, 2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    b.HasKey("BookingId")
-                        .HasName("PK__Bookings__73951AED27801F8A");
+                    b.HasKey("BookingId");
 
                     b.HasIndex("ShowtimeId");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("Bookings");
+                });
+
+            modelBuilder.Entity("nafCine.Models.BookingCombo", b =>
+                {
+                    b.Property<int>("BookingComboId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingComboId"));
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ComboId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("BookingComboId");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("ComboId");
+
+                    b.ToTable("BookingCombo");
+                });
+
+            modelBuilder.Entity("nafCine.Models.BookingSeat", b =>
+                {
+                    b.Property<int>("BookingSeatId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingSeatId"));
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<int>("SeatId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BookingSeatId");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("SeatId");
+
+                    b.ToTable("BookingSeats");
                 });
 
             modelBuilder.Entity("nafCine.Models.Cinema", b =>
@@ -87,26 +136,73 @@ namespace nafCine.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CinemaId"));
 
                     b.Property<string>("Address")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("CinemaName")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("ContactInfo")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("District")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("Latitude")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("Longitude")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("MapLocation")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.HasKey("CinemaId")
-                        .HasName("PK__Cinemas__59C92646252328B8");
+                    b.HasKey("CinemaId");
 
                     b.ToTable("Cinemas");
+                });
+
+            modelBuilder.Entity("nafCine.Models.Combo", b =>
+                {
+                    b.Property<int>("ComboId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ComboId"));
+
+                    b.Property<string>("ComboName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("ComboId");
+
+                    b.ToTable("Combo");
                 });
 
             modelBuilder.Entity("nafCine.Models.Movie", b =>
@@ -118,21 +214,21 @@ namespace nafCine.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MovieId"));
 
                     b.Property<string>("Actors")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("AgeRating")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Director")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.Property<int?>("Duration")
+                    b.Property<int>("Duration")
                         .HasColumnType("int");
 
                     b.Property<string>("Genre")
@@ -140,54 +236,91 @@ namespace nafCine.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("PosterImageUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
-                        .HasColumnName("PosterImageURL");
-
-                    b.Property<DateOnly?>("ReleaseDate")
-                        .HasColumnType("date");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<string>("TrailerUrl")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
-                        .HasColumnName("TrailerURL");
+                    b.Property<string>("PosterUrl")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.HasKey("MovieId")
-                        .HasName("PK__Movies__4BD2941A0A82F47D");
+                    b.Property<DateTime?>("ReleaseDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Đang chiếu");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TrailerUrl")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.HasKey("MovieId");
 
                     b.ToTable("Movies");
                 });
 
-            modelBuilder.Entity("nafCine.Models.Screen", b =>
+            modelBuilder.Entity("nafCine.Models.Payment", b =>
                 {
-                    b.Property<int>("ScreenId")
+                    b.Property<int>("PaymentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ScreenId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PaymentId"));
 
-                    b.Property<int?>("CinemaId")
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PaymentMethod")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PaymentStatus")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Chưa thanh toán");
+
+                    b.HasKey("PaymentId");
+
+                    b.HasIndex("BookingId");
+
+                    b.ToTable("Payments");
+                });
+
+            modelBuilder.Entity("nafCine.Models.Room", b =>
+                {
+                    b.Property<int>("RoomId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RoomId"));
+
+                    b.Property<int>("CinemaId")
                         .HasColumnType("int");
 
                     b.Property<string>("RoomName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("TotalSeats")
                         .HasColumnType("int");
 
-                    b.HasKey("ScreenId")
-                        .HasName("PK__Screens__0AB60FA587A0DFB9");
+                    b.HasKey("RoomId");
 
                     b.HasIndex("CinemaId");
 
-                    b.ToTable("Screens");
+                    b.ToTable("Rooms");
                 });
 
             modelBuilder.Entity("nafCine.Models.Seat", b =>
@@ -198,26 +331,26 @@ namespace nafCine.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SeatId"));
 
-                    b.Property<string>("RowNumber")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
-
-                    b.Property<int>("ScreenId")
+                    b.Property<int>("RoomId")
                         .HasColumnType("int");
-
-                    b.Property<string>("SeatClass")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("SeatNumber")
                         .HasColumnType("int");
 
-                    b.HasKey("SeatId")
-                        .HasName("PK__Seats__311713F3FCF1E394");
+                    b.Property<string>("SeatRow")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("nvarchar(5)");
 
-                    b.HasIndex("ScreenId");
+                    b.Property<string>("SeatType")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Thường");
+
+                    b.HasKey("SeatId");
+
+                    b.HasIndex("RoomId");
 
                     b.ToTable("Seats");
                 });
@@ -230,58 +363,28 @@ namespace nafCine.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShowtimeId"));
 
+                    b.Property<decimal>("BasePrice")
+                        .HasColumnType("decimal(18, 2)");
+
                     b.Property<DateTime>("EndTime")
-                        .HasColumnType("datetime");
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("MovieId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ScreenId")
+                    b.Property<int>("RoomId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("StartTime")
-                        .HasColumnType("datetime");
+                        .HasColumnType("datetime2");
 
-                    b.HasKey("ShowtimeId")
-                        .HasName("PK__Showtime__32D31F208DEA64D3");
+                    b.HasKey("ShowtimeId");
 
                     b.HasIndex("MovieId");
 
-                    b.HasIndex("ScreenId");
+                    b.HasIndex("RoomId");
 
                     b.ToTable("Showtimes");
-                });
-
-            modelBuilder.Entity("nafCine.Models.TicketPrice", b =>
-                {
-                    b.Property<int>("PriceId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PriceId"));
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(10, 2)");
-
-                    b.Property<int?>("ScreenId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("ShowtimeId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TicketType")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("PriceId")
-                        .HasName("PK__TicketPr__49575BAFC1D2FBAB");
-
-                    b.HasIndex("ScreenId");
-
-                    b.HasIndex("ShowtimeId");
-
-                    b.ToTable("TicketPrices");
                 });
 
             modelBuilder.Entity("nafCine.Models.User", b =>
@@ -292,50 +395,42 @@ namespace nafCine.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
 
+                    b.Property<DateTime?>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("(getdate())");
+
                     b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Username")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("UserId")
-                        .HasName("PK__Users__1788CC4C0A1134A2");
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.HasIndex(new[] { "Username" }, "UQ__Users__536C85E4072F0498")
-                        .IsUnique();
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.HasIndex(new[] { "Email" }, "UQ__Users__A9D1053480DFE05F")
+                    b.Property<string>("Phone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Role")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Customer");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("Email")
                         .IsUnique();
 
                     b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("nafCine.Models.BookedSeat", b =>
-                {
-                    b.HasOne("nafCine.Models.Booking", "Booking")
-                        .WithMany("BookedSeats")
-                        .HasForeignKey("BookingId")
-                        .IsRequired()
-                        .HasConstraintName("FK__BookedSea__Booki__5165187F");
-
-                    b.HasOne("nafCine.Models.Seat", "Seat")
-                        .WithMany("BookedSeats")
-                        .HasForeignKey("SeatId")
-                        .IsRequired()
-                        .HasConstraintName("FK__BookedSea__SeatI__52593CB8");
-
-                    b.Navigation("Booking");
-
-                    b.Navigation("Seat");
                 });
 
             modelBuilder.Entity("nafCine.Models.Booking", b =>
@@ -343,39 +438,82 @@ namespace nafCine.Migrations
                     b.HasOne("nafCine.Models.Showtime", "Showtime")
                         .WithMany("Bookings")
                         .HasForeignKey("ShowtimeId")
-                        .IsRequired()
-                        .HasConstraintName("FK__Bookings__Showti__4E88ABD4");
+                        .IsRequired();
 
                     b.HasOne("nafCine.Models.User", "User")
                         .WithMany("Bookings")
                         .HasForeignKey("UserId")
-                        .IsRequired()
-                        .HasConstraintName("FK__Bookings__UserId__4D94879B");
+                        .IsRequired();
 
                     b.Navigation("Showtime");
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("nafCine.Models.Screen", b =>
+            modelBuilder.Entity("nafCine.Models.BookingCombo", b =>
+                {
+                    b.HasOne("nafCine.Models.Booking", "Booking")
+                        .WithMany("BookingCombos")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("nafCine.Models.Combo", "Combo")
+                        .WithMany()
+                        .HasForeignKey("ComboId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Combo");
+                });
+
+            modelBuilder.Entity("nafCine.Models.BookingSeat", b =>
+                {
+                    b.HasOne("nafCine.Models.Booking", "Booking")
+                        .WithMany("BookingSeats")
+                        .HasForeignKey("BookingId")
+                        .IsRequired();
+
+                    b.HasOne("nafCine.Models.Seat", "Seat")
+                        .WithMany("BookingSeats")
+                        .HasForeignKey("SeatId")
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Seat");
+                });
+
+            modelBuilder.Entity("nafCine.Models.Payment", b =>
+                {
+                    b.HasOne("nafCine.Models.Booking", "Booking")
+                        .WithMany("Payments")
+                        .HasForeignKey("BookingId")
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+                });
+
+            modelBuilder.Entity("nafCine.Models.Room", b =>
                 {
                     b.HasOne("nafCine.Models.Cinema", "Cinema")
-                        .WithMany("Screens")
+                        .WithMany("Rooms")
                         .HasForeignKey("CinemaId")
-                        .HasConstraintName("FK__Screens__CinemaI__3B75D760");
+                        .IsRequired();
 
                     b.Navigation("Cinema");
                 });
 
             modelBuilder.Entity("nafCine.Models.Seat", b =>
                 {
-                    b.HasOne("nafCine.Models.Screen", "Screen")
+                    b.HasOne("nafCine.Models.Room", "Room")
                         .WithMany("Seats")
-                        .HasForeignKey("ScreenId")
-                        .IsRequired()
-                        .HasConstraintName("FK__Seats__ScreenId__4222D4EF");
+                        .HasForeignKey("RoomId")
+                        .IsRequired();
 
-                    b.Navigation("Screen");
+                    b.Navigation("Room");
                 });
 
             modelBuilder.Entity("nafCine.Models.Showtime", b =>
@@ -383,45 +521,30 @@ namespace nafCine.Migrations
                     b.HasOne("nafCine.Models.Movie", "Movie")
                         .WithMany("Showtimes")
                         .HasForeignKey("MovieId")
-                        .IsRequired()
-                        .HasConstraintName("FK__Showtimes__Movie__3E52440B");
+                        .IsRequired();
 
-                    b.HasOne("nafCine.Models.Screen", "Screen")
+                    b.HasOne("nafCine.Models.Room", "Room")
                         .WithMany("Showtimes")
-                        .HasForeignKey("ScreenId")
-                        .IsRequired()
-                        .HasConstraintName("FK__Showtimes__Scree__3F466844");
+                        .HasForeignKey("RoomId")
+                        .IsRequired();
 
                     b.Navigation("Movie");
 
-                    b.Navigation("Screen");
-                });
-
-            modelBuilder.Entity("nafCine.Models.TicketPrice", b =>
-                {
-                    b.HasOne("nafCine.Models.Screen", "Screen")
-                        .WithMany("TicketPrices")
-                        .HasForeignKey("ScreenId")
-                        .HasConstraintName("FK__TicketPri__Scree__44FF419A");
-
-                    b.HasOne("nafCine.Models.Showtime", "Showtime")
-                        .WithMany("TicketPrices")
-                        .HasForeignKey("ShowtimeId")
-                        .HasConstraintName("FK__TicketPri__Showt__45F365D3");
-
-                    b.Navigation("Screen");
-
-                    b.Navigation("Showtime");
+                    b.Navigation("Room");
                 });
 
             modelBuilder.Entity("nafCine.Models.Booking", b =>
                 {
-                    b.Navigation("BookedSeats");
+                    b.Navigation("BookingCombos");
+
+                    b.Navigation("BookingSeats");
+
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("nafCine.Models.Cinema", b =>
                 {
-                    b.Navigation("Screens");
+                    b.Navigation("Rooms");
                 });
 
             modelBuilder.Entity("nafCine.Models.Movie", b =>
@@ -429,25 +552,21 @@ namespace nafCine.Migrations
                     b.Navigation("Showtimes");
                 });
 
-            modelBuilder.Entity("nafCine.Models.Screen", b =>
+            modelBuilder.Entity("nafCine.Models.Room", b =>
                 {
                     b.Navigation("Seats");
 
                     b.Navigation("Showtimes");
-
-                    b.Navigation("TicketPrices");
                 });
 
             modelBuilder.Entity("nafCine.Models.Seat", b =>
                 {
-                    b.Navigation("BookedSeats");
+                    b.Navigation("BookingSeats");
                 });
 
             modelBuilder.Entity("nafCine.Models.Showtime", b =>
                 {
                     b.Navigation("Bookings");
-
-                    b.Navigation("TicketPrices");
                 });
 
             modelBuilder.Entity("nafCine.Models.User", b =>

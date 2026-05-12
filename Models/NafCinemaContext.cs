@@ -31,6 +31,11 @@ public partial class NafCinemaContext : DbContext
 
     public virtual DbSet<Payment> Payments { get; set; }
 
+    public virtual DbSet<Combo> Combos { get; set; }
+
+    public virtual DbSet<BookingCombo> BookingCombos { get; set; }
+  
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<User>(entity =>
@@ -106,11 +111,23 @@ public partial class NafCinemaContext : DbContext
             entity.Property(e => e.City)
                 .HasMaxLength(100);
 
+            entity.Property(e => e.District)
+                .HasMaxLength(100);
+
             entity.Property(e => e.ContactInfo)
                 .HasMaxLength(100);
 
             entity.Property(e => e.MapLocation)
                 .HasMaxLength(500);
+
+            entity.Property(e => e.Latitude)
+                .HasColumnType("decimal(10,8)");
+
+            entity.Property(e => e.Longitude)
+                .HasColumnType("decimal(11,8)");
+
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true);
         });
 
         modelBuilder.Entity<Room>(entity =>
@@ -173,7 +190,20 @@ public partial class NafCinemaContext : DbContext
 
             entity.Property(e => e.BookingStatus)
                 .HasMaxLength(50)
-                .HasDefaultValue("Đã đặt");
+                .HasDefaultValue("Pending");
+
+            entity.Property(e => e.BookingType)
+                .HasMaxLength(50)
+                .HasDefaultValue("Normal");
+
+            entity.Property(e => e.CustomerName)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.CustomerPhone)
+                .HasMaxLength(20);
+
+            entity.Property(e => e.Notes)
+                .HasMaxLength(500);
 
             entity.HasOne(d => d.User)
                 .WithMany(p => p.Bookings)
@@ -213,11 +243,59 @@ public partial class NafCinemaContext : DbContext
 
             entity.Property(e => e.PaymentStatus)
                 .HasMaxLength(50)
-                .HasDefaultValue("Chưa thanh toán");
+                .HasDefaultValue("Pending");
+
+            entity.Property(e => e.Amount)
+                .HasColumnType("decimal(18, 2)")
+                .HasDefaultValue(0);
 
             entity.HasOne(d => d.Booking)
                 .WithMany(p => p.Payments)
                 .HasForeignKey(d => d.BookingId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+      
+        modelBuilder.Entity<Combo>(entity =>
+        {
+            entity.HasKey(e => e.ComboId);
+
+            entity.Property(e => e.ComboName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.Description)
+                .HasMaxLength(500);
+
+            entity.Property(e => e.Price)
+                .HasColumnType("decimal(10,2)");
+
+            entity.Property(e => e.ImageUrl)
+                .HasMaxLength(500);
+
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true);
+        });
+
+        
+        modelBuilder.Entity<BookingCombo>(entity =>
+        {
+            entity.HasKey(e => e.BookingComboId);
+
+            entity.Property(e => e.Quantity)
+                .HasDefaultValue(1);
+
+            entity.Property(e => e.UnitPrice)
+                .HasColumnType("decimal(10,2)");
+
+            entity.HasOne(d => d.Booking)
+                .WithMany(p => p.BookingCombos)
+                .HasForeignKey(d => d.BookingId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Combo)
+                .WithMany()
+                .HasForeignKey(d => d.ComboId)
                 .OnDelete(DeleteBehavior.ClientSetNull);
         });
 

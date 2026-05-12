@@ -16,7 +16,8 @@ public partial class Booking
 
     public decimal TotalAmount { get; set; }
 
-    public string? BookingStatus { get; set; } = "Đã đặt";
+    
+    public string? BookingStatus { get; set; } = "Pending";
 
     [ValidateNever]
     public virtual Showtime Showtime { get; set; } = null!;
@@ -29,4 +30,13 @@ public partial class Booking
 
     [ValidateNever]
     public virtual ICollection<Payment> Payments { get; set; } = new List<Payment>();
+
+    public string? CustomerName { get; set; }
+    public string? CustomerPhone { get; set; }
+    public string BookingType { get; set; } = "Normal"; // Normal, Quick
+
+    public string? Notes { get; set; }
+
+    // Navigation property cho combos
+    public virtual ICollection<BookingCombo>? BookingCombos { get; set; }
 }

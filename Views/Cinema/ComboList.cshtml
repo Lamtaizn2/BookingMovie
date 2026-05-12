@@ -1,0 +1,195 @@
+@model IEnumerable<nafCine.Models.Combo>
+
+@{
+    ViewData["Title"] = "Quản lý Combo (Bắp nước)";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-cup-straw text-success me-2"></i>Quản lý Combo
+        </h2>
+        <a asp-controller="Combo" asp-action="CreateCombo" class="btn btn-success rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Thêm combo mới
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-3 shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 my-5 bg-light rounded-4">
+            <i class="bi bi-cup-straw display-1 text-success opacity-25"></i>
+            <h5 class="mt-4 fw-semibold">Chưa có combo nào</h5>
+            <p class="text-muted">Hãy thêm combo đầu tiên để bắt đầu bán hàng.</p>
+            <a asp-controller="Combo" asp-action="CreateCombo" class="btn btn-success rounded-pill px-4 mt-1">
+                <i class="bi bi-plus-circle me-1"></i> Thêm combo mới
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 5%">ID</th>
+                        <th style="width: 10%">Hình ảnh</th>
+                        <th style="width: 20%">Tên combo</th>
+                        <th style="width: 15%">Giá</th>
+                        <th style="width: 30%">Mô tả</th>
+                        <th style="width: 10%">Trạng thái</th>
+                        <th style="width: 10%">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="@(!item.IsActive ? "table-secondary opacity-75" : "")">
+                            <td class="fw-semibold">@item.ComboId</td>
+                            
+                            <td class="text-center">
+                                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/placeholder.png" : item.ImageUrl)"
+                                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 10px;"
+                                     onerror="this.src='/images/placeholder.png';" />
+                            </td>
+                            
+                            <td class="fw-semibold">@item.ComboName</td>
+                            
+                            <td class="text-success fw-bold">
+                                @item.Price.ToString("N0") <small class="text-muted fw-normal">VNĐ</small>
+                            </td>
+                            
+                            <td class="text-muted small">
+                                @(string.IsNullOrEmpty(item.Description) ? "—" : (item.Description.Length > 60 ? item.Description.Substring(0, 60) + "..." : item.Description))
+                            </td>
+                            
+                            <td>
+                                <span class="badge rounded-pill @(item.IsActive ? "bg-success" : "bg-secondary") px-3 py-2">
+                                    <i class="bi @(item.IsActive ? "bi-check-circle" : "bi-x-circle") me-1"></i>
+                                    @(item.IsActive ? "Đang bán" : "Ngừng bán")
+                                </span>
+                            </td>
+                            
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Combo" 
+                                       asp-action="EditCombo" 
+                                       asp-route-id="@item.ComboId"
+                                       class="btn btn-warning btn-sm rounded-pill px-3">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
+                                    
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm rounded-pill px-3"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteModal@(item.ComboId)">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Modal xóa -->
+                        <div class="modal fade" id="deleteModal@(item.ComboId)" tabindex="-1" 
+                             data-bs-backdrop="static" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content border-0 shadow-lg rounded-4">
+                                    <div class="modal-body text-center px-4 pt-4 pb-3">
+                                        <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                                            <i class="bi bi-trash3-fill text-danger fs-2"></i>
+                                        </div>
+                                        <h6 class="fw-bold mb-2">Xóa combo này?</h6>
+                                        <p class="text-muted small mb-4">
+                                            Bạn có chắc muốn xóa <strong>@item.ComboName</strong>?<br>
+                                            Hành động này không thể hoàn tác.
+                                        </p>
+                                        <form asp-controller="Combo" asp-action="DeleteCombo" method="post">
+                                            <input type="hidden" name="id" value="@item.ComboId" />
+                                            @Html.AntiForgeryToken()
+                                            <div class="d-flex gap-2">
+                                                <button type="button"
+                                                        class="btn btn-light rounded-pill flex-fill"
+                                                        data-bs-dismiss="modal">
+                                                    <i class="bi bi-x-circle me-1"></i>Hủy
+                                                </button>
+                                                <button type="submit"
+                                                        class="btn btn-danger rounded-pill flex-fill">
+                                                    <i class="bi bi-trash3 me-1"></i>Xóa
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<style>
+    .table {
+        background-color: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .table thead th {
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 12px 8px;
+    }
+    
+    .table tbody td {
+        vertical-align: middle;
+        padding: 12px 8px;
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: rgba(43, 110, 59, 0.05);
+        transition: background-color 0.2s ease;
+    }
+    
+    .btn-sm {
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .table thead th {
+            font-size: 0.75rem;
+            padding: 8px 4px;
+        }
+        
+        .table tbody td {
+            font-size: 0.8rem;
+            padding: 8px 4px;
+        }
+        
+        .btn-sm {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+        }
+    }
+</style>

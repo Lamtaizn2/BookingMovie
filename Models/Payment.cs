@@ -13,6 +13,9 @@ public partial class Payment
 
     public string? PaymentStatus { get; set; } = "Chưa thanh toán";
 
+    
+    public decimal Amount { get; set; } = 0;
+
     public DateTime? PaidAt { get; set; }
 
     [ValidateNever]

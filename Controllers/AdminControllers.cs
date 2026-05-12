@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using nafCine.Models;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace nafCine.Controllers
 {
@@ -15,6 +18,7 @@ namespace nafCine.Controllers
             _context = context;
         }
 
+        // ==================== DASHBOARD ====================
         public async Task<IActionResult> Dashboard()
         {
             var today = DateTime.Today;
@@ -28,20 +32,20 @@ namespace nafCine.Controllers
             ViewBag.TotalBookings = await _context.Bookings.CountAsync();
 
             ViewBag.SuccessBookings = await _context.Bookings
-                .CountAsync(b => b.BookingStatus == "Đã đặt");
+                .CountAsync(b => b.BookingStatus == "Confirmed" || b.BookingStatus == "Đã đặt");
 
             ViewBag.PendingBookings = await _context.Bookings
-                .CountAsync(b => b.BookingStatus == "Chờ thanh toán" || b.BookingStatus == "Chờ xác nhận");
+                .CountAsync(b => b.BookingStatus == "Pending" || b.BookingStatus == "Chờ thanh toán" || b.BookingStatus == "Chờ xác nhận");
 
             ViewBag.CancelledBookings = await _context.Bookings
-                .CountAsync(b => b.BookingStatus == "Đã hủy");
+                .CountAsync(b => b.BookingStatus == "Cancelled" || b.BookingStatus == "Đã hủy");
 
             ViewBag.TotalRevenue = await _context.Bookings
-                .Where(b => b.BookingStatus == "Đã đặt")
+                .Where(b => b.BookingStatus == "Confirmed" || b.BookingStatus == "Đã đặt")
                 .SumAsync(b => (decimal?)b.TotalAmount) ?? 0;
 
             ViewBag.TodayRevenue = await _context.Bookings
-                .Where(b => b.BookingStatus == "Đã đặt"
+                .Where(b => (b.BookingStatus == "Confirmed" || b.BookingStatus == "Đã đặt")
                             && b.BookingDate >= today
                             && b.BookingDate < tomorrow)
                 .SumAsync(b => (decimal?)b.TotalAmount) ?? 0;
@@ -62,6 +66,20 @@ namespace nafCine.Controllers
                 .ToListAsync();
 
             return View(recentBookings);
+        }
+
+        // ==================== QUẢN LÝ PHÒNG (ROOM) ====================
+        public async Task<IActionResult> RoomList(int? cinemaId)
+        {
+            ViewBag.Cinemas = await _context.Cinemas.ToListAsync();
+
+            var rooms = _context.Rooms.Include(r => r.Cinema).AsQueryable();
+            if (cinemaId.HasValue && cinemaId > 0)
+            {
+                rooms = rooms.Where(r => r.CinemaId == cinemaId.Value);
+            }
+
+            return View(await rooms.OrderBy(r => r.CinemaId).ThenBy(r => r.RoomName).ToListAsync());
         }
     }
 }
