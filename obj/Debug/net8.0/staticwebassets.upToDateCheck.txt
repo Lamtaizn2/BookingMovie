@@ -14,6 +14,16 @@ wwwroot\fonts\themify.eot
 wwwroot\fonts\themify.svg
 wwwroot\fonts\themify.ttf
 wwwroot\fonts\themify.woff
+wwwroot\images\movies\bogia.png
+wwwroot\images\movies\conan.png
+wwwroot\images\movies\mai.png
+wwwroot\images\movies\onepiece.png
+wwwroot\images\movies\thanhguomdietquy.png
+wwwroot\images\movies\truytimlongdienhuong.png
+wwwroot\images\payment\qr-bank.png
+wwwroot\images\payment\qr-counter.png
+wwwroot\images\payment\qr-momo.png
+wwwroot\images\payment\qr-zalopay.png
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css

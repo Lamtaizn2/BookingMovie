@@ -1,15 +1,12 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-
 using nafCine.Models;
 using nafCine.ViewModels;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace nafCine.Controllers
 {
@@ -22,14 +19,20 @@ namespace nafCine.Controllers
             _context = context;
         }
 
-        #region Register
+        // =========================
+        // ĐĂNG KÝ - GET
+        // =========================
         [HttpGet]
         public IActionResult Register()
         {
             return View();
         }
 
+        // =========================
+        // ĐĂNG KÝ - POST
+        // =========================
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
@@ -37,116 +40,155 @@ namespace nafCine.Controllers
                 return View(model);
             }
 
-            // Kiểm tra xem Email có bị trùng không
-            var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.Email == model.Email);
+            var existingUser = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == model.Email);
+
             if (existingUser != null)
             {
                 ModelState.AddModelError("Email", "Email này đã được sử dụng.");
                 return View(model);
             }
 
-            // Hash mật khẩu trước khi lưu
-            var hashedPassword = HashPassword(model.Password);
+            var displayName = !string.IsNullOrWhiteSpace(model.FullName)
+                ? model.FullName
+                : !string.IsNullOrWhiteSpace(model.Username)
+                    ? model.Username
+                    : model.Email;
 
             var newUser = new User
             {
-                Username = model.Username,
+                FullName = displayName,
                 Email = model.Email,
-                PasswordHash = hashedPassword
+                Phone = model.Phone,
+                PasswordHash = HashPassword(model.Password),
+                Role = "Customer",
+                CreatedAt = DateTime.Now
             };
 
             _context.Users.Add(newUser);
             await _context.SaveChangesAsync();
 
             TempData["SuccessMessage"] = "Đăng ký thành công! Hãy đăng nhập.";
-            return RedirectToAction("Login");
-        }
-        #endregion
-
-
-        private string HashPassword(string password)
-        {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-                return BitConverter.ToString(bytes).Replace("-", "").ToLower();
-            }
+            return RedirectToAction("Login", "Account");
         }
 
-        #region Login
+        // =========================
+        // ĐĂNG NHẬP - GET
+        // =========================
         [HttpGet]
-        public IActionResult Login(string? ReturnUrl)
+        public IActionResult Login(string? returnUrl)
         {
-            ViewBag.ReturnUrl = ReturnUrl;
+            ViewBag.ReturnUrl = returnUrl;
             return View();
         }
 
+        // =========================
+        // ĐĂNG NHẬP - POST
+        // =========================
         [HttpPost]
-        public async Task<IActionResult> Login(LoginViewModel model, string? ReturnUrl)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl)
         {
-            ViewBag.returnUrl = ReturnUrl;
+            ViewBag.ReturnUrl = returnUrl;
+
             if (!ModelState.IsValid)
+            {
                 return View(model);
-            
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == model.Email);
-            if (user != null && VerifyPassword(model.Password, user.PasswordHash))
-            {
-                // Tạo danh sách Claim
-                var claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Name, user.Username),
-                    new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString())
-                };
-
-                // Tạo ClaimsIdentity
-                var claimsIdentity = new ClaimsIdentity(
-                    claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
-                // Tạo ClaimsPrincipal và đăng nhập bằng cookie
-                var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,claimsPrincipal);
-                //await HttpContext.SignInAsync(claimsPrincipal);
-
-                // Nếu tồn tại temp redirect (sau khi bắt buộc đăng nhập từ trang đặt vé)
-
-                if (Url.IsLocalUrl(ReturnUrl))
-                {
-                    return Redirect(ReturnUrl);
-                }
-
-                return RedirectToAction("Index", "Home");
             }
-            ModelState.AddModelError(string.Empty, "Email hoặc mật khẩu không đúng.");
-            return View(model);
 
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == model.Email);
 
+            if (user == null || !VerifyPassword(model.Password, user.PasswordHash))
+            {
+                ModelState.AddModelError(string.Empty, "Email hoặc mật khẩu không đúng.");
+                return View(model);
+            }
+
+            var role = user.Role ?? "Customer";
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
+                new Claim(ClaimTypes.Name, user.FullName),
+                new Claim(ClaimTypes.Email, user.Email),
+                new Claim(ClaimTypes.Role, role)
+            };
+
+            var claimsIdentity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+
+            var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                claimsPrincipal
+            );
+
+            HttpContext.Session.SetInt32("UserId", user.UserId);
+            HttpContext.Session.SetString("FullName", user.FullName);
+            HttpContext.Session.SetString("Email", user.Email);
+            HttpContext.Session.SetString("Role", role);
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+
+            if (role == "Admin")
+            {
+                return RedirectToAction("Dashboard", "Admin");
+            }
+
+            return RedirectToAction("Index", "Home");
         }
 
-        private bool VerifyPassword(string inputPassword, string storedHash)
-        {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(inputPassword));
-                string hashedInput = BitConverter.ToString(bytes).Replace("-", "").ToLower();
-                return hashedInput == storedHash;
-            }
-        }
-        #endregion
-
-
+        // =========================
+        // ĐĂNG XUẤT - POST
+        // =========================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            // Gọi hàm SignOutAsync với scheme đã cấu hình để xóa cookie đăng nhập
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-
-            // Nếu dùng Session cho một số thông tin khác, bạn có thể xóa luôn session
             HttpContext.Session.Clear();
 
-            // Chuyển hướng về trang chủ (hoặc trang đăng nhập)
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Login", "Account");
         }
 
+        // =========================
+        // KHÔNG CÓ QUYỀN TRUY CẬP
+        // =========================
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
+        // =========================
+        // HASH MẬT KHẨU
+        // =========================
+        private string HashPassword(string password)
+        {
+            using SHA256 sha256 = SHA256.Create();
+
+            byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
+
+            return BitConverter
+                .ToString(bytes)
+                .Replace("-", "")
+                .ToLower();
+        }
+
+        // =========================
+        // KIỂM TRA MẬT KHẨU
+        // =========================
+        private bool VerifyPassword(string inputPassword, string storedHash)
+        {
+            string hashedInput = HashPassword(inputPassword);
+            return hashedInput == storedHash;
+        }
     }
 }

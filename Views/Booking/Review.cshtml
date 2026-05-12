@@ -1,0 +1,321 @@
+﻿@model nafCine.Models.Booking
+
+@{
+    ViewData["Title"] = "Xác nhận thông tin";
+
+    var payment = Model.Payments.FirstOrDefault();
+
+    var seats = Model.BookingSeats
+        .OrderBy(bs => bs.Seat.SeatRow)
+        .ThenBy(bs => bs.Seat.SeatNumber)
+        .ToList();
+
+    var seatNames = seats
+        .Select(bs => $"{bs.Seat.SeatRow}{bs.Seat.SeatNumber}")
+        .ToList();
+
+    var movieFormat = "2D Phụ đề";
+}
+
+<style>
+    body {
+        background: radial-gradient(circle at top, #1b2a4a 0%, #0b1020 45%, #050814 100%);
+    }
+
+    .review-page {
+        min-height: 100vh;
+        padding: 60px 0;
+        color: white;
+    }
+
+    .review-wrapper {
+        max-width: 980px;
+        margin: auto;
+    }
+
+    .review-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .review-title {
+        font-size: 38px;
+        font-weight: 900;
+    }
+
+    .review-subtitle {
+        color: #cbd5e1;
+    }
+
+    .review-card {
+        border-radius: 34px;
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.14);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 28px 70px rgba(0,0,0,0.52);
+        overflow: hidden;
+    }
+
+    .review-top {
+        padding: 28px 34px;
+        background: linear-gradient(135deg, rgba(13,110,253,0.95), rgba(99,102,241,0.95));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .review-id {
+        font-size: 30px;
+        font-weight: 900;
+    }
+
+    .review-status {
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.18);
+        border: 1px solid rgba(255,255,255,0.25);
+        font-weight: 900;
+    }
+
+    .review-body {
+        padding: 34px;
+    }
+
+    .section-title {
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .section-title::before {
+            content: "";
+            width: 8px;
+            height: 26px;
+            border-radius: 999px;
+            background: #38bdf8;
+            display: inline-block;
+        }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 34px;
+    }
+
+    .info-box {
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .info-label {
+        color: #94a3b8;
+        font-size: 13px;
+        margin-bottom: 6px;
+        font-weight: 700;
+    }
+
+    .info-value {
+        color: #fff;
+        font-weight: 900;
+        font-size: 17px;
+    }
+
+    .seat-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 34px;
+    }
+
+    .seat-pill {
+        padding: 10px 15px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        font-weight: 900;
+    }
+
+    .total-box {
+        padding: 24px;
+        border-radius: 26px;
+        background: rgba(250,204,21,0.12);
+        border: 1px solid rgba(250,204,21,0.28);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .total-price {
+        font-size: 32px;
+        font-weight: 900;
+        color: #facc15;
+    }
+
+    .action-area {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+        .action-area .btn {
+            border-radius: 999px;
+            padding: 13px 24px;
+            font-weight: 900;
+        }
+
+    @@media (max-width: 768px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .review-title {
+            font-size: 30px;
+        }
+    }
+</style>
+
+<div class="review-page">
+    <div class="container">
+        <div class="review-wrapper">
+
+            <div class="review-header">
+                <h1 class="review-title">Kiểm tra thông tin lần cuối</h1>
+                <div class="review-subtitle">
+                    Sau khi bấm xác nhận, vé sẽ được lưu thành công trong hệ thống.
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div>
+                        <div style="color:#dbeafe;">Mã đặt vé</div>
+                        <div class="review-id">#@Model.BookingId</div>
+                    </div>
+
+                    <div class="review-status">
+                        @Model.BookingStatus
+                    </div>
+                </div>
+
+                <div class="review-body">
+
+                    <div class="section-title">Thông tin đặt vé</div>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Tên phim</div>
+                            <div class="info-value">@Model.Showtime.Movie.Title</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Rạp</div>
+                            <div class="info-value">@Model.Showtime.Room.Cinema.CinemaName</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Thời gian</div>
+                            <div class="info-value">@Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Phòng chiếu</div>
+                            <div class="info-value">@Model.Showtime.Room.RoomName</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Định dạng</div>
+                            <div class="info-value">@movieFormat</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Số lượng ghế</div>
+                            <div class="info-value">@seats.Count ghế</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Số ghế</div>
+
+                    <div class="seat-list">
+                        @foreach (var seatName in seatNames)
+                        {
+                            <span class="seat-pill">@seatName</span>
+                        }
+                    </div>
+
+                    <div class="section-title">Thông tin người nhận</div>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Họ tên</div>
+                            <div class="info-value">@Model.User.FullName</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Gmail</div>
+                            <div class="info-value">@Model.User.Email</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Thông tin thanh toán</div>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Phương thức thanh toán</div>
+                            <div class="info-value">@(payment?.PaymentMethod ?? "Không xác định")</div>
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-label">Trạng thái thanh toán</div>
+                            <div class="info-value">Đã quét QR - Chờ xác nhận cuối</div>
+                        </div>
+                    </div>
+
+                    <div class="total-box">
+                        <div>
+                            <div style="color:#fde68a;font-weight:900;">Tổng tiền</div>
+                            <div style="color:#cbd5e1;">Xác nhận lần cuối để hoàn tất đặt vé.</div>
+                        </div>
+
+                        <div class="total-price">
+                            @Model.TotalAmount.ToString("N0") VNĐ
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <form asp-controller="Booking"
+                              asp-action="CompleteBooking"
+                              method="post">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="bookingId" value="@Model.BookingId" />
+
+                            <button type="submit" class="btn btn-success">
+                                Xác nhận đặt vé
+                            </button>
+                        </form>
+
+                        <a asp-controller="Booking"
+                               asp-action="Payment"
+                               asp-route-bookingId="@Model.BookingId"
+                               class="btn btn-outline-light">
+                            Quay lại thanh toán
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

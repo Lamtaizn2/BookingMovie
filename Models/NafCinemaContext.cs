@@ -1,5 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
 namespace nafCine.Models;
@@ -15,160 +13,212 @@ public partial class NafCinemaContext : DbContext
     {
     }
 
-    public virtual DbSet<BookedSeat> BookedSeats { get; set; }
-
-    public virtual DbSet<Booking> Bookings { get; set; }
-
-    public virtual DbSet<Cinema> Cinemas { get; set; }
+    public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<Movie> Movies { get; set; }
 
-    public virtual DbSet<Screen> Screens { get; set; }
+    public virtual DbSet<Cinema> Cinemas { get; set; }
+
+    public virtual DbSet<Room> Rooms { get; set; }
 
     public virtual DbSet<Seat> Seats { get; set; }
 
     public virtual DbSet<Showtime> Showtimes { get; set; }
 
-    public virtual DbSet<TicketPrice> TicketPrices { get; set; }
+    public virtual DbSet<Booking> Bookings { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<BookingSeat> BookingSeats { get; set; }
 
-    
+    public virtual DbSet<Payment> Payments { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<BookedSeat>(entity =>
+        modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(e => e.BookedSeatId).HasName("PK__BookedSe__7508A7384376F859");
+            entity.HasKey(e => e.UserId);
 
-            entity.HasOne(d => d.Booking).WithMany(p => p.BookedSeats)
-                .HasForeignKey(d => d.BookingId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BookedSea__Booki__5165187F");
+            entity.HasIndex(e => e.Email)
+                .IsUnique();
 
-            entity.HasOne(d => d.Seat).WithMany(p => p.BookedSeats)
-                .HasForeignKey(d => d.SeatId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BookedSea__SeatI__52593CB8");
-        });
+            entity.Property(e => e.FullName)
+                .HasMaxLength(100);
 
-        modelBuilder.Entity<Booking>(entity =>
-        {
-            entity.HasKey(e => e.BookingId).HasName("PK__Bookings__73951AED27801F8A");
+            entity.Property(e => e.Email)
+                .HasMaxLength(100);
 
-            entity.Property(e => e.BookingDate)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
-            entity.Property(e => e.TotalAmount).HasColumnType("decimal(10, 2)");
+            entity.Property(e => e.Phone)
+                .HasMaxLength(20);
 
-            entity.HasOne(d => d.Showtime).WithMany(p => p.Bookings)
-                .HasForeignKey(d => d.ShowtimeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Bookings__Showti__4E88ABD4");
+            entity.Property(e => e.PasswordHash)
+                .HasMaxLength(255);
 
-            entity.HasOne(d => d.User).WithMany(p => p.Bookings)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Bookings__UserId__4D94879B");
-        });
+            entity.Property(e => e.Role)
+                .HasMaxLength(20)
+                .HasDefaultValue("Customer");
 
-        modelBuilder.Entity<Cinema>(entity =>
-        {
-            entity.HasKey(e => e.CinemaId).HasName("PK__Cinemas__59C92646252328B8");
-
-            entity.Property(e => e.Address).HasMaxLength(500);
-            entity.Property(e => e.CinemaName).HasMaxLength(255);
-            entity.Property(e => e.ContactInfo).HasMaxLength(255);
-            entity.Property(e => e.MapLocation).HasMaxLength(500);
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())");
         });
 
         modelBuilder.Entity<Movie>(entity =>
         {
-            entity.HasKey(e => e.MovieId).HasName("PK__Movies__4BD2941A0A82F47D");
+            entity.HasKey(e => e.MovieId);
 
-            entity.Property(e => e.Actors).HasMaxLength(255);
-            entity.Property(e => e.AgeRating).HasMaxLength(10);
-            entity.Property(e => e.Director).HasMaxLength(255);
-            entity.Property(e => e.Genre).HasMaxLength(100);
+            entity.Property(e => e.Title)
+                .HasMaxLength(200);
+
+            entity.Property(e => e.Genre)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.PosterUrl)
+                .HasMaxLength(255);
+
             entity.Property(e => e.PosterImageUrl)
-                .HasMaxLength(500)
-                .HasColumnName("PosterImageURL");
-            entity.Property(e => e.Title).HasMaxLength(255);
+                .HasMaxLength(255);
+
             entity.Property(e => e.TrailerUrl)
-                .HasMaxLength(500)
-                .HasColumnName("TrailerURL");
+                .HasMaxLength(255);
+
+            entity.Property(e => e.Status)
+                .HasMaxLength(50)
+                .HasDefaultValue("Đang chiếu");
+
+            entity.Property(e => e.Director)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.Actors)
+                .HasMaxLength(500);
+
+            entity.Property(e => e.AgeRating)
+                .HasMaxLength(20);
         });
 
-        modelBuilder.Entity<Screen>(entity =>
+        modelBuilder.Entity<Cinema>(entity =>
         {
-            entity.HasKey(e => e.ScreenId).HasName("PK__Screens__0AB60FA587A0DFB9");
+            entity.HasKey(e => e.CinemaId);
 
-            entity.Property(e => e.RoomName).HasMaxLength(100);
+            entity.Property(e => e.CinemaName)
+                .HasMaxLength(150);
 
-            entity.HasOne(d => d.Cinema).WithMany(p => p.Screens)
+            entity.Property(e => e.Address)
+                .HasMaxLength(255);
+
+            entity.Property(e => e.City)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.ContactInfo)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.MapLocation)
+                .HasMaxLength(500);
+        });
+
+        modelBuilder.Entity<Room>(entity =>
+        {
+            entity.HasKey(e => e.RoomId);
+
+            entity.Property(e => e.RoomName)
+                .HasMaxLength(50);
+
+            entity.HasOne(d => d.Cinema)
+                .WithMany(p => p.Rooms)
                 .HasForeignKey(d => d.CinemaId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Screens__CinemaI__3B75D760");
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<Seat>(entity =>
         {
-            entity.HasKey(e => e.SeatId).HasName("PK__Seats__311713F3FCF1E394");
+            entity.HasKey(e => e.SeatId);
 
-            entity.Property(e => e.RowNumber).HasMaxLength(10);
-            entity.Property(e => e.SeatClass).HasMaxLength(50);
+            entity.Property(e => e.SeatRow)
+                .HasMaxLength(5);
 
-            entity.HasOne(d => d.Screen).WithMany(p => p.Seats)
-                .HasForeignKey(d => d.ScreenId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Seats__ScreenId__4222D4EF");
+            entity.Property(e => e.SeatType)
+                .HasMaxLength(50)
+                .HasDefaultValue("Thường");
+
+            entity.HasOne(d => d.Room)
+                .WithMany(p => p.Seats)
+                .HasForeignKey(d => d.RoomId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<Showtime>(entity =>
         {
-            entity.HasKey(e => e.ShowtimeId).HasName("PK__Showtime__32D31F208DEA64D3");
+            entity.HasKey(e => e.ShowtimeId);
 
-            entity.Property(e => e.EndTime).HasColumnType("datetime");
-            entity.Property(e => e.StartTime).HasColumnType("datetime");
+            entity.Property(e => e.BasePrice)
+                .HasColumnType("decimal(18, 2)");
 
-            entity.HasOne(d => d.Movie).WithMany(p => p.Showtimes)
+            entity.HasOne(d => d.Movie)
+                .WithMany(p => p.Showtimes)
                 .HasForeignKey(d => d.MovieId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Showtimes__Movie__3E52440B");
+                .OnDelete(DeleteBehavior.ClientSetNull);
 
-            entity.HasOne(d => d.Screen).WithMany(p => p.Showtimes)
-                .HasForeignKey(d => d.ScreenId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Showtimes__Scree__3F466844");
-
+            entity.HasOne(d => d.Room)
+                .WithMany(p => p.Showtimes)
+                .HasForeignKey(d => d.RoomId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<TicketPrice>(entity =>
+        modelBuilder.Entity<Booking>(entity =>
         {
-            entity.HasKey(e => e.PriceId).HasName("PK__TicketPr__49575BAFC1D2FBAB");
+            entity.HasKey(e => e.BookingId);
 
-            entity.Property(e => e.Price).HasColumnType("decimal(10, 2)");
-            entity.Property(e => e.TicketType).HasMaxLength(100);
+            entity.Property(e => e.BookingDate)
+                .HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.Screen).WithMany(p => p.TicketPrices)
-                .HasForeignKey(d => d.ScreenId)
-                .HasConstraintName("FK__TicketPri__Scree__44FF419A");
+            entity.Property(e => e.TotalAmount)
+                .HasColumnType("decimal(18, 2)");
 
-            entity.HasOne(d => d.Showtime).WithMany(p => p.TicketPrices)
+            entity.Property(e => e.BookingStatus)
+                .HasMaxLength(50)
+                .HasDefaultValue("Đã đặt");
+
+            entity.HasOne(d => d.User)
+                .WithMany(p => p.Bookings)
+                .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Showtime)
+                .WithMany(p => p.Bookings)
                 .HasForeignKey(d => d.ShowtimeId)
-                .HasConstraintName("FK__TicketPri__Showt__45F365D3");
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<User>(entity =>
+        modelBuilder.Entity<BookingSeat>(entity =>
         {
-            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CC4C0A1134A2");
+            entity.HasKey(e => e.BookingSeatId);
 
-            entity.HasIndex(e => e.Username, "UQ__Users__536C85E4072F0498").IsUnique();
+            entity.Property(e => e.Price)
+                .HasColumnType("decimal(18, 2)");
 
-            entity.HasIndex(e => e.Email, "UQ__Users__A9D1053480DFE05F").IsUnique();
+            entity.HasOne(d => d.Booking)
+                .WithMany(p => p.BookingSeats)
+                .HasForeignKey(d => d.BookingId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
 
-            entity.Property(e => e.Email).HasMaxLength(255);
-            entity.Property(e => e.PasswordHash).HasMaxLength(500);
-            entity.Property(e => e.Username).HasMaxLength(100);
+            entity.HasOne(d => d.Seat)
+                .WithMany(p => p.BookingSeats)
+                .HasForeignKey(d => d.SeatId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<Payment>(entity =>
+        {
+            entity.HasKey(e => e.PaymentId);
+
+            entity.Property(e => e.PaymentMethod)
+                .HasMaxLength(50);
+
+            entity.Property(e => e.PaymentStatus)
+                .HasMaxLength(50)
+                .HasDefaultValue("Chưa thanh toán");
+
+            entity.HasOne(d => d.Booking)
+                .WithMany(p => p.Payments)
+                .HasForeignKey(d => d.BookingId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         OnModelCreatingPartial(modelBuilder);

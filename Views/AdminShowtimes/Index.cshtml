@@ -1,0 +1,479 @@
+﻿@model List<nafCine.Models.Showtime>
+
+@{
+    ViewData["Title"] = "Quản lý suất chiếu";
+
+    var showtimes = Model ?? new List<nafCine.Models.Showtime>();
+    var totalShowtimes = showtimes.Count;
+    var upcomingShowtimes = showtimes.Count(s => s.StartTime >= DateTime.Now);
+    var pastShowtimes = showtimes.Count(s => s.StartTime < DateTime.Now);
+    var todayShowtimes = showtimes.Count(s => s.StartTime.Date == DateTime.Today);
+}
+
+@section Styles {
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f6fb 0%, #eef2ff 100%);
+        }
+
+        .showtime-page {
+            padding: 42px 0 60px;
+        }
+
+        .admin-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .page-title {
+            font-size: 34px;
+            font-weight: 900;
+            color: #111827;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .add-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 12px 22px;
+            box-shadow: 0 12px 26px rgba(13,110,253,0.22);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            transition: 0.28s ease;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 24px 48px rgba(15,23,42,0.13);
+            }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: #111827;
+            line-height: 1;
+        }
+
+        .toolbar-card {
+            background: white;
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 22px;
+        }
+
+        .toolbar-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 14px;
+        }
+
+        .control-label {
+            color: #374151;
+            font-weight: 900;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .admin-control {
+            border-radius: 16px;
+            border: 1px solid #dbe3ef;
+            padding: 12px 14px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(15,23,42,0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .table-header {
+            padding: 22px 24px;
+            background: linear-gradient(135deg, #0f172a, #1f2937);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header-title {
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .table-header-count {
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-weight: 800;
+        }
+
+        .showtime-table {
+            margin: 0;
+        }
+
+            .showtime-table thead th {
+                background: #f8fafc;
+                color: #334155;
+                font-weight: 900;
+                font-size: 13px;
+                text-transform: uppercase;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 15px 14px;
+                white-space: nowrap;
+            }
+
+            .showtime-table tbody td {
+                padding: 16px 14px;
+                vertical-align: middle;
+                border-bottom: 1px solid #edf2f7;
+                color: #111827;
+                font-weight: 650;
+            }
+
+            .showtime-table tbody tr:hover {
+                background: #f8fbff;
+            }
+
+        .movie-name {
+            font-weight: 900;
+            color: #111827;
+        }
+
+        .small-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .price-text {
+            color: #0f766e;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 900;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .status-upcoming {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-past {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .action-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 8px 13px;
+            font-size: 13px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .edit-btn {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e11d48;
+            color: white;
+        }
+
+        .alert {
+            border-radius: 18px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: #64748b;
+            font-weight: 800;
+        }
+
+        @@media (max-width: 992px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .toolbar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+}
+
+<div class="showtime-page">
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <h1 class="page-title">Quản lý suất chiếu</h1>
+                <div class="page-subtitle">
+                    Thiết lập phim, phòng chiếu, thời gian và giá vé.
+                </div>
+            </div>
+
+            <a asp-controller="AdminShowtimes" asp-action="Create" class="btn btn-primary add-btn">
+                + Thêm suất chiếu
+            </a>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">Tổng suất chiếu</div>
+                <div class="stat-value">@totalShowtimes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Hôm nay</div>
+                <div class="stat-value">@todayShowtimes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Sắp chiếu</div>
+                <div class="stat-value">@upcomingShowtimes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Đã qua</div>
+                <div class="stat-value">@pastShowtimes</div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="toolbar-card">
+            <div class="toolbar-grid">
+                <div>
+                    <div class="control-label">Tìm kiếm</div>
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control admin-control"
+                           placeholder="Tìm phim, rạp, phòng chiếu..." />
+                </div>
+
+                <div>
+                    <div class="control-label">Trạng thái</div>
+                    <select id="statusFilter" class="form-select admin-control">
+                        <option value="">Tất cả</option>
+                        <option value="upcoming">Sắp chiếu</option>
+                        <option value="past">Đã qua</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-header-title">Danh sách suất chiếu</div>
+                <div class="table-header-count">
+                    <span id="visibleCount">@totalShowtimes</span> suất
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table showtime-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Phim</th>
+                            <th>Rạp / Phòng</th>
+                            <th>Bắt đầu</th>
+                            <th>Kết thúc</th>
+                            <th>Giá vé</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in showtimes)
+                        {
+                            var status = item.StartTime >= DateTime.Now ? "upcoming" : "past";
+                            var statusText = status == "upcoming" ? "Sắp chiếu" : "Đã qua";
+
+                            var searchText = $"{item.Movie.Title} {item.Room.Cinema.CinemaName} {item.Room.RoomName}".ToLower();
+
+                            <tr class="showtime-row"
+                                data-search="@searchText"
+                                data-status="@status">
+                                <td>#@item.ShowtimeId</td>
+
+                                <td>
+                                    <div class="movie-name">@item.Movie.Title</div>
+                                    <div class="small-text">@item.Movie.Duration phút</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@item.Room.Cinema.CinemaName</div>
+                                    <div class="small-text">@item.Room.RoomName</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@item.StartTime.ToString("dd/MM/yyyy")</div>
+                                    <div class="small-text">@item.StartTime.ToString("HH:mm")</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@item.EndTime.ToString("dd/MM/yyyy")</div>
+                                    <div class="small-text">@item.EndTime.ToString("HH:mm")</div>
+                                </td>
+
+                                <td>
+                                    <span class="price-text">@item.BasePrice.ToString("N0") VNĐ</span>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill @(status == "upcoming" ? "status-upcoming" : "status-past")">
+                                        @statusText
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a asp-controller="AdminShowtimes"
+                                               asp-action="Edit"
+                                               asp-route-id="@item.ShowtimeId"
+                                               class="btn action-btn edit-btn">
+                                            Sửa
+                                        </a>
+
+                                        <form asp-controller="AdminShowtimes"
+                                              asp-action="Delete"
+                                              asp-route-id="@item.ShowtimeId"
+                                              method="post"
+                                              onsubmit="return confirm('Bạn có chắc muốn xóa suất chiếu này không?');">
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit" class="btn action-btn delete-btn">
+                                                Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div id="emptyState" class="empty-state" style="display:none;">
+                    Không tìm thấy suất chiếu phù hợp.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const rows = document.querySelectorAll(".showtime-row");
+        const visibleCount = document.getElementById("visibleCount");
+        const emptyState = document.getElementById("emptyState");
+
+        function filterRows() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const status = statusFilter.value;
+            let count = 0;
+
+            rows.forEach(row => {
+                const searchText = row.dataset.search || "";
+                const rowStatus = row.dataset.status || "";
+
+                const matchKeyword = keyword === "" || searchText.includes(keyword);
+                const matchStatus = status === "" || rowStatus === status;
+
+                if (matchKeyword && matchStatus) {
+                    row.style.display = "";
+                    count++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            visibleCount.innerText = count;
+            emptyState.style.display = count === 0 ? "block" : "none";
+        }
+
+        if (searchInput && statusFilter) {
+            searchInput.addEventListener("input", filterRows);
+            statusFilter.addEventListener("change", filterRows);
+        }
+    </script>
+}

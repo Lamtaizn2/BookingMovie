@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BookingMovie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b4ed8a6d5c25f3f319338688a54660a2d9bf2e79")]
 [assembly: System.Reflection.AssemblyProductAttribute("BookingMovie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BookingMovie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

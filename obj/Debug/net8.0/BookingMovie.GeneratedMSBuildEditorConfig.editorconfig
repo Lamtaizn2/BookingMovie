@@ -19,105 +19,161 @@ build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v8.0
 build_property.RootNamespace = BookingMovie
 build_property.RootNamespace = BookingMovie
-build_property.ProjectDir = C:\Users\billy\OneDrive\Desktop\ASPNET-DK23TTC11-PhanThanhNhan-nafCinema\
+build_property.ProjectDir = C:\Users\Asus\Downloads\BookingMovie\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\billy\OneDrive\Desktop\ASPNET-DK23TTC11-PhanThanhNhan-nafCinema
+build_property.MSBuildProjectDirectory = C:\Users\Asus\Downloads\BookingMovie
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Account/Login.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Account/Register.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/CreateCinema.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminBookings/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Cb29raW5nc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminBookings/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Cb29raW5nc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminMovies/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Nb3ZpZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminMovies/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Nb3ZpZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminShowtimes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TaG93dGltZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminShowtimes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TaG93dGltZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/AdminShowtimes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5TaG93dGltZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/AdminMovies/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRtaW5Nb3ZpZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/AdminMovies/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRtaW5Nb3ZpZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/AdminMovies/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRtaW5Nb3ZpZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/CreateCinema.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlQ2luZW1hLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/CreateMovie.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/CreateMovie.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlTW92aWUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/CreateScreen.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlU2NyZWVuLmNzaHRtbA==
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/CreateRoom.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlUm9vbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/CreateShowtime.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/CreateShowtime.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlU2hvd3RpbWUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/CreateTicketPrice.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlVGlja2V0UHJpY2UuY3NodG1s
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Admin/Index.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Booking/Confirmation.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/Confirmation.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xDb25maXJtYXRpb24uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Booking/SelectSeats.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/MyTickets.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xNeVRpY2tldHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/Payment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xQYXltZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/Review.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xSZXZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/SelectSeats.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xTZWxlY3RTZWF0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Booking/SelectShowtime.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/SelectShowtime.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xTZWxlY3RTaG93dGltZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Cinema/Details.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Booking/Success.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xTdWNjZXNzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Asus/Downloads/BookingMovie/Views/Cinema/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2luZW1hXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Cinema/Index.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Cinema/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2luZW1hXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Home/Index.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Home/Privacy.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Movies/Details.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aWVzXERldGFpbHMuY3NodG1s
+[C:/Users/Asus/Downloads/BookingMovie/Views/Movie/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aWVcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Movies/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aWVzXEluZGV4LmNzaHRtbA==
+[C:/Users/Asus/Downloads/BookingMovie/Views/Movie/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aWVcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Shared/Error.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Shared/_LayoutMaster.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Shared/_LayoutMaster.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRNYXN0ZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/_ViewImports.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/_ViewStart.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/billy/OneDrive/Desktop/ASPNET-DK23TTC11-PhanThanhNhan-nafCinema/Views/Shared/_Layout.cshtml]
+[C:/Users/Asus/Downloads/BookingMovie/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-i1xvn5zzh3

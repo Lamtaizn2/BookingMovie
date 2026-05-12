@@ -1,0 +1,655 @@
+﻿@model List<nafCine.Models.Booking>
+
+@{
+    ViewData["Title"] = "Quản lý vé";
+
+    var bookings = Model ?? new List<nafCine.Models.Booking>();
+
+    var totalBookings = bookings.Count;
+    var paidBookings = bookings.Count(b => b.Payments.FirstOrDefault()?.PaymentStatus == "Đã thanh toán");
+    var pendingBookings = bookings.Count(b => b.BookingStatus == "Chờ thanh toán" || b.BookingStatus == "Chờ xác nhận");
+    var canceledBookings = bookings.Count(b => b.BookingStatus == "Đã hủy");
+
+    var totalRevenue = bookings
+        .Where(b => b.BookingStatus == "Đã đặt")
+        .Sum(b => b.TotalAmount);
+}
+
+@functions {
+    string BookingStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đã đặt" => "status-success",
+            "Chờ thanh toán" => "status-warning",
+            "Chờ xác nhận" => "status-info",
+            "Đã hủy" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
+
+    string PaymentStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đã thanh toán" => "status-success",
+            "Chưa thanh toán" => "status-warning",
+            "Đang chờ xác nhận" => "status-info",
+            "Đã hủy" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
+}
+
+@section Styles {
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f6fb 0%, #eef2ff 100%);
+        }
+
+        .admin-booking-page {
+            padding: 42px 0 60px;
+        }
+
+        .admin-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .page-title {
+            font-size: 34px;
+            font-weight: 900;
+            color: #111827;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .back-dashboard-btn {
+            border-radius: 999px;
+            font-weight: 800;
+            padding: 11px 20px;
+            box-shadow: 0 10px 22px rgba(13,110,253,0.18);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(255,255,255,0.9);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: 0.28s ease;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 24px 48px rgba(15,23,42,0.13);
+            }
+
+            .stat-card::after {
+                content: "";
+                position: absolute;
+                width: 110px;
+                height: 110px;
+                border-radius: 50%;
+                right: -42px;
+                top: -42px;
+                opacity: 0.16;
+            }
+
+            .stat-card.blue::after {
+                background: #0d6efd;
+            }
+
+            .stat-card.green::after {
+                background: #22c55e;
+            }
+
+            .stat-card.orange::after {
+                background: #f97316;
+            }
+
+            .stat-card.red::after {
+                background: #ef4444;
+            }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 31px;
+            font-weight: 900;
+            color: #111827;
+            line-height: 1;
+        }
+
+        .stat-note {
+            margin-top: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .toolbar-card {
+            background: white;
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 22px;
+        }
+
+        .toolbar-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .control-label {
+            color: #374151;
+            font-weight: 900;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .admin-control {
+            border-radius: 16px;
+            border: 1px solid #dbe3ef;
+            padding: 12px 14px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+            .admin-control:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 4px rgba(13,110,253,0.12);
+            }
+
+        .table-card {
+            background: white;
+            border-radius: 28px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(15,23,42,0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .table-header {
+            padding: 22px 24px;
+            background: linear-gradient(135deg, #0f172a, #1f2937);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .table-header-title {
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .table-header-count {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-weight: 800;
+        }
+
+        .booking-table {
+            margin: 0;
+        }
+
+            .booking-table thead th {
+                background: #f8fafc;
+                color: #334155;
+                font-weight: 900;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                border-bottom: 1px solid #e5e7eb;
+                padding: 15px 14px;
+                white-space: nowrap;
+            }
+
+            .booking-table tbody td {
+                padding: 16px 14px;
+                vertical-align: middle;
+                border-bottom: 1px solid #edf2f7;
+                color: #111827;
+                font-weight: 650;
+            }
+
+            .booking-table tbody tr {
+                transition: 0.22s ease;
+            }
+
+                .booking-table tbody tr:hover {
+                    background: #f8fbff;
+                    transform: scale(1.002);
+                }
+
+        .booking-id {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 48px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #0d6efd;
+            font-weight: 900;
+        }
+
+        .customer-name {
+            font-weight: 900;
+            color: #111827;
+        }
+
+        .customer-email {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .movie-name {
+            font-weight: 900;
+            color: #111827;
+        }
+
+        .room-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .money {
+            font-weight: 900;
+            color: #0f766e;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+            .status-pill::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+        .status-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-info {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .action-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 8px 13px;
+            font-size: 13px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .detail-btn {
+            background: #0ea5e9;
+            color: white;
+        }
+
+            .detail-btn:hover {
+                background: #0284c7;
+                color: white;
+            }
+
+        .cancel-btn {
+            background: #e11d48;
+            color: white;
+        }
+
+            .cancel-btn:hover {
+                background: #be123c;
+                color: white;
+            }
+
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: #64748b;
+            font-weight: 800;
+        }
+
+        .empty-icon {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        @@media (max-width: 992px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .toolbar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+}
+
+<div class="admin-booking-page">
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <h1 class="page-title">Quản lý đơn đặt vé</h1>
+                <div class="page-subtitle">
+                    Theo dõi vé, trạng thái thanh toán và xử lý đơn đặt vé của khách hàng.
+                </div>
+            </div>
+
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-primary back-dashboard-btn">
+                Về Dashboard
+            </a>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card blue">
+                <div class="stat-label">Tổng đơn vé</div>
+                <div class="stat-value">@totalBookings</div>
+                <div class="stat-note">Tất cả đơn đặt vé</div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-label">Đã thanh toán</div>
+                <div class="stat-value">@paidBookings</div>
+                <div class="stat-note">Đơn hoàn tất thanh toán</div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-label">Đang chờ</div>
+                <div class="stat-value">@pendingBookings</div>
+                <div class="stat-note">Chờ thanh toán / xác nhận</div>
+            </div>
+
+            <div class="stat-card red">
+                <div class="stat-label">Doanh thu</div>
+                <div class="stat-value">@totalRevenue.ToString("N0")</div>
+                <div class="stat-note">VNĐ từ vé đã đặt</div>
+            </div>
+        </div>
+
+        <div class="toolbar-card">
+            <div class="toolbar-grid">
+                <div>
+                    <div class="control-label">Tìm kiếm</div>
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control admin-control"
+                           placeholder="Tìm mã vé, khách hàng, phim, rạp..." />
+                </div>
+
+                <div>
+                    <div class="control-label">Trạng thái vé</div>
+                    <select id="bookingStatusFilter" class="form-select admin-control">
+                        <option value="">Tất cả trạng thái vé</option>
+                        <option value="Đã đặt">Đã đặt</option>
+                        <option value="Chờ thanh toán">Chờ thanh toán</option>
+                        <option value="Chờ xác nhận">Chờ xác nhận</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="control-label">Thanh toán</div>
+                    <select id="paymentStatusFilter" class="form-select admin-control">
+                        <option value="">Tất cả thanh toán</option>
+                        <option value="Đã thanh toán">Đã thanh toán</option>
+                        <option value="Chưa thanh toán">Chưa thanh toán</option>
+                        <option value="Đang chờ xác nhận">Đang chờ xác nhận</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-header-title">Danh sách đơn đặt vé</div>
+                <div class="table-header-count">
+                    <span id="visibleCount">@totalBookings</span> đơn
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table booking-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Mã vé</th>
+                            <th>Khách hàng</th>
+                            <th>Phim</th>
+                            <th>Rạp / Phòng</th>
+                            <th>Thời gian</th>
+                            <th>Tổng tiền</th>
+                            <th>Vé</th>
+                            <th>Thanh toán</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTableBody">
+                        @foreach (var booking in bookings)
+                        {
+                            var payment = booking.Payments.FirstOrDefault();
+
+                            var paymentStatus = payment?.PaymentStatus ?? "Chưa thanh toán";
+                            var bookingStatus = booking.BookingStatus ?? "Không rõ";
+
+                            var searchText = $"{booking.BookingId} {booking.User.FullName} {booking.User.Email} {booking.Showtime.Movie.Title} {booking.Showtime.Room.Cinema.CinemaName} {booking.Showtime.Room.RoomName} {bookingStatus} {paymentStatus}".ToLower();
+
+                            <tr class="booking-row"
+                                data-search="@searchText"
+                                data-booking-status="@bookingStatus"
+                                data-payment-status="@paymentStatus">
+                                <td>
+                                    <span class="booking-id">#@booking.BookingId</span>
+                                </td>
+
+                                <td>
+                                    <div class="customer-name">@booking.User.FullName</div>
+                                    <div class="customer-email">@booking.User.Email</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@booking.Showtime.Movie.Title</div>
+                                    <div class="room-text">Định dạng: 2D Phụ đề</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@booking.Showtime.Room.Cinema.CinemaName</div>
+                                    <div class="room-text">@booking.Showtime.Room.RoomName</div>
+                                </td>
+
+                                <td>
+                                    <div class="movie-name">@booking.Showtime.StartTime.ToString("dd/MM/yyyy")</div>
+                                    <div class="room-text">@booking.Showtime.StartTime.ToString("HH:mm")</div>
+                                </td>
+
+                                <td>
+                                    <span class="money">@booking.TotalAmount.ToString("N0") VNĐ</span>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill @BookingStatusClass(bookingStatus)">
+                                        @bookingStatus
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill @PaymentStatusClass(paymentStatus)">
+                                        @paymentStatus
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a asp-controller="AdminBookings"
+                                               asp-action="Details"
+                                               asp-route-id="@booking.BookingId"
+                                               class="btn action-btn detail-btn">
+                                            Chi tiết
+                                        </a>
+
+                                        @if (booking.BookingStatus != "Đã hủy")
+                                        {
+                                            <form asp-controller="AdminBookings"
+                                                  asp-action="Cancel"
+                                                  asp-route-id="@booking.BookingId"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Bạn có chắc muốn hủy vé #@booking.BookingId không?');">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit" class="btn action-btn cancel-btn">
+                                                    Hủy
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div id="emptyState" class="empty-state" style="display:none;">
+                    <div class="empty-icon">!</div>
+                    Không tìm thấy đơn đặt vé phù hợp.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const bookingStatusFilter = document.getElementById("bookingStatusFilter");
+        const paymentStatusFilter = document.getElementById("paymentStatusFilter");
+        const rows = document.querySelectorAll(".booking-row");
+        const visibleCount = document.getElementById("visibleCount");
+        const emptyState = document.getElementById("emptyState");
+
+        function filterRows() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const bookingStatus = bookingStatusFilter.value;
+            const paymentStatus = paymentStatusFilter.value;
+
+            let count = 0;
+
+            rows.forEach(row => {
+                const searchText = row.dataset.search || "";
+                const rowBookingStatus = row.dataset.bookingStatus || "";
+                const rowPaymentStatus = row.dataset.paymentStatus || "";
+
+                const matchKeyword = keyword === "" || searchText.includes(keyword);
+                const matchBookingStatus = bookingStatus === "" || rowBookingStatus === bookingStatus;
+                const matchPaymentStatus = paymentStatus === "" || rowPaymentStatus === paymentStatus;
+
+                if (matchKeyword && matchBookingStatus && matchPaymentStatus) {
+                    row.style.display = "";
+                    count++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            visibleCount.innerText = count;
+            emptyState.style.display = count === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterRows);
+        bookingStatusFilter.addEventListener("change", filterRows);
+        paymentStatusFilter.addEventListener("change", filterRows);
+    </script>
+}

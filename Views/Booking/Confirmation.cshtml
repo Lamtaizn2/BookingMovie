@@ -1,4 +1,4 @@
-﻿@model nafCine.Models.Booking
+@model nafCine.Models.Booking
 
 @{
     ViewData["Title"] = "Xác Nhận Đặt Vé";
@@ -75,14 +75,14 @@
         <div class="ticket-section">
             <h4>Thông Tin Phim &amp; Rạp</h4>
             <p><strong>Tên Phim:</strong> @Model.Showtime.Movie.Title</p>
-            <p><strong>Rạp Chiếu:</strong> @Model.Showtime.Screen.RoomName</p>
-            <p><strong>Địa chỉ:</strong> @Model.Showtime.Screen.Cinema.Address</p>
+            <p><strong>Rạp Chiếu:</strong> @Model.Showtime.Room.RoomName</p>
+            <p><strong>Địa chỉ:</strong> @Model.Showtime.Room.Cinema.Address</p>
             <p><strong>Suất Chiếu:</strong> @Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</p>
         </div>
         <!-- Thông tin đơn đặt vé -->
         <div class="ticket-section">
             <h4>Thông Tin Đơn Đặt Vé</h4>
-            <p><strong>Ngày đặt:</strong> @Model.BookingDate.ToString("dd/MM/yyyy HH:mm")</p>
+            <p><strong>Ngày đặt:</strong> @Model.BookingDate?.ToString("dd/MM/yyyy HH:mm")</p>
             <p><strong>Tổng số tiền:</strong> @Model.TotalAmount.ToString("#,##0 VND")</p>
         </div>
         <hr />
@@ -90,10 +90,10 @@
         <div class="ticket-section">
             <h5>Danh Sách Ghế Đã Đặt</h5>
             <ul class="list-group">
-                @foreach (var bookedSeat in Model.BookedSeats)
+                @foreach (var bookedSeat in Model.BookingSeats)
                 {
                     <li class="list-group-item">
-                        Ghế: Hàng @bookedSeat.Seat?.RowNumber - Số @bookedSeat.Seat?.SeatNumber (@bookedSeat.Seat?.SeatClass)
+                        Ghế: Hàng @bookedSeat.Seat?.SeatRow - Số @bookedSeat.Seat?.SeatNumber (@bookedSeat.Seat?.SeatType)
                     </li>
                 }
             </ul>

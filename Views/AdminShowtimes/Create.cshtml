@@ -1,0 +1,159 @@
+﻿@model nafCine.Models.Showtime
+
+@{
+    ViewData["Title"] = "Thêm suất chiếu";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f6fb 0%, #eef2ff 100%);
+        }
+
+        .form-page {
+            padding: 42px 0 60px;
+        }
+
+        .form-shell {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .form-hero {
+            border-radius: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0f172a, #1f2937);
+            color: white;
+            box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+            margin-bottom: 24px;
+        }
+
+        .form-title {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .form-card {
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 22px 50px rgba(15,23,42,0.1);
+            border: 1px solid #e5e7eb;
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 900;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-weight: 700;
+            border: 1px solid #dbe3ef;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+            .action-row .btn {
+                border-radius: 999px;
+                padding: 12px 24px;
+                font-weight: 900;
+            }
+
+        .text-danger {
+            font-weight: 700;
+            font-size: 13px;
+        }
+    </style>
+}
+
+<div class="form-page">
+    <div class="container">
+        <div class="form-shell">
+            <div class="form-hero">
+                <h1 class="form-title">Thêm suất chiếu</h1>
+                <div class="form-subtitle">
+                    Chọn phim, phòng chiếu, thời gian và giá vé.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form asp-controller="AdminShowtimes" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="MovieId" class="form-label">Phim</label>
+                        <select asp-for="MovieId" asp-items="ViewBag.MovieId" class="form-select">
+                            <option value="">-- Chọn phim --</option>
+                        </select>
+                        <span asp-validation-for="MovieId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RoomId" class="form-label">Rạp / Phòng chiếu</label>
+                        <select asp-for="RoomId" asp-items="ViewBag.RoomId" class="form-select">
+                            <option value="">-- Chọn phòng chiếu --</option>
+                        </select>
+                        <span asp-validation-for="RoomId" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="StartTime" class="form-label">Thời gian bắt đầu</label>
+                            <input asp-for="StartTime"
+                                   type="datetime-local"
+                                   value="@Model.StartTime.ToString("yyyy-MM-ddTHH:mm")"
+                                   class="form-control" />
+                            <span asp-validation-for="StartTime" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EndTime" class="form-label">Thời gian kết thúc</label>
+                            <input asp-for="EndTime"
+                                   type="datetime-local"
+                                   value="@Model.EndTime.ToString("yyyy-MM-ddTHH:mm")"
+                                   class="form-control" />
+                            <span asp-validation-for="EndTime" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="BasePrice" class="form-label">Giá vé</label>
+                        <input asp-for="BasePrice" type="number" min="0" step="1000" class="form-control" />
+                        <span asp-validation-for="BasePrice" class="text-danger"></span>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="submit" class="btn btn-primary">
+                            Lưu suất chiếu
+                        </button>
+
+                        <a asp-controller="AdminShowtimes" asp-action="Index" class="btn btn-secondary">
+                            Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

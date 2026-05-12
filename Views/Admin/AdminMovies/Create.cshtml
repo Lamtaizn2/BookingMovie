@@ -1,0 +1,259 @@
+﻿@model nafCine.Models.Movie
+
+@{
+    ViewData["Title"] = "Thêm phim";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(13,110,253,0.16), transparent 28%), linear-gradient(135deg, #f3f6fb 0%, #eef2ff 100%);
+        }
+
+        .movie-form-page {
+            padding: 42px 0 60px;
+        }
+
+        .form-shell {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .form-hero {
+            border-radius: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0f172a, #1f2937);
+            color: white;
+            box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+            margin-bottom: 24px;
+        }
+
+        .form-title {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .form-card {
+            border-radius: 30px;
+            background: white;
+            box-shadow: 0 22px 50px rgba(15,23,42,0.1);
+            border: 1px solid #e5e7eb;
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 900;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-weight: 700;
+            border: 1px solid #dbe3ef;
+        }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 4px rgba(13,110,253,0.12);
+            }
+
+        .preview-box {
+            border-radius: 24px;
+            background: #0f172a;
+            padding: 18px;
+            height: 100%;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #111827;
+        }
+
+        .preview-note {
+            color: #cbd5e1;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+            .action-row .btn {
+                border-radius: 999px;
+                padding: 12px 24px;
+                font-weight: 900;
+            }
+
+        .text-danger {
+            font-weight: 700;
+            font-size: 13px;
+        }
+    </style>
+}
+
+<div class="movie-form-page">
+    <div class="container">
+        <div class="form-shell">
+
+            <div class="form-hero">
+                <h1 class="form-title">Thêm phim mới</h1>
+                <div class="form-subtitle">
+                    Nhập thông tin phim, poster, trailer và trạng thái hiển thị trên trang người dùng.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form asp-controller="AdminMovies" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <label asp-for="Title" class="form-label">Tên phim</label>
+                                    <input asp-for="Title" class="form-control" placeholder="VD: Conan Movie" />
+                                    <span asp-validation-for="Title" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label asp-for="Status" class="form-label">Trạng thái</label>
+                                    <select asp-for="Status" class="form-select">
+                                        <option value="Đang chiếu">Đang chiếu</option>
+                                        <option value="Sắp chiếu">Sắp chiếu</option>
+                                        <option value="Ngừng chiếu">Ngừng chiếu</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label asp-for="Genre" class="form-label">Thể loại</label>
+                                    <input asp-for="Genre" class="form-control" placeholder="Hành động, hoạt hình..." />
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label asp-for="Duration" class="form-label">Thời lượng</label>
+                                    <input asp-for="Duration" type="number" min="1" class="form-control" />
+                                    <span asp-validation-for="Duration" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label asp-for="AgeRating" class="form-label">Độ tuổi</label>
+                                    <input asp-for="AgeRating" class="form-control" placeholder="P, 13+, 16+, 18+" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="ReleaseDate" class="form-label">Ngày chiếu</label>
+                                    <input asp-for="ReleaseDate" type="date" class="form-control" />
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Director" class="form-label">Đạo diễn</label>
+                                    <input asp-for="Director" class="form-control" />
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label asp-for="Actors" class="form-label">Diễn viên</label>
+                                    <input asp-for="Actors" class="form-control" />
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label asp-for="PosterImageUrl" class="form-label">Poster Image Url</label>
+                                    <input asp-for="PosterImageUrl"
+                                           id="posterInput"
+                                           class="form-control"
+                                           placeholder="/images/movies/conan.png" />
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label asp-for="PosterUrl" class="form-label">Poster Url</label>
+                                    <input asp-for="PosterUrl"
+                                           class="form-control"
+                                           placeholder="/images/movies/conan.png" />
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label asp-for="TrailerUrl" class="form-label">Trailer Url</label>
+                                    <input asp-for="TrailerUrl" class="form-control" placeholder="https://youtube.com/..." />
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label asp-for="Description" class="form-label">Mô tả</label>
+                                    <textarea asp-for="Description" rows="5" class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="preview-box">
+                                <img id="posterPreview"
+                                     src="/images/movies/no-image.png"
+                                     class="preview-img"
+                                     alt="Poster preview"
+                                     onerror="this.src='/images/movies/no-image.png';" />
+
+                                <div class="preview-note">
+                                    Xem trước poster phim
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="submit" class="btn btn-primary">
+                            Lưu phim
+                        </button>
+
+                        <a asp-controller="AdminMovies" asp-action="Index" class="btn btn-secondary">
+                            Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const posterInput = document.getElementById("posterInput");
+        const posterPreview = document.getElementById("posterPreview");
+
+        if (posterInput && posterPreview) {
+            posterInput.addEventListener("input", function () {
+                if (this.value.trim() === "") {
+                    posterPreview.src = "/images/movies/no-image.png";
+                } else {
+                    posterPreview.src = this.value.trim();
+                }
+            });
+        }
+    </script>
+}

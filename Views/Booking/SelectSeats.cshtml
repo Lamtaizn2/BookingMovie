@@ -1,66 +1,505 @@
-﻿@model nafCine.ViewModels.SeatSelectionViewModel;
+﻿@model nafCine.Models.Showtime
 
 @{
-    ViewData["Title"] = "Chọn Ghế";
+    ViewData["Title"] = "Chọn ghế";
+
+    var bookedSeatIds = ViewBag.BookedSeatIds as List<int> ?? new List<int>();
+
+    var seats = Model.Room.Seats
+        .OrderBy(s => s.SeatRow)
+        .ThenBy(s => s.SeatNumber)
+        .ToList();
+
+    var seatRows = seats
+        .GroupBy(s => s.SeatRow)
+        .OrderBy(g => g.Key)
+        .ToList();
 }
 
-<h2 class="text-center my-4">Chọn Ghế</h2>
+<style>
+    body {
+        background: radial-gradient(circle at top, #1b2a4a 0%, #0b1020 45%, #050814 100%);
+    }
 
-@if (Model.Seats == null || !Model.Seats.Any())
-{
-    <p class="text-danger text-center">Không có ghế nào được tạo trong hệ thống.</p>
-}
-else
-{
-    <form id="seatSelectionForm" asp-controller="Booking" asp-action="Checkout" method="post" class="text-center">
-        <input type="hidden" name="showtimeId" value="@Model.ShowtimeId" />
-        <input type="hidden" id="selectedSeats" name="selectedSeatIds" />
+    .seat-page {
+        min-height: 100vh;
+        color: white;
+        padding: 50px 0;
+    }
 
-        <div class="seat-layout d-inline-block">
-            @foreach (var row in Model.Seats.GroupBy(s => s.RowNumber))
-            {
-                <div class="seat-row d-flex justify-content-center mb-2">
-                    @foreach (var seat in row.OrderBy(s => s.SeatNumber))
-                    {
-                        var cssClass = seat.IsBooked ? "seat booked" : "seat available";
-                        <button type="button" class="@cssClass mx-1" data-seatid="@seat.SeatId" disabled="@seat.IsBooked">
-                            @seat.RowNumber@seat.SeatNumber
-                        </button>
-                    }
+    .booking-header {
+        border-radius: 28px;
+        padding: 28px;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+        margin-bottom: 32px;
+    }
+
+    .booking-title {
+        font-size: 34px;
+        font-weight: 900;
+        margin-bottom: 18px;
+    }
+
+    .booking-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .meta-card {
+        padding: 15px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .meta-label {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .meta-value {
+        font-weight: 800;
+        color: #fff;
+    }
+
+    .cinema-layout {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 28px;
+    }
+
+    .seat-zone {
+        border-radius: 30px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.12);
+        padding: 32px;
+        box-shadow: 0 24px 55px rgba(0,0,0,0.35);
+    }
+
+    .screen-wrap {
+        margin: 10px auto 38px;
+        max-width: 720px;
+        text-align: center;
+    }
+
+    .screen-line {
+        height: 18px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+        box-shadow: 0 0 35px rgba(56,189,248,0.9);
+        margin-bottom: 10px;
+    }
+
+    .screen-text {
+        color: #bae6fd;
+        font-weight: 900;
+        letter-spacing: 4px;
+        font-size: 13px;
+    }
+
+    .seat-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 13px;
+    }
+
+    .row-label {
+        width: 36px;
+        font-weight: 900;
+        color: #e2e8f0;
+        text-align: center;
+    }
+
+    .seat-btn {
+        width: 48px;
+        height: 44px;
+        border: none;
+        border-radius: 13px 13px 7px 7px;
+        font-weight: 900;
+        font-size: 13px;
+        transition: 0.22s ease;
+        position: relative;
+        box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18);
+    }
+
+        .seat-btn.normal {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .seat-btn.vip {
+            background: linear-gradient(135deg, #facc15, #f97316);
+            color: #111827;
+        }
+
+        .seat-btn:hover:not(:disabled) {
+            transform: translateY(-6px) scale(1.06);
+            box-shadow: 0 12px 22px rgba(255,255,255,0.22);
+        }
+
+        .seat-btn.selected {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 0 24px rgba(34,197,94,0.65);
+        }
+
+        .seat-btn.booked {
+            background: #475569;
+            color: #cbd5e1;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+    .legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 28px 0 0;
+    }
+
+    .legend-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #dbeafe;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .legend-box {
+        width: 24px;
+        height: 22px;
+        border-radius: 8px 8px 4px 4px;
+    }
+
+    .legend-normal {
+        background: #e2e8f0;
+    }
+
+    .legend-vip {
+        background: linear-gradient(135deg, #facc15, #f97316);
+    }
+
+    .legend-selected {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .legend-booked {
+        background: #475569;
+    }
+
+    .checkout-card {
+        position: sticky;
+        top: 25px;
+        height: fit-content;
+        border-radius: 28px;
+        padding: 26px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.07));
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+    }
+
+    .checkout-title {
+        font-size: 24px;
+        font-weight: 900;
+        margin-bottom: 20px;
+    }
+
+    .selected-list {
+        min-height: 54px;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.08);
+        color: #e2e8f0;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .price-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        color: #cbd5e1;
+    }
+
+    .total-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        margin-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .total-price {
+        font-size: 26px;
+        font-weight: 900;
+        color: #86efac;
+    }
+
+    .confirm-btn {
+        width: 100%;
+        border-radius: 999px;
+        padding: 14px;
+        font-weight: 900;
+        margin-top: 22px;
+        box-shadow: 0 14px 30px rgba(34,197,94,0.32);
+    }
+
+    .back-btn {
+        width: 100%;
+        border-radius: 999px;
+        padding: 12px;
+        font-weight: 800;
+        margin-top: 12px;
+    }
+
+    .alert-custom {
+        border-radius: 18px;
+        border: none;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 992px) {
+        .cinema-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .booking-meta {
+            grid-template-columns: 1fr;
+        }
+
+        .seat-zone {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="seat-page">
+    <div class="container">
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-custom mb-4">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="booking-header">
+            <h1 class="booking-title">Chọn ghế xem phim</h1>
+
+            <div class="booking-meta">
+                <div class="meta-card">
+                    <div class="meta-label">Phim</div>
+                    <div class="meta-value">@Model.Movie.Title</div>
                 </div>
-            }
+
+                <div class="meta-card">
+                    <div class="meta-label">Rạp</div>
+                    <div class="meta-value">@Model.Room.Cinema.CinemaName</div>
+                </div>
+
+                <div class="meta-card">
+                    <div class="meta-label">Phòng chiếu</div>
+                    <div class="meta-value">@Model.Room.RoomName</div>
+                </div>
+
+                <div class="meta-card">
+                    <div class="meta-label">Suất chiếu</div>
+                    <div class="meta-value">@Model.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+            </div>
         </div>
 
-        <div class="legend my-3">
-            <span class="legend-item available"></span> Ghế trống
-            <span class="legend-item selected"></span> Ghế đang chọn
-            <span class="legend-item booked"></span> Đã đặt
-        </div>
+        <div class="cinema-layout">
+            <div class="seat-zone">
+                <div class="screen-wrap">
+                    <div class="screen-line"></div>
+                    <div class="screen-text">MÀN HÌNH</div>
+                </div>
 
-        <button type="submit" class="btn btn-success mt-4">Đặt Vé</button>
-    </form>
-}
+                @if (seatRows.Any())
+                {
+                    foreach (var row in seatRows)
+                    {
+                        <div class="seat-row">
+                            <div class="row-label">@row.Key</div>
+
+                            @foreach (var seat in row)
+                            {
+                                var isBooked = bookedSeatIds.Contains(seat.SeatId);
+                                var seatName = $"{seat.SeatRow}{seat.SeatNumber}";
+                                var isVip = seat.SeatType == "VIP";
+                                var seatPrice = isVip ? Model.BasePrice + 20000 : Model.BasePrice;
+
+                                if (isBooked)
+                                {
+                                    <button type="button"
+                                            class="seat-btn booked @(isVip ? "vip" : "normal")"
+                                            data-seat-id="@seat.SeatId"
+                                            data-seat-name="@seatName"
+                                            data-seat-price="@seatPrice"
+                                            disabled>
+                                        @seatName
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="seat-btn @(isVip ? "vip" : "normal")"
+                                            data-seat-id="@seat.SeatId"
+                                            data-seat-name="@seatName"
+                                            data-seat-price="@seatPrice">
+                                        @seatName
+                                    </button>
+                                }
+                            }
+                        </div>
+                    }
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box legend-normal"></div>
+                            Ghế thường
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-box legend-vip"></div>
+                            Ghế VIP
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-box legend-selected"></div>
+                            Đang chọn
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-box legend-booked"></div>
+                            Đã đặt
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        Phòng này chưa có ghế.
+                    </div>
+                }
+            </div>
+
+            <div class="checkout-card">
+                <div class="checkout-title">Thông tin vé</div>
+
+                <div class="price-line">
+                    <span>Giá ghế thường</span>
+                    <strong>@Model.BasePrice.ToString("N0") VNĐ</strong>
+                </div>
+
+                <div class="price-line">
+                    <span>Phụ thu VIP</span>
+                    <strong>20,000 VNĐ</strong>
+                </div>
+
+                <div class="mt-4 mb-2 fw-bold">Ghế đã chọn</div>
+                <div class="selected-list" id="selectedSeatText">
+                    Chưa chọn ghế
+                </div>
+
+                <div class="total-line">
+                    <span class="fw-bold">Tổng tiền</span>
+                    <span class="total-price"><span id="totalPrice">0</span> VNĐ</span>
+                </div>
+
+                <form asp-controller="Booking"
+                      asp-action="ConfirmBooking"
+                      method="post"
+                      id="bookingForm">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="showtimeId" value="@Model.ShowtimeId" />
+
+                    <div id="selectedSeatInputs"></div>
+
+                    <button type="submit" class="btn btn-success confirm-btn" id="confirmBtn" disabled>
+                        Xác nhận đặt vé
+                    </button>
+                </form>
+
+                <a asp-controller="Movie"
+                       asp-action="Details"
+                       asp-route-id="@Model.MovieId"
+                       class="btn btn-outline-light back-btn">
+                    Quay lại chọn suất
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Lấy tất cả các ghế có lớp 'available'
-        const availableSeats = document.querySelectorAll('.seat.available');
-        availableSeats.forEach(function(seat) {
-            seat.addEventListener('click', function() {
-                // Nếu ghế vừa được nhấn đã có lớp 'selected', bỏ đi; nếu chưa có thì thêm vào
-                seat.classList.toggle('selected');
+    const seatButtons = document.querySelectorAll(".seat-btn:not(.booked)");
+    const selectedSeatText = document.getElementById("selectedSeatText");
+    const totalPrice = document.getElementById("totalPrice");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const selectedSeatInputs = document.getElementById("selectedSeatInputs");
 
-                // Cập nhật giá trị của input ẩn nếu cần thiết
-                // Ví dụ: cập nhật một danh sách các id ghế đã chọn
-                updateSelectedSeats();
-            });
+    let selectedSeats = [];
+
+    seatButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const seatId = this.dataset.seatId;
+            const seatName = this.dataset.seatName;
+            const seatPrice = Number(this.dataset.seatPrice);
+
+            if (this.classList.contains("selected")) {
+                this.classList.remove("selected");
+                selectedSeats = selectedSeats.filter(s => s.id !== seatId);
+            } else {
+                this.classList.add("selected");
+
+                selectedSeats.push({
+                    id: seatId,
+                    name: seatName,
+                    price: seatPrice
+                });
+            }
+
+            updateSelectedSeats();
+        });
+    });
+
+    function updateSelectedSeats() {
+        selectedSeatInputs.innerHTML = "";
+
+        if (selectedSeats.length === 0) {
+            selectedSeatText.innerText = "Chưa chọn ghế";
+            totalPrice.innerText = "0";
+            confirmBtn.disabled = true;
+            return;
+        }
+
+        selectedSeatText.innerText = selectedSeats.map(s => s.name).join(", ");
+
+        const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+        totalPrice.innerText = total.toLocaleString("vi-VN");
+
+        selectedSeats.forEach(seat => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "selectedSeatIds";
+            input.value = seat.id;
+            selectedSeatInputs.appendChild(input);
         });
 
-        function updateSelectedSeats() {
-            // Lấy các ghế có lớp 'selected'
-            const selectedSeats = document.querySelectorAll('.seat.selected');
-            const selectedIds = Array.from(selectedSeats).map(seat => seat.getAttribute('data-seatid'));
-            document.getElementById('selectedSeats').value = selectedIds.join(',');
-        }
-    });
+        confirmBtn.disabled = false;
+    }
 </script>

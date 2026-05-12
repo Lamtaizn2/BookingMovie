@@ -41,7 +41,7 @@ namespace nafCine.Migrations
                     ReleaseDate = table.Column<DateOnly>(type: "date", nullable: true),
                     Genre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     TrailerURL = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    PosterImageURL = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    PosterUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     AgeRating = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true)
                 },
                 constraints: table =>

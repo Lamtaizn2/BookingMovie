@@ -1,42 +1,220 @@
-﻿@model nafCine.ViewModels.RegisterViewModel
-<div class="registration-wrapper">
+@model nafCine.ViewModels.RegisterViewModel
 
-<div class="registration-container">
-<h2>Đăng Ký</h2>
-
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+@{
+    ViewData["Title"] = "Đăng ký";
 }
 
-<form asp-action="Register" method="post">
-    <div>
-        <label>Tên đăng nhập:</label>
-        <input asp-for="Username" class="form-control" required />
-        <span asp-validation-for="Username" class="text-danger"></span>
+<style>
+    body {
+        background: linear-gradient(135deg, #07111f, #111827);
+        min-height: 100vh;
+    }
+
+    .registration-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 15px;
+    }
+
+    .registration-box {
+        width: 100%;
+        max-width: 980px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+        backdrop-filter: blur(18px);
+    }
+
+    .registration-container {
+        padding: 42px;
+        background: white;
+    }
+
+        .registration-container h2 {
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+    .register-subtitle {
+        color: #6b7280;
+        font-weight: 600;
+        margin-bottom: 28px;
+    }
+
+    .form-label {
+        font-weight: 800;
+        color: #374151;
+        margin-bottom: 7px;
+    }
+
+    .form-control {
+        border-radius: 15px;
+        padding: 12px 14px;
+        font-weight: 600;
+        border: 1px solid #dbe3ef;
+    }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13,110,253,0.12);
+        }
+
+    .btn-register {
+        width: 100%;
+        border-radius: 999px;
+        padding: 13px;
+        font-weight: 900;
+        margin-top: 12px;
+    }
+
+    .login-link {
+        margin-top: 22px;
+        text-align: center;
+        font-weight: 700;
+        color: #6b7280;
+    }
+
+        .login-link a {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: 900;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+
+    .logo-container {
+        padding: 42px;
+        background: radial-gradient(circle at top, rgba(56,189,248,0.25), transparent 38%), linear-gradient(135deg, #0f172a, #111827);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .logo-text {
+        font-size: 42px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+        .logo-text span {
+            color: #38bdf8;
+        }
+
+    .logo-container p {
+        color: #cbd5e1;
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .alert {
+        border-radius: 16px;
+        font-weight: 700;
+    }
+
+    .text-danger {
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 768px) {
+        .registration-box {
+            grid-template-columns: 1fr;
+        }
+
+        .logo-container {
+            display: none;
+        }
+
+        .registration-container {
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="registration-wrapper">
+    <div class="registration-box">
+
+        <div class="registration-container">
+            <h2>Đăng ký tài khoản</h2>
+            <div class="register-subtitle">
+                Tạo tài khoản để đặt vé và theo dõi vé của bạn.
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Họ và tên</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Nhập họ và tên" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="Nhập email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label">Số điện thoại</label>
+                    <input asp-for="Phone" class="form-control" placeholder="Nhập số điện thoại" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Mật khẩu</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Nhập mật khẩu" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-register">
+                    Đăng ký
+                </button>
+            </form>
+
+            <div class="login-link">
+                Đã có tài khoản?
+                <a asp-controller="Account" asp-action="Login">
+                    Đăng nhập ngay
+                </a>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <h2 class="logo-text">naf<span>Cine</span></h2>
+            <p>Enjoy your life</p>
+        </div>
+
     </div>
-    <div>
-        <label>Email:</label>
-        <input asp-for="Email" class="form-control" required />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div>
-        <label>Mật khẩu:</label>
-        <input asp-for="Password" type="password" class="form-control" required />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-    <div>
-        <label>Xác nhận mật khẩu:</label>
-        <input asp-for="ConfirmPassword" type="password" class="form-control" required />
-        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Đăng Ký</button>
-</form>
 </div>
-    
-    <div class="logo-container">
 
-        <h2 class="text-center my-4 logo-text">nafCinema</h2>
-        <p class="text-center">Enjoy your life</p>
-    </div>
-
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

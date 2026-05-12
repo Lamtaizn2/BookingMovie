@@ -1,0 +1,69 @@
+﻿@model List<nafCine.Models.Movie>
+
+@{
+    ViewData["Title"] = "Quản lý phim";
+}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">Quản lý phim</h2>
+
+    <a asp-controller="AdminMovies" asp-action="Create" class="btn btn-primary mb-3">
+        Thêm phim
+    </a>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Poster</th>
+                <th>Tên phim</th>
+                <th>Thể loại</th>
+                <th>Thời lượng</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.MovieId</td>
+
+                    <td>
+                        <img src="@movie.PosterImageUrl"
+                             style="width:70px;height:95px;object-fit:cover;border-radius:10px;"
+                             onerror="this.src='/images/movies/no-image.png';" />
+                    </td>
+
+                    <td>@movie.Title</td>
+                    <td>@movie.Genre</td>
+                    <td>@movie.Duration phút</td>
+                    <td>@movie.Status</td>
+
+                    <td>
+                        <a asp-controller="AdminMovies"
+                               asp-action="Edit"
+                               asp-route-id="@movie.MovieId"
+                               class="btn btn-warning btn-sm">
+                            Sửa
+                        </a>
+
+                        <form asp-controller="AdminMovies"
+                              asp-action="Delete"
+                              asp-route-id="@movie.MovieId"
+                              method="post"
+                              style="display:inline;"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa phim này không?');">
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

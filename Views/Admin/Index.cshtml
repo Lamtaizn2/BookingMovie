@@ -1,50 +1,522 @@
-﻿@{
-    ViewData["Title"] = "Trang Quản Trị";
+@model List<nafCine.Models.Movie>
+
+@{
+    ViewData["Title"] = "Quản lý phim";
+
+    var movies = Model ?? new List<nafCine.Models.Movie>();
+
+    var totalMovies = movies.Count;
+    var nowShowing = movies.Count(m => m.Status == "Đang chiếu");
+    var comingSoon = movies.Count(m => m.Status == "Sắp chiếu");
+    var stopped = movies.Count(m => m.Status == "Ngừng chiếu");
 }
 
-<h2 class="text-center">Quản Lý Rạp Phim</h2>
+@functions {
+    string StatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đang chiếu" => "status-success",
+            "Sắp chiếu" => "status-info",
+            "Ngừng chiếu" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
 
-<!-- Thống Kê -->
-<div class="row">
-    <div class="col-md-3">
-        <div class="card text-bg-primary mb-3">
-            <div class="card-body text-center">
-                <h4>Tổng Số Phim</h4>
-                <h2>@ViewBag.MovieCount</h2>
+    string PosterOf(nafCine.Models.Movie movie)
+    {
+        if (!string.IsNullOrWhiteSpace(movie.PosterImageUrl))
+        {
+            return movie.PosterImageUrl;
+        }
+
+        if (!string.IsNullOrWhiteSpace(movie.PosterUrl))
+        {
+            return movie.PosterUrl;
+        }
+
+        return "/images/movies/no-image.png";
+    }
+}
+
+@section Styles {
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3f6fb 0%, #eef2ff 100%);
+        }
+
+        .admin-movie-page {
+            padding: 42px 0 60px;
+        }
+
+        .admin-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .page-title {
+            font-size: 34px;
+            font-weight: 900;
+            color: #111827;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .add-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 12px 22px;
+            box-shadow: 0 12px 26px rgba(13,110,253,0.22);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+            transition: 0.28s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px rgba(15,23,42,0.13);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            right: -42px;
+            top: -42px;
+            opacity: 0.14;
+        }
+
+        .stat-blue::after {
+            background: #0d6efd;
+        }
+
+        .stat-green::after {
+            background: #22c55e;
+        }
+
+        .stat-orange::after {
+            background: #f97316;
+        }
+
+        .stat-red::after {
+            background: #ef4444;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: #111827;
+            line-height: 1;
+        }
+
+        .toolbar-card {
+            background: white;
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 22px;
+        }
+
+        .toolbar-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 14px;
+        }
+
+        .control-label {
+            color: #374151;
+            font-weight: 900;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .admin-control {
+            border-radius: 16px;
+            border: 1px solid #dbe3ef;
+            padding: 12px 14px;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .admin-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13,110,253,0.12);
+        }
+
+        .alert {
+            border-radius: 18px;
+            font-weight: 800;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .movie-card-admin {
+            background: white;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 18px 42px rgba(15,23,42,0.1);
+            border: 1px solid #e5e7eb;
+            transition: 0.28s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card-admin:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(15,23,42,0.16);
+        }
+
+        .poster-box {
+            height: 330px;
+            position: relative;
+            overflow: hidden;
+            background: #111827;
+        }
+
+        .poster-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.35s ease;
+        }
+
+        .movie-card-admin:hover .poster-img {
+            transform: scale(1.08);
+            filter: brightness(72%);
+        }
+
+        .status-pill {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 900;
+            font-size: 13px;
+            backdrop-filter: blur(12px);
+        }
+
+        .status-success {
+            background: rgba(34,197,94,0.92);
+            color: white;
+        }
+
+        .status-info {
+            background: rgba(59,130,246,0.92);
+            color: white;
+        }
+
+        .status-danger {
+            background: rgba(239,68,68,0.92);
+            color: white;
+        }
+
+        .status-secondary {
+            background: rgba(100,116,139,0.92);
+            color: white;
+        }
+
+        .movie-body {
+            padding: 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #111827;
+            margin-bottom: 10px;
+            min-height: 45px;
+        }
+
+        .movie-meta {
+            color: #64748b;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .movie-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .movie-actions .btn {
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 8px 13px;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 28px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 18px 42px rgba(15,23,42,0.08);
+            color: #64748b;
+            font-weight: 800;
+        }
+
+        @@media (max-width: 1200px) {
+            .movie-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @@media (max-width: 992px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .toolbar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .stat-grid,
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+}
+
+<div class="admin-movie-page">
+    <div class="container">
+
+        <div class="admin-heading">
+            <div>
+                <h1 class="page-title">Quản lý phim</h1>
+                <div class="page-subtitle">
+                    Thêm, chỉnh sửa, quản lý poster, trạng thái và thông tin phim.
+                </div>
+            </div>
+
+            <a asp-controller="AdminMovies" asp-action="Create" class="btn btn-primary add-btn">
+                + Thêm phim mới
+            </a>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card stat-blue">
+                <div class="stat-label">Tổng phim</div>
+                <div class="stat-value">@totalMovies</div>
+            </div>
+
+            <div class="stat-card stat-green">
+                <div class="stat-label">Đang chiếu</div>
+                <div class="stat-value">@nowShowing</div>
+            </div>
+
+            <div class="stat-card stat-orange">
+                <div class="stat-label">Sắp chiếu</div>
+                <div class="stat-value">@comingSoon</div>
+            </div>
+
+            <div class="stat-card stat-red">
+                <div class="stat-label">Ngừng chiếu</div>
+                <div class="stat-value">@stopped</div>
             </div>
         </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-bg-success mb-3">
-            <div class="card-body text-center">
-                <h4>Tổng Số Rạp Chiếu</h4>
-                <h1>@ViewBag.CinemaCount</h1>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="toolbar-card">
+            <div class="toolbar-grid">
+                <div>
+                    <div class="control-label">Tìm kiếm</div>
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control admin-control"
+                           placeholder="Tìm tên phim, thể loại, đạo diễn, diễn viên..." />
+                </div>
+
+                <div>
+                    <div class="control-label">Trạng thái</div>
+                    <select id="statusFilter" class="form-select admin-control">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="Đang chiếu">Đang chiếu</option>
+                        <option value="Sắp chiếu">Sắp chiếu</option>
+                        <option value="Ngừng chiếu">Ngừng chiếu</option>
+                    </select>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-bg-warning mb-3">
-            <div class="card-body text-center">
-                <h4>Tổng Số Phòng Chiếu</h4>
-                <h2>@ViewBag.ScreenCount</h2>
+
+        @if (movies.Any())
+        {
+            <div class="movie-grid" id="movieGrid">
+                @foreach (var movie in movies)
+                {
+                    var searchText = $"{movie.Title} {movie.Genre} {movie.Director} {movie.Actors} {movie.Status}".ToLower();
+                    var poster = PosterOf(movie);
+
+                    <div class="movie-card-admin movie-item"
+                         data-search="@searchText"
+                         data-status="@(movie.Status ?? "")">
+
+                        <div class="poster-box">
+                            <img src="@poster"
+                                 class="poster-img"
+                                 alt="@movie.Title"
+                                 onerror="this.src='/images/movies/no-image.png';" />
+
+                            <span class="status-pill @StatusClass(movie.Status)">
+                                @(movie.Status ?? "Không rõ")
+                            </span>
+                        </div>
+
+                        <div class="movie-body">
+                            <div class="movie-title">@movie.Title</div>
+
+                            <div class="movie-meta">
+                                <div><strong>Thể loại:</strong> @movie.Genre</div>
+                                <div><strong>Thời lượng:</strong> @movie.Duration phút</div>
+                                <div><strong>Độ tuổi:</strong> @movie.AgeRating</div>
+                                <div><strong>Ngày chiếu:</strong> @(movie.ReleaseDate?.ToString("dd/MM/yyyy") ?? "Chưa có")</div>
+                                <div><strong>Suất chiếu:</strong> @movie.Showtimes.Count</div>
+                            </div>
+
+                            <div class="movie-actions">
+                                <a asp-controller="AdminMovies"
+                                   asp-action="Edit"
+                                   asp-route-id="@movie.MovieId"
+                                   class="btn btn-warning flex-fill">
+                                    Sửa
+                                </a>
+
+                                <form asp-controller="AdminMovies"
+                                      asp-action="Delete"
+                                      asp-route-id="@movie.MovieId"
+                                      method="post"
+                                      class="flex-fill"
+                                      onsubmit="return confirm('Bạn có chắc muốn xóa phim @movie.Title không?');">
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="btn btn-danger w-100">
+                                        Xóa
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
             </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card text-bg-danger mb-3">
-            <div class="card-body text-center">
-                <h4>Tổng Số Suất Chiếu</h4>
-                <h2>@ViewBag.ShowtimeCount</h2>
+
+            <div id="emptyState" class="empty-state mt-4" style="display:none;">
+                Không tìm thấy phim phù hợp.
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                Chưa có phim nào trong hệ thống.
+            </div>
+        }
     </div>
 </div>
 
-<!-- Quản Lý -->
-<div class="list-group mt-4">
-    <a asp-action="CreateMovie" class="list-group-item list-group-item-action">🎬 Thêm Phim Mới</a>
-    <a asp-action="CreateCinema" class="list-group-item list-group-item-action">🏢 Thêm Rạp Chiếu</a>
-    <a asp-action="CreateScreen" class="list-group-item list-group-item-action">📽️ Thêm Phòng Chiếu</a>
-    <a asp-action="CreateShowtime" class="list-group-item list-group-item-action">🕒 Thêm Suất Chiếu</a>
-    <a asp-action="CreateTicketPrice" class="list-group-item list-group-item-action">💰 Thêm Giá Vé</a>
-</div>
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const movieItems = document.querySelectorAll(".movie-item");
+        const emptyState = document.getElementById("emptyState");
+
+        function filterMovies() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const status = statusFilter.value;
+
+            let count = 0;
+
+            movieItems.forEach(item => {
+                const searchText = item.dataset.search || "";
+                const itemStatus = item.dataset.status || "";
+
+                const matchKeyword = keyword === "" || searchText.includes(keyword);
+                const matchStatus = status === "" || itemStatus === status;
+
+                if (matchKeyword && matchStatus) {
+                    item.style.display = "";
+                    count++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            if (emptyState) {
+                emptyState.style.display = count === 0 ? "block" : "none";
+            }
+        }
+
+        if (searchInput && statusFilter) {
+            searchInput.addEventListener("input", filterMovies);
+            statusFilter.addEventListener("change", filterMovies);
+        }
+    </script>
+}

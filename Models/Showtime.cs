@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
@@ -10,18 +10,20 @@ public partial class Showtime
 
     public int MovieId { get; set; }
 
-    public int ScreenId { get; set; }
+    public int RoomId { get; set; }
 
     public DateTime StartTime { get; set; }
 
     public DateTime EndTime { get; set; }
-    //public int CinemaId { get; set; }
-    //public virtual required Cinema Cinema { get; set; }
-    
+
+    public decimal BasePrice { get; set; }
+
     [ValidateNever]
     public virtual Movie Movie { get; set; } = null!;
+
     [ValidateNever]
-    public virtual Screen Screen { get; set; } = null!;
+    public virtual Room Room { get; set; } = null!;
+
+    [ValidateNever]
     public virtual ICollection<Booking> Bookings { get; set; } = new List<Booking>();
-    public virtual ICollection<TicketPrice> TicketPrices { get; set; } = new List<TicketPrice>();
 }

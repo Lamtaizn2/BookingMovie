@@ -1,186 +1,479 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
 using nafCine.Models;
-using nafCine.ViewModels;
 using System.Security.Claims;
-using System.Threading.Tasks;
 
 namespace nafCine.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Customer,Admin")]
     public class BookingController : Controller
     {
         private readonly NafCinemaContext _context;
+
         public BookingController(NafCinemaContext context)
         {
             _context = context;
         }
 
-        // Hiển thị trang chọn suất chiếu của phim
-        #region SelectShowtime
-        
-        public IActionResult SelectShowtime(int movieId)
-        {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-
-            if (userId == null)
-            {
-                TempData["RedirectAfterLogin"] = Url.Action("SelectShowtime", "Booking", new { movieId });
-                return RedirectToAction("Login", "Account");
-            }
-
-
-
-            // Nếu đã đăng nhập, tiếp tục chọn rạp
-            var showtimes = _context.Showtimes
-                .Where(s => s.MovieId == movieId)
-                .Include(s => s.Screen)
-                     .ThenInclude(screen => screen.Cinema)
-                .ToList();
-
-
-            return View(showtimes);
-        }
-        #endregion
-
-        // Trang đặt ghế
-        #region SelectSeats
+        // ==============================
+        // 1. HIỂN THỊ TRANG CHỌN GHẾ
+        // ==============================
         [HttpGet]
         public async Task<IActionResult> SelectSeats(int showtimeId)
         {
-            if (showtimeId <= 0)
-            {
-                return NotFound(); // Nếu không có showtimeId hợp lệ, trả về lỗi
-            }
-
-            // Lấy thông tin suất chiếu để biết được phòng chiếu
             var showtime = await _context.Showtimes
-                .Include(s => s.Screen)
+                .Include(s => s.Movie)
+                .Include(s => s.Room)
+                    .ThenInclude(r => r.Cinema)
+                .Include(s => s.Room)
+                    .ThenInclude(r => r.Seats)
                 .FirstOrDefaultAsync(s => s.ShowtimeId == showtimeId);
+
             if (showtime == null)
             {
                 return NotFound();
             }
 
-            // Lấy danh sách ghế của phòng chiếu hiện tại
-            var seats = await _context.Seats
-                .Where(s => s.ScreenId == showtime.ScreenId)
-                .Include(s => s.BookedSeats)
-                    .ThenInclude(bs => bs.Booking)
-                .ToListAsync();
-
-            // Lấy danh sách các ghế đã đặt qua bảng BookedSeats
-            var bookedSeatIds = await _context.BookedSeats
-                .Where(bs => bs.Booking.ShowtimeId == showtimeId)
+            var bookedSeatIds = await _context.BookingSeats
+                .Include(bs => bs.Booking)
+                .Where(bs => bs.Booking.ShowtimeId == showtimeId
+                          && bs.Booking.BookingStatus != "Đã hủy")
                 .Select(bs => bs.SeatId)
                 .ToListAsync();
 
-            // Chuyển đổi danh sách Seat thành SeatViewModel
-            var seatViewModels = seats.Select(s => new SeatViewModel
-            {
-                SeatId = s.SeatId,
-                RowNumber = s.RowNumber, // Gán đúng thông tin từ Model
-                SeatNumber = s.SeatNumber, // Gán đúng thông tin từ Model
-                IsBooked = bookedSeatIds.Contains(s.SeatId)
-            }).ToList();
+            ViewBag.BookedSeatIds = bookedSeatIds;
 
-            // Xác định số hàng và số cột (đây chỉ là ví dụ)
-            int rows = 5;
-            int columns = seatViewModels.Count / rows;
-            if (rows * columns < seatViewModels.Count)
-            {
-                columns++;
-            }
-
-            // Tạo đối tượng SeatSelectionViewModel
-            var viewModel = new SeatSelectionViewModel
-            {
-                Rows = rows,
-                Columns = columns,
-                Seats = seatViewModels,
-                ShowtimeId = showtimeId
-            };
-
-            ViewBag.Showtime = showtime; // Nếu bạn cần truyền thêm thông tin về suất chiếu
-            return View(viewModel);
+            return View(showtime);
         }
-        #endregion
 
-
-        // Xử lý thanh toán và đặt vé (đơn giản)
-        #region Checkout
+        // ==============================
+        // 2. XÁC NHẬN GHẾ ĐÃ CHỌN
+        // Tạo Booking trạng thái Chờ thanh toán
+        // ==============================
         [HttpPost]
-        public async Task<IActionResult> Checkout(int showtimeId, int[] selectedSeatIds)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmBooking(int showtimeId, List<int> selectedSeatIds)
         {
-            if (selectedSeatIds == null || selectedSeatIds.Length == 0)
+            if (selectedSeatIds == null || selectedSeatIds.Count == 0)
             {
-                TempData["ErrorMessage"] = "Bạn phải chọn ít nhất 1 ghế.";
+                TempData["Error"] = "Vui lòng chọn ít nhất một ghế.";
                 return RedirectToAction("SelectSeats", new { showtimeId });
             }
 
-            // Kiểm tra nếu người dùng đã đăng nhập
-            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            //var userIdString = HttpContext.Session.GetString("UserId");
-            Console.WriteLine($"UserId khi đặt vé: {userIdString}");
+            selectedSeatIds = selectedSeatIds.Distinct().ToList();
 
-            if (string.IsNullOrEmpty(userIdString))
+            var userId = GetCurrentUserId();
+
+            if (userId == null)
             {
-                
-                TempData["RedirectAfterLogin"] = Url.Action("Checkout", "Booking", new { showtimeId, selectedSeatIds });
+                TempData["Error"] = "Bạn cần đăng nhập trước khi đặt vé.";
                 return RedirectToAction("Login", "Account");
             }
 
-            int userId = int.Parse(userIdString);
+            var showtime = await _context.Showtimes
+                .Include(s => s.Room)
+                .FirstOrDefaultAsync(s => s.ShowtimeId == showtimeId);
 
-
-            var booking = new Booking
+            if (showtime == null)
             {
-                UserId = userId,
-                ShowtimeId = showtimeId,
-                BookingDate = DateTime.Now,
-                TotalAmount = selectedSeatIds.Length * 100000
-            };
-            _context.Bookings.Add(booking);
-            await _context.SaveChangesAsync();
+                return NotFound();
+            }
 
-            foreach (var seatId in selectedSeatIds)
+            var seats = await _context.Seats
+                .Where(s => selectedSeatIds.Contains(s.SeatId) && s.RoomId == showtime.RoomId)
+                .ToListAsync();
+
+            if (seats.Count != selectedSeatIds.Count)
             {
-                var bookedSeat = new BookedSeat
+                TempData["Error"] = "Có ghế không hợp lệ. Vui lòng chọn lại.";
+                return RedirectToAction("SelectSeats", new { showtimeId });
+            }
+
+            var alreadyBookedSeatIds = await _context.BookingSeats
+                .Include(bs => bs.Booking)
+                .Where(bs => bs.Booking.ShowtimeId == showtimeId
+                          && bs.Booking.BookingStatus != "Đã hủy"
+                          && selectedSeatIds.Contains(bs.SeatId))
+                .Select(bs => bs.SeatId)
+                .ToListAsync();
+
+            if (alreadyBookedSeatIds.Any())
+            {
+                TempData["Error"] = "Một số ghế vừa được người khác đặt. Vui lòng chọn lại.";
+                return RedirectToAction("SelectSeats", new { showtimeId });
+            }
+
+            using var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                decimal totalAmount = 0;
+
+                var booking = new Booking
+                {
+                    UserId = userId.Value,
+                    ShowtimeId = showtimeId,
+                    BookingDate = DateTime.Now,
+                    BookingStatus = "Chờ thanh toán",
+                    TotalAmount = 0
+                };
+
+                _context.Bookings.Add(booking);
+                await _context.SaveChangesAsync();
+
+                foreach (var seat in seats)
+                {
+                    decimal seatPrice = showtime.BasePrice;
+
+                    if (string.Equals(seat.SeatType, "VIP", StringComparison.OrdinalIgnoreCase))
+                    {
+                        seatPrice += 20000;
+                    }
+
+                    totalAmount += seatPrice;
+
+                    var bookingSeat = new BookingSeat
+                    {
+                        BookingId = booking.BookingId,
+                        SeatId = seat.SeatId,
+                        Price = seatPrice
+                    };
+
+                    _context.BookingSeats.Add(bookingSeat);
+                }
+
+                booking.TotalAmount = totalAmount;
+
+                var payment = new Payment
                 {
                     BookingId = booking.BookingId,
-                    SeatId = seatId
+                    PaymentMethod = null,
+                    PaymentStatus = "Chưa thanh toán",
+                    PaidAt = null
                 };
-                _context.BookedSeats.Add(bookedSeat);
+
+                _context.Payments.Add(payment);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return RedirectToAction("Payment", new { bookingId = booking.BookingId });
             }
-            await _context.SaveChangesAsync();
+            catch
+            {
+                await transaction.RollbackAsync();
 
-            return RedirectToAction("Confirmation", new { bookingId = booking.BookingId });
+                TempData["Error"] = "Có lỗi xảy ra khi xác nhận vé. Vui lòng thử lại.";
+                return RedirectToAction("SelectSeats", new { showtimeId });
+            }
         }
-        #endregion
 
-        #region Confirmation
-        public async Task<IActionResult> Confirmation(int bookingId)
+        // ==============================
+        // 3. TRANG CHỌN HÌNH THỨC THANH TOÁN + HIỆN QR
+        // ==============================
+        [HttpGet]
+        public async Task<IActionResult> Payment(int bookingId)
         {
-            var booking = await _context.Bookings
-            .Include(b => b.Showtime)
-                .ThenInclude(s => s.Movie)
-            .Include(b => b.Showtime)
-                .ThenInclude(s => s.Screen.Cinema)
-            .Include(b => b.BookedSeats)
-                .ThenInclude(bs => bs.Seat)  // Đảm bảo load dữ liệu từ bảng Seats
-            .FirstOrDefaultAsync(b => b.BookingId == bookingId);
+            var booking = await GetBookingDetail(bookingId);
 
             if (booking == null)
+            {
                 return NotFound();
+            }
+
+            if (!CanAccessBooking(booking))
+            {
+                return Forbid();
+            }
+
+            if (booking.BookingStatus == "Đã đặt")
+            {
+                return RedirectToAction("Success", new { bookingId });
+            }
 
             return View(booking);
         }
-        #endregion
 
+        // ==============================
+        // 4. SAU KHI CHỌN HÌNH THỨC THANH TOÁN
+        // Lưu PaymentMethod, sau đó chuyển sang Review
+        // ==============================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReviewPayment(int bookingId, string paymentMethod)
+        {
+            if (string.IsNullOrWhiteSpace(paymentMethod))
+            {
+                TempData["Error"] = "Vui lòng chọn hình thức thanh toán.";
+                return RedirectToAction("Payment", new { bookingId });
+            }
 
+            var booking = await _context.Bookings
+                .Include(b => b.Payments)
+                .FirstOrDefaultAsync(b => b.BookingId == bookingId);
 
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            if (!CanAccessBooking(booking))
+            {
+                return Forbid();
+            }
+
+            var payment = booking.Payments.FirstOrDefault();
+
+            if (payment == null)
+            {
+                payment = new Payment
+                {
+                    BookingId = booking.BookingId
+                };
+
+                _context.Payments.Add(payment);
+            }
+
+            payment.PaymentMethod = paymentMethod;
+            payment.PaymentStatus = "Đang chờ xác nhận";
+
+            booking.BookingStatus = "Chờ xác nhận";
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Review", new { bookingId });
+        }
+
+        // ==============================
+        // 5. TRANG KIỂM TRA LẠI THÔNG TIN LẦN CUỐI
+        // ==============================
+        [HttpGet]
+        public async Task<IActionResult> Review(int bookingId)
+        {
+            var booking = await GetBookingDetail(bookingId);
+
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            if (!CanAccessBooking(booking))
+            {
+                return Forbid();
+            }
+
+            if (booking.BookingStatus == "Đã đặt")
+            {
+                return RedirectToAction("Success", new { bookingId });
+            }
+
+            return View(booking);
+        }
+
+        // ==============================
+        // 6. XÁC NHẬN ĐẶT VÉ THÀNH CÔNG
+        // Sau bước này mới cập nhật Đã thanh toán + Đã đặt
+        // ==============================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CompleteBooking(int bookingId)
+        {
+            var booking = await _context.Bookings
+                .Include(b => b.Payments)
+                .FirstOrDefaultAsync(b => b.BookingId == bookingId);
+
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            if (!CanAccessBooking(booking))
+            {
+                return Forbid();
+            }
+
+            var payment = booking.Payments.FirstOrDefault();
+
+            if (payment == null || string.IsNullOrWhiteSpace(payment.PaymentMethod))
+            {
+                TempData["Error"] = "Vui lòng chọn hình thức thanh toán trước.";
+                return RedirectToAction("Payment", new { bookingId });
+            }
+
+            payment.PaymentStatus = "Đã thanh toán";
+            payment.PaidAt = DateTime.Now;
+
+            booking.BookingStatus = "Đã đặt";
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Success", new { bookingId });
+        }
+
+        // ==============================
+        // 7. TRANG ĐẶT VÉ THÀNH CÔNG
+        // Chỉ hiện nếu đã thanh toán
+        // ==============================
+        [HttpGet]
+        public async Task<IActionResult> Success(int bookingId)
+        {
+            var booking = await GetBookingDetail(bookingId);
+
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            if (!CanAccessBooking(booking))
+            {
+                return Forbid();
+            }
+
+            var payment = booking.Payments.FirstOrDefault();
+
+            if (payment == null || payment.PaymentStatus != "Đã thanh toán")
+            {
+                return RedirectToAction("Payment", new { bookingId });
+            }
+
+            return View(booking);
+        }
+
+        // ==============================
+        // 8. VÉ CỦA TÔI
+        // ==============================
+        [HttpGet]
+        public async Task<IActionResult> MyTickets()
+        {
+            var userId = GetCurrentUserId();
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var bookings = await _context.Bookings
+                .Include(b => b.Showtime)
+                    .ThenInclude(s => s.Movie)
+                .Include(b => b.Showtime)
+                    .ThenInclude(s => s.Room)
+                        .ThenInclude(r => r.Cinema)
+                .Include(b => b.BookingSeats)
+                    .ThenInclude(bs => bs.Seat)
+                .Include(b => b.Payments)
+                .Where(b => b.UserId == userId.Value)
+                .OrderByDescending(b => b.BookingDate)
+                .ToListAsync();
+
+            return View(bookings);
+        }
+
+        // ==============================
+        // 9. HỦY VÉ PHÍA USER
+        // Chỉ cho hủy vé của chính mình và chưa qua giờ chiếu
+        // ==============================
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelMyTicket(int bookingId)
+        {
+            var userId = GetCurrentUserId();
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var booking = await _context.Bookings
+                .Include(b => b.Showtime)
+                .Include(b => b.Payments)
+                .FirstOrDefaultAsync(b => b.BookingId == bookingId && b.UserId == userId.Value);
+
+            if (booking == null)
+            {
+                return NotFound();
+            }
+
+            if (booking.BookingStatus == "Đã hủy")
+            {
+                return RedirectToAction("MyTickets");
+            }
+
+            if (booking.Showtime.StartTime <= DateTime.Now)
+            {
+                TempData["Error"] = "Không thể hủy vé vì suất chiếu đã bắt đầu hoặc đã kết thúc.";
+                return RedirectToAction("MyTickets");
+            }
+
+            booking.BookingStatus = "Đã hủy";
+
+            var payment = booking.Payments.FirstOrDefault();
+
+            if (payment != null)
+            {
+                payment.PaymentStatus = "Đã hủy";
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Hủy vé thành công.";
+            return RedirectToAction("MyTickets");
+        }
+
+        // ==============================
+        // HÀM LẤY CHI TIẾT BOOKING
+        // ==============================
+        private async Task<Booking?> GetBookingDetail(int bookingId)
+        {
+            return await _context.Bookings
+                .Include(b => b.User)
+                .Include(b => b.Showtime)
+                    .ThenInclude(s => s.Movie)
+                .Include(b => b.Showtime)
+                    .ThenInclude(s => s.Room)
+                        .ThenInclude(r => r.Cinema)
+                .Include(b => b.BookingSeats)
+                    .ThenInclude(bs => bs.Seat)
+                .Include(b => b.Payments)
+                .FirstOrDefaultAsync(b => b.BookingId == bookingId);
+        }
+
+        // ==============================
+        // HÀM KIỂM TRA USER CÓ ĐƯỢC XEM BOOKING NÀY KHÔNG
+        // Admin được xem tất cả, Customer chỉ xem vé của mình
+        // ==============================
+        private bool CanAccessBooking(Booking booking)
+        {
+            if (User.IsInRole("Admin"))
+            {
+                return true;
+            }
+
+            var userId = GetCurrentUserId();
+
+            return userId.HasValue && booking.UserId == userId.Value;
+        }
+
+        // ==============================
+        // HÀM LẤY USER ID ĐANG ĐĂNG NHẬP
+        // ==============================
+        private int? GetCurrentUserId()
+        {
+            var claimUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (int.TryParse(claimUserId, out int idFromClaim))
+            {
+                return idFromClaim;
+            }
+
+            var sessionUserId = HttpContext.Session.GetInt32("UserId");
+
+            if (sessionUserId.HasValue)
+            {
+                return sessionUserId.Value;
+            }
+
+            return null;
+        }
     }
 }

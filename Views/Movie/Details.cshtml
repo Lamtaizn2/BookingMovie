@@ -1,0 +1,353 @@
+@model nafCine.Models.Movie
+
+@{
+    ViewData["Title"] = "Chi tiết phim";
+
+    var poster = !string.IsNullOrWhiteSpace(Model.PosterImageUrl)
+        ? Model.PosterImageUrl
+        : !string.IsNullOrWhiteSpace(Model.PosterUrl)
+            ? Model.PosterUrl
+            : "/images/movies/no-image.png";
+
+    var cinemas = Model.Showtimes
+        .Where(s => s.Room != null && s.Room.Cinema != null && s.StartTime >= DateTime.Now)
+        .Select(s => s.Room.Cinema)
+        .GroupBy(c => c.CinemaId)
+        .Select(g => g.First())
+        .ToList();
+}
+
+@section Styles {
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(13,110,253,0.2), transparent 32%), linear-gradient(135deg, #07111f 0%, #0f172a 55%, #111827 100%);
+            color: white;
+        }
+
+        .movie-detail-page {
+            padding: 50px 0 70px;
+        }
+
+        .detail-card {
+            border-radius: 34px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.4);
+        }
+
+        .poster-wrap {
+            height: 590px;
+            background: #111827;
+            overflow: hidden;
+        }
+
+            .poster-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .movie-info {
+            padding: 38px;
+        }
+
+        .movie-title {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .movie-tag {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(13,110,253,0.22);
+            color: #bfdbfe;
+            border: 1px solid rgba(147,197,253,0.35);
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .info-box {
+            padding: 15px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .info-label {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .info-value {
+            color: white;
+            font-weight: 900;
+            margin-top: 4px;
+        }
+
+        .description {
+            color: #dbe4f0;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .booking-panel {
+            margin-top: 34px;
+            padding: 28px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 24px 58px rgba(0,0,0,0.32);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .cinema-select {
+            border-radius: 16px;
+            padding: 14px;
+            font-weight: 800;
+        }
+
+        .showtime-item {
+            display: none;
+        }
+
+        .showtime-card {
+            height: 100%;
+            border-radius: 22px;
+            padding: 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            transition: 0.28s ease;
+        }
+
+            .showtime-card:hover {
+                transform: translateY(-7px);
+                border-color: rgba(34,197,94,0.5);
+                box-shadow: 0 20px 42px rgba(0,0,0,0.32);
+            }
+
+        .time-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: #22c55e;
+            color: white;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .showtime-text {
+            color: #cbd5e1;
+            font-weight: 650;
+            line-height: 1.7;
+        }
+
+        .book-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 11px;
+        }
+
+        .empty-box {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(250,204,21,0.14);
+            border: 1px solid rgba(250,204,21,0.25);
+            color: #fde68a;
+            font-weight: 800;
+        }
+
+        @@media (max-width: 768px) {
+            .poster-wrap {
+                height: 430px;
+            }
+
+            .movie-title {
+                font-size: 32px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+}
+
+<div class="movie-detail-page">
+    <div class="container">
+
+        <div class="detail-card">
+            <div class="row g-0">
+                <div class="col-lg-4">
+                    <div class="poster-wrap">
+                        <img src="@poster"
+                             alt="@Model.Title"
+                             onerror="this.src='/images/movies/no-image.png';" />
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="movie-info">
+                        <h1 class="movie-title">@Model.Title</h1>
+
+                        <div class="tag-list">
+                            <span class="movie-tag">@Model.Genre</span>
+                            <span class="movie-tag">@Model.Duration phút</span>
+                            <span class="movie-tag">@Model.AgeRating</span>
+                            <span class="movie-tag">@Model.Status</span>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-box">
+                                <div class="info-label">Ngày chiếu</div>
+                                <div class="info-value">@(Model.ReleaseDate?.ToString("dd/MM/yyyy") ?? "Chưa có")</div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-label">Đạo diễn</div>
+                                <div class="info-value">@Model.Director</div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-label">Diễn viên</div>
+                                <div class="info-value">@Model.Actors</div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-label">Phân loại</div>
+                                <div class="info-value">@Model.AgeRating</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <strong>Mô tả:</strong><br />
+                            @Model.Description
+                        </div>
+
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light mt-4 rounded-pill fw-bold px-4">
+                            ← Quay lại trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-panel">
+            <h2 class="section-title">Chọn rạp và suất chiếu</h2>
+
+            @if (cinemas.Any())
+            {
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Chọn rạp</label>
+                    <select id="cinemaSelect" class="form-select cinema-select">
+                        <option value="">-- Chọn rạp bạn muốn xem --</option>
+
+                        @foreach (var cinema in cinemas)
+                        {
+                            <option value="@cinema.CinemaId">
+                                @cinema.CinemaName - @cinema.Address
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="row" id="showtimeArea">
+                    @foreach (var showtime in Model.Showtimes.Where(s => s.StartTime >= DateTime.Now).OrderBy(s => s.StartTime))
+                    {
+                        <div class="col-md-4 mb-4 showtime-item"
+                             data-cinema-id="@showtime.Room.CinemaId">
+
+                            <div class="showtime-card">
+                                <span class="time-badge">@showtime.StartTime.ToString("HH:mm")</span>
+
+                                <h5 class="fw-bold text-white">
+                                    @showtime.StartTime.ToString("dd/MM/yyyy")
+                                </h5>
+
+                                <div class="showtime-text">
+                                    <div><strong>Rạp:</strong> @showtime.Room.Cinema.CinemaName</div>
+                                    <div><strong>Phòng:</strong> @showtime.Room.RoomName</div>
+                                    <div><strong>Giá vé:</strong> @showtime.BasePrice.ToString("N0") VNĐ</div>
+                                </div>
+
+                                <a asp-controller="Booking"
+                                       asp-action="SelectSeats"
+                                       asp-route-showtimeId="@showtime.ShowtimeId"
+                                       class="btn btn-success w-100 book-btn mt-3">
+                                    Chọn suất chiếu
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div id="noCinemaMessage" class="empty-box">
+                    Vui lòng chọn rạp để xem suất chiếu.
+                </div>
+
+                <div id="noShowtimeMessage" class="empty-box" style="display:none;">
+                    Rạp này chưa có suất chiếu phù hợp.
+                </div>
+            }
+            else
+            {
+                <div class="empty-box">
+                    Phim này hiện chưa có suất chiếu.
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const cinemaSelect = document.getElementById("cinemaSelect");
+        const showtimeItems = document.querySelectorAll(".showtime-item");
+        const noCinemaMessage = document.getElementById("noCinemaMessage");
+        const noShowtimeMessage = document.getElementById("noShowtimeMessage");
+
+        if (cinemaSelect) {
+            cinemaSelect.addEventListener("change", function () {
+                const selectedCinemaId = this.value;
+                let count = 0;
+
+                showtimeItems.forEach(item => {
+                    const itemCinemaId = item.getAttribute("data-cinema-id");
+
+                    if (selectedCinemaId !== "" && itemCinemaId === selectedCinemaId) {
+                        item.style.display = "block";
+                        count++;
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+
+                noCinemaMessage.style.display = selectedCinemaId === "" ? "block" : "none";
+                noShowtimeMessage.style.display = selectedCinemaId !== "" && count === 0 ? "block" : "none";
+            });
+        }
+    </script>
+}

@@ -1,0 +1,56 @@
+﻿@model nafCine.Models.Booking
+
+@{
+    ViewData["Title"] = "Chi tiết vé";
+    var payment = Model.Payments.FirstOrDefault();
+}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">Chi tiết vé #@Model.BookingId</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>Thông tin khách hàng</h4>
+            <p><strong>Họ tên:</strong> @Model.User.FullName</p>
+            <p><strong>Email:</strong> @Model.User.Email</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>Thông tin vé</h4>
+            <p><strong>Phim:</strong> @Model.Showtime.Movie.Title</p>
+            <p><strong>Rạp:</strong> @Model.Showtime.Room.Cinema.CinemaName</p>
+            <p><strong>Phòng:</strong> @Model.Showtime.Room.RoomName</p>
+            <p><strong>Suất chiếu:</strong> @Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</p>
+            <p><strong>Tổng tiền:</strong> @Model.TotalAmount.ToString("N0") VNĐ</p>
+            <p><strong>Trạng thái vé:</strong> @Model.BookingStatus</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>Ghế</h4>
+
+            @foreach (var item in Model.BookingSeats.OrderBy(x => x.Seat.SeatRow).ThenBy(x => x.Seat.SeatNumber))
+            {
+                <span class="badge bg-success me-2 p-2">
+                    @item.Seat.SeatRow@item.Seat.SeatNumber
+                </span>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>Thanh toán</h4>
+            <p><strong>Phương thức:</strong> @(payment?.PaymentMethod ?? "Chưa có")</p>
+            <p><strong>Trạng thái:</strong> @(payment?.PaymentStatus ?? "Chưa thanh toán")</p>
+            <p><strong>Thời gian:</strong> @(payment?.PaidAt?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa có")</p>
+        </div>
+    </div>
+
+    <a asp-controller="AdminBookings" asp-action="Index" class="btn btn-secondary">
+        Quay lại
+    </a>
+</div>

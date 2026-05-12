@@ -1,0 +1,683 @@
+﻿@model List<nafCine.Models.Booking>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    var recentBookings = Model ?? new List<nafCine.Models.Booking>();
+
+    decimal totalRevenue = ViewBag.TotalRevenue ?? 0;
+    decimal todayRevenue = ViewBag.TodayRevenue ?? 0;
+
+    int totalMovies = ViewBag.TotalMovies ?? 0;
+    int totalCinemas = ViewBag.TotalCinemas ?? 0;
+    int totalRooms = ViewBag.TotalRooms ?? 0;
+    int totalShowtimes = ViewBag.TotalShowtimes ?? 0;
+    int totalBookings = ViewBag.TotalBookings ?? 0;
+    int successBookings = ViewBag.SuccessBookings ?? 0;
+    int pendingBookings = ViewBag.PendingBookings ?? 0;
+    int cancelledBookings = ViewBag.CancelledBookings ?? 0;
+    int todayBookings = ViewBag.TodayBookings ?? 0;
+}
+
+@functions {
+    string BookingStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đã đặt" => "status-success",
+            "Chờ thanh toán" => "status-warning",
+            "Chờ xác nhận" => "status-info",
+            "Đã hủy" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
+
+    string PaymentStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đã thanh toán" => "status-success",
+            "Chưa thanh toán" => "status-warning",
+            "Đang chờ xác nhận" => "status-info",
+            "Đã hủy" => "status-danger",
+            _ => "status-secondary"
+        };
+    }
+}
+
+@section Styles {
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(13,110,253,0.18), transparent 32%), radial-gradient(circle at top right, rgba(168,85,247,0.18), transparent 35%), linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+        }
+
+        .dashboard-page {
+            min-height: 100vh;
+            padding: 42px 0 70px;
+            color: white;
+        }
+
+        .dashboard-hero {
+            border-radius: 34px;
+            padding: 34px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+            border: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.38);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+            .dashboard-hero::before {
+                content: "";
+                position: absolute;
+                width: 320px;
+                height: 320px;
+                border-radius: 50%;
+                background: rgba(56,189,248,0.22);
+                right: -120px;
+                top: -130px;
+                filter: blur(4px);
+            }
+
+            .dashboard-hero::after {
+                content: "";
+                position: absolute;
+                width: 220px;
+                height: 220px;
+                border-radius: 50%;
+                background: rgba(34,197,94,0.18);
+                left: 42%;
+                bottom: -140px;
+                filter: blur(6px);
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(13,110,253,0.22);
+            border: 1px solid rgba(147,197,253,0.3);
+            color: #bfdbfe;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            color: #cbd5e1;
+            font-size: 16px;
+            max-width: 720px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+            .hero-actions .btn {
+                border-radius: 999px;
+                padding: 12px 22px;
+                font-weight: 900;
+                box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            border-radius: 28px;
+            padding: 24px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 22px 46px rgba(0,0,0,0.28);
+            transition: 0.28s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 30px 60px rgba(0,0,0,0.38);
+            }
+
+            .stat-card::after {
+                content: "";
+                position: absolute;
+                width: 130px;
+                height: 130px;
+                border-radius: 50%;
+                right: -52px;
+                top: -48px;
+                opacity: 0.2;
+            }
+
+        .stat-blue::after {
+            background: #38bdf8;
+        }
+
+        .stat-green::after {
+            background: #22c55e;
+        }
+
+        .stat-orange::after {
+            background: #f97316;
+        }
+
+        .stat-purple::after {
+            background: #a855f7;
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 34px;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .stat-note {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.9fr;
+            gap: 24px;
+        }
+
+        .admin-panel {
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 24px 58px rgba(0,0,0,0.32);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            font-size: 21px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .panel-subtitle {
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .quick-actions {
+            padding: 22px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .quick-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: 0.25s ease;
+            color: white;
+        }
+
+            .quick-link:hover {
+                transform: translateX(8px);
+                background: rgba(13,110,253,0.22);
+                border-color: rgba(147,197,253,0.35);
+                color: white;
+            }
+
+        .quick-title {
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        .quick-desc {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .quick-arrow {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .mini-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            padding: 0 22px 22px;
+        }
+
+        .mini-stat {
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .mini-label {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .mini-value {
+            margin-top: 6px;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+        }
+
+        .booking-table-wrap {
+            overflow-x: auto;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            margin: 0;
+        }
+
+            .dashboard-table thead th {
+                color: #cbd5e1;
+                background: rgba(255,255,255,0.06);
+                border-bottom: 1px solid rgba(255,255,255,0.12);
+                padding: 15px 16px;
+                font-size: 13px;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                white-space: nowrap;
+            }
+
+            .dashboard-table tbody td {
+                color: #f8fafc;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                padding: 16px;
+                vertical-align: middle;
+                font-weight: 650;
+            }
+
+            .dashboard-table tbody tr {
+                transition: 0.22s ease;
+            }
+
+                .dashboard-table tbody tr:hover {
+                    background: rgba(255,255,255,0.07);
+                }
+
+        .booking-code {
+            display: inline-flex;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: rgba(13,110,253,0.22);
+            color: #bfdbfe;
+            font-weight: 900;
+        }
+
+        .customer-name {
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .customer-small {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .money {
+            color: #86efac;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+            .status-pill::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+        .status-success {
+            background: rgba(34,197,94,0.16);
+            color: #86efac;
+        }
+
+        .status-warning {
+            background: rgba(250,204,21,0.16);
+            color: #fde68a;
+        }
+
+        .status-info {
+            background: rgba(59,130,246,0.18);
+            color: #bfdbfe;
+        }
+
+        .status-danger {
+            background: rgba(239,68,68,0.18);
+            color: #fecaca;
+        }
+
+        .status-secondary {
+            background: rgba(148,163,184,0.18);
+            color: #cbd5e1;
+        }
+
+        .view-all-btn {
+            border-radius: 999px;
+            font-weight: 900;
+            padding: 9px 16px;
+        }
+
+        .empty-state {
+            padding: 50px 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-weight: 800;
+        }
+
+        @@media (max-width: 1200px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .dashboard-hero {
+                padding: 26px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .stat-grid,
+            .mini-stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+}
+
+<div class="dashboard-page">
+    <div class="container">
+
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    Admin Control Center
+                </div>
+
+                <h1 class="hero-title">
+                    Bảng điều khiển quản trị
+                </h1>
+
+                <div class="hero-subtitle">
+                    Quản lý toàn bộ hệ thống đặt vé phim: phim đang chiếu, suất chiếu, rạp, phòng chiếu, đơn đặt vé, thanh toán và doanh thu.
+                </div>
+
+                <div class="hero-actions">
+                    <a asp-controller="AdminMovies" asp-action="Index" class="btn btn-primary">
+                        Quản lý phim
+                    </a>
+
+                    <a asp-controller="AdminBookings" asp-action="Index" class="btn btn-success">
+                        Quản lý đơn vé
+                    </a>
+
+                    <a asp-controller="AdminShowtimes" asp-action="Index" class="btn btn-warning">
+                        Quản lý suất chiếu
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light">
+                        Xem trang User
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card stat-blue">
+                <div class="stat-label">Tổng doanh thu</div>
+                <div class="stat-value">@totalRevenue.ToString("N0")</div>
+                <div class="stat-note">VNĐ từ các vé đã đặt</div>
+            </div>
+
+            <div class="stat-card stat-green">
+                <div class="stat-label">Doanh thu hôm nay</div>
+                <div class="stat-value">@todayRevenue.ToString("N0")</div>
+                <div class="stat-note">VNĐ trong ngày hiện tại</div>
+            </div>
+
+            <div class="stat-card stat-orange">
+                <div class="stat-label">Tổng đơn vé</div>
+                <div class="stat-value">@totalBookings</div>
+                <div class="stat-note">@successBookings vé đã đặt, @pendingBookings đơn đang chờ</div>
+            </div>
+
+            <div class="stat-card stat-purple">
+                <div class="stat-label">Suất chiếu</div>
+                <div class="stat-value">@totalShowtimes</div>
+                <div class="stat-note">@totalMovies phim, @totalCinemas rạp, @totalRooms phòng</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Truy cập nhanh</h2>
+                        <div class="panel-subtitle">Các khu vực quản trị thường dùng</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <a asp-controller="AdminMovies" asp-action="Index" class="quick-link">
+                        <div>
+                            <div class="quick-title">Quản lý phim</div>
+                            <div class="quick-desc">Thêm, sửa, xóa phim và poster</div>
+                        </div>
+                        <div class="quick-arrow">→</div>
+                    </a>
+
+                    <a asp-controller="AdminBookings" asp-action="Index" class="quick-link">
+                        <div>
+                            <div class="quick-title">Quản lý vé</div>
+                            <div class="quick-desc">Theo dõi đơn đặt vé và thanh toán</div>
+                        </div>
+                        <div class="quick-arrow">→</div>
+                    </a>
+
+                    <a asp-controller="AdminShowtimes" asp-action="Index" class="quick-link">
+                        <div>
+                            <div class="quick-title">Quản lý suất chiếu</div>
+                            <div class="quick-desc">Thiết lập phim, phòng và giờ chiếu</div>
+                        </div>
+                        <div class="quick-arrow">→</div>
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Index" class="quick-link">
+                        <div>
+                            <div class="quick-title">Xem giao diện User</div>
+                            <div class="quick-desc">Kiểm tra trải nghiệm đặt vé của khách</div>
+                        </div>
+                        <div class="quick-arrow">→</div>
+                    </a>
+                </div>
+
+                <div class="mini-stat-grid">
+                    <div class="mini-stat">
+                        <div class="mini-label">Đơn hôm nay</div>
+                        <div class="mini-value">@todayBookings</div>
+                    </div>
+
+                    <div class="mini-stat">
+                        <div class="mini-label">Đơn đã hủy</div>
+                        <div class="mini-value">@cancelledBookings</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Đơn đặt vé gần đây</h2>
+                        <div class="panel-subtitle">Theo dõi nhanh các giao dịch mới nhất</div>
+                    </div>
+
+                    <a asp-controller="AdminBookings" asp-action="Index" class="btn btn-outline-light view-all-btn">
+                        Xem tất cả
+                    </a>
+                </div>
+
+                <div class="booking-table-wrap">
+                    @if (recentBookings.Any())
+                    {
+                        <table class="table dashboard-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Khách hàng</th>
+                                    <th>Phim</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Vé</th>
+                                    <th>Thanh toán</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var booking in recentBookings)
+                                {
+                                    var payment = booking.Payments.FirstOrDefault();
+                                    var bookingStatus = booking.BookingStatus ?? "Không rõ";
+                                    var paymentStatus = payment?.PaymentStatus ?? "Chưa thanh toán";
+
+                                    <tr>
+                                        <td>
+                                            <span class="booking-code">#@booking.BookingId</span>
+                                        </td>
+
+                                        <td>
+                                            <div class="customer-name">@booking.User.FullName</div>
+                                            <div class="customer-small">@booking.User.Email</div>
+                                        </td>
+
+                                        <td>
+                                            <div class="customer-name">@booking.Showtime.Movie.Title</div>
+                                            <div class="customer-small">@booking.Showtime.Room.Cinema.CinemaName</div>
+                                        </td>
+
+                                        <td>
+                                            <div class="customer-name">@booking.BookingDate?.ToString("dd/MM/yyyy")</div>
+                                            <div class="customer-small">@booking.BookingDate?.ToString("HH:mm")</div>
+                                        </td>
+
+                                        <td>
+                                            <span class="money">@booking.TotalAmount.ToString("N0") VNĐ</span>
+                                        </td>
+
+                                        <td>
+                                            <span class="status-pill @BookingStatusClass(bookingStatus)">
+                                                @bookingStatus
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="status-pill @PaymentStatusClass(paymentStatus)">
+                                                @paymentStatus
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            Chưa có đơn đặt vé nào trong hệ thống.
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

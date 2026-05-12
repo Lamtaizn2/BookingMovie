@@ -1,0 +1,347 @@
+﻿@model nafCine.Models.Booking
+
+@{
+    ViewData["Title"] = "Thanh toán";
+
+    var seats = Model.BookingSeats
+        .OrderBy(bs => bs.Seat.SeatRow)
+        .ThenBy(bs => bs.Seat.SeatNumber)
+        .ToList();
+
+    var seatNames = seats
+        .Select(bs => $"{bs.Seat.SeatRow}{bs.Seat.SeatNumber}")
+        .ToList();
+
+    var movieFormat = "2D Phụ đề";
+}
+
+<style>
+    body {
+        background: radial-gradient(circle at top, #1b2a4a 0%, #0b1020 45%, #050814 100%);
+    }
+
+    .payment-page {
+        min-height: 100vh;
+        padding: 60px 0;
+        color: white;
+    }
+
+    .payment-wrapper {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 390px;
+        gap: 28px;
+    }
+
+    .info-card,
+    .payment-card {
+        border-radius: 30px;
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.14);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+        padding: 30px;
+    }
+
+    .page-title {
+        font-size: 34px;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+        color: #cbd5e1;
+        margin-bottom: 28px;
+    }
+
+    .section-title {
+        font-size: 22px;
+        font-weight: 900;
+        margin: 26px 0 16px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .info-box {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .info-label {
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-weight: 900;
+        color: #fff;
+    }
+
+    .seat-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .seat-pill {
+        padding: 9px 15px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        font-weight: 900;
+    }
+
+    .payment-option {
+        display: block;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.13);
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+        .payment-option:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56,189,248,0.8);
+            box-shadow: 0 14px 28px rgba(56,189,248,0.16);
+        }
+
+        .payment-option input {
+            margin-right: 10px;
+        }
+
+    .qr-box {
+        display: none;
+        margin-top: 22px;
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(56,189,248,0.35);
+        text-align: center;
+    }
+
+    .qr-image {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 18px;
+        background: white;
+        padding: 10px;
+        margin-bottom: 14px;
+    }
+
+    .qr-note {
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .total-box {
+        margin-top: 24px;
+        padding: 20px;
+        border-radius: 22px;
+        background: rgba(250,204,21,0.13);
+        border: 1px solid rgba(250,204,21,0.3);
+    }
+
+    .total-label {
+        color: #fde68a;
+        font-weight: 800;
+    }
+
+    .total-price {
+        font-size: 30px;
+        font-weight: 900;
+        color: #facc15;
+    }
+
+    .pay-btn {
+        width: 100%;
+        border-radius: 999px;
+        padding: 14px;
+        font-weight: 900;
+        margin-top: 22px;
+        box-shadow: 0 14px 30px rgba(34,197,94,0.32);
+    }
+
+    .back-btn {
+        width: 100%;
+        border-radius: 999px;
+        padding: 12px;
+        font-weight: 800;
+        margin-top: 12px;
+    }
+
+    @@media (max-width: 992px) {
+        .payment-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="payment-page">
+    <div class="container">
+        <div class="payment-wrapper">
+
+            <div class="info-card">
+                <h1 class="page-title">Thông tin vé</h1>
+                <div class="page-subtitle">
+                    Chọn hình thức thanh toán. Sau khi quét QR, bạn sẽ kiểm tra lại thông tin lần cuối rồi mới xác nhận đặt vé.
+                </div>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <div class="section-title">Thông tin đặt vé</div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Tên phim</div>
+                        <div class="info-value">@Model.Showtime.Movie.Title</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Rạp</div>
+                        <div class="info-value">@Model.Showtime.Room.Cinema.CinemaName</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Thời gian</div>
+                        <div class="info-value">@Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Phòng chiếu</div>
+                        <div class="info-value">@Model.Showtime.Room.RoomName</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Định dạng</div>
+                        <div class="info-value">@movieFormat</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Số lượng ghế</div>
+                        <div class="info-value">@seats.Count ghế</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Số ghế</div>
+
+                <div class="seat-list">
+                    @foreach (var seatName in seatNames)
+                    {
+                        <span class="seat-pill">@seatName</span>
+                    }
+                </div>
+
+                <div class="section-title">Thông tin người nhận</div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Họ tên</div>
+                        <div class="info-value">@Model.User.FullName</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Gmail</div>
+                        <div class="info-value">@Model.User.Email</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-card">
+                <h2 class="section-title" style="margin-top:0;">Hình thức thanh toán</h2>
+
+                <form asp-controller="Booking" asp-action="ReviewPayment" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="bookingId" value="@Model.BookingId" />
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Chuyển khoản ngân hàng" data-qr="/images/payment/qr-bank.png" />
+                        Chuyển khoản ngân hàng
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Ví điện tử MoMo" data-qr="/images/payment/qr-momo.png" />
+                        Ví điện tử MoMo
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Ví điện tử ZaloPay" data-qr="/images/payment/qr-zalopay.png" />
+                        Ví điện tử ZaloPay
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Thanh toán tại quầy" data-qr="/images/payment/qr-counter.png" />
+                        Thanh toán tại quầy
+                    </label>
+
+                    <div id="qrBox" class="qr-box">
+                        <img id="qrImage" class="qr-image" src="" alt="QR thanh toán" />
+
+                        <div class="qr-note">
+                            Quét mã QR để thanh toán.<br />
+                            Nội dung chuyển khoản: <strong>NAFCINE @Model.BookingId</strong><br />
+                            Số tiền: <strong>@Model.TotalAmount.ToString("N0") VNĐ</strong>
+                        </div>
+                    </div>
+
+                    <div class="total-box">
+                        <div class="total-label">Tổng tiền</div>
+                        <div class="total-price">@Model.TotalAmount.ToString("N0") VNĐ</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success pay-btn" id="continueBtn" disabled>
+                        Tiếp tục.
+                    </button>
+
+                    <a asp-controller="Booking"
+                           asp-action="SelectSeats"
+                           asp-route-showtimeId="@Model.ShowtimeId"
+                           class="btn btn-outline-light back-btn">
+                        Quay lại chọn ghế
+                    </a>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const paymentRadios = document.querySelectorAll("input[name='paymentMethod']");
+    const qrBox = document.getElementById("qrBox");
+    const qrImage = document.getElementById("qrImage");
+    const continueBtn = document.getElementById("continueBtn");
+
+    paymentRadios.forEach(radio => {
+        radio.addEventListener("change", function () {
+            const qrSrc = this.getAttribute("data-qr");
+
+            qrImage.src = qrSrc;
+            qrBox.style.display = "block";
+            continueBtn.disabled = false;
+        });
+    });
+</script>

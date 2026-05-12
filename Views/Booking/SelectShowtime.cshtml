@@ -1,35 +1,48 @@
-﻿@model IEnumerable<nafCine.Models.Showtime>
+@model nafCine.Models.Showtime
 
 @{
-    ViewData["Title"] = "Chọn Suất Chiếu";
+    ViewData["Title"] = "Chọn ghế";
 }
 
-<h2 class="mb-4">Chọn Suất Chiếu</h2>
+<div class="container mt-5">
+    <h2 class="fw-bold">Chọn ghế</h2>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Ngày chiếu</th>
-            <th>Giờ bắt đầu</th>
-            <th>Giờ kết thúc</th>
-            <th>Phòng chiếu</th>
-            <th>Hành động</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var show in Model)
-        {
-            <tr>
-                <td>@show.StartTime.ToString("dd/MM/yyyy")</td>
-                <td>@show.StartTime.ToString("HH:mm")</td>
-                <td>@show.EndTime.ToString("HH:mm")</td>
-                <td>@show.Screen?.RoomName</td>
-                <td>
-                    <a asp-controller="Booking" asp-action="SelectSeats" asp-route-showtimeId="@show.ShowtimeId" class="btn btn-primary">
-                        Chọn Ghế
-                    </a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+    <div class="mb-4">
+        <p><strong>Phim:</strong> @Model.Movie.Title</p>
+        <p><strong>Rạp:</strong> @Model.Room.Cinema.CinemaName</p>
+        <p><strong>Phòng:</strong> @Model.Room.RoomName</p>
+        <p><strong>Suất chiếu:</strong> @Model.StartTime.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Giá vé:</strong> @Model.BasePrice.ToString("N0") VNĐ</p>
+    </div>
+
+    <div class="text-center bg-dark text-white py-2 rounded mb-4">
+        MÀN HÌNH
+    </div>
+
+    @if (Model.Room.Seats != null && Model.Room.Seats.Any())
+    {
+        <div class="row">
+            @foreach (var seat in Model.Room.Seats.OrderBy(s => s.SeatRow).ThenBy(s => s.SeatNumber))
+            {
+                <div class="col-2 col-md-1 mb-2">
+                    <button class="btn btn-outline-primary w-100">
+                        @seat.SeatRow@seat.SeatNumber
+                    </button>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            Phòng này chưa có ghế.
+        </div>
+    }
+
+    <a asp-controller="Movie"
+           asp-action="Details"
+           asp-route-id="@Model.MovieId"
+           class="btn btn-secondary mt-4">
+        Quay lại
+    </a>
+</div>

@@ -1,5 +1,5 @@
-﻿using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace nafCine.Models;
 
@@ -7,15 +7,17 @@ public partial class Seat
 {
     public int SeatId { get; set; }
 
-    public int ScreenId { get; set; }
+    public int RoomId { get; set; }
 
-    public string RowNumber { get; set; } = null!;
+    public string SeatRow { get; set; } = null!;
 
     public int SeatNumber { get; set; }
 
-    public string SeatClass { get; set; } = null!;
+    public string? SeatType { get; set; } = "Thường";
 
-    public virtual ICollection<BookedSeat> BookedSeats { get; set; } = new List<BookedSeat>();
+    [ValidateNever]
+    public virtual Room Room { get; set; } = null!;
 
-    public virtual Screen Screen { get; set; } = null!;
+    [ValidateNever]
+    public virtual ICollection<BookingSeat> BookingSeats { get; set; } = new List<BookingSeat>();
 }

@@ -1,24 +1,33 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace nafCine.ViewModels
 {
     public class RegisterViewModel
     {
-        [Required]
-        [StringLength(100)]
-        public required string Username { get; set; }
+        [Display(Name = "Tên đăng nhập")]
+        public string? Username { get; set; }
 
-        [Required]
-        [EmailAddress]
-        public required string Email { get; set; }
+        [Display(Name = "Họ tên")]
+        public string? FullName { get; set; }
 
-        [Required]
+        [Display(Name = "Số điện thoại")]
+        public string? Phone { get; set; }
+
+        [Required(ErrorMessage = "Vui lòng nhập email")]
+        [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+        [Display(Name = "Email")]
+        public string Email { get; set; } = null!;
+
+        [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
+        [MinLength(6, ErrorMessage = "Mật khẩu phải có ít nhất 6 ký tự")]
         [DataType(DataType.Password)]
-        public required string Password { get; set; }
+        [Display(Name = "Mật khẩu")]
+        public string Password { get; set; } = null!;
 
-        [Required]
+        [Required(ErrorMessage = "Vui lòng nhập lại mật khẩu")]
         [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "Mật khẩu xác nhận không khớp.")]
-        public required string ConfirmPassword { get; set; }
+        [Compare("Password", ErrorMessage = "Mật khẩu nhập lại không khớp")]
+        [Display(Name = "Nhập lại mật khẩu")]
+        public string ConfirmPassword { get; set; } = null!;
     }
 }
