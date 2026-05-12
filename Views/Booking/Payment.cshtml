@@ -3,16 +3,28 @@
 @{
     ViewData["Title"] = "Thanh toán";
 
-    var seats = Model.BookingSeats
+    var seats = Model.BookingSeats?
         .OrderBy(bs => bs.Seat.SeatRow)
         .ThenBy(bs => bs.Seat.SeatNumber)
-        .ToList();
+        .ToList() ?? new List<BookingSeat>();
 
     var seatNames = seats
         .Select(bs => $"{bs.Seat.SeatRow}{bs.Seat.SeatNumber}")
         .ToList();
 
     var movieFormat = "2D Phụ đề";
+    
+    // Lấy danh sách combo từ booking
+    var bookingCombos = Model.BookingCombos?.ToList() ?? new List<BookingCombo>();
+    var hasCombos = bookingCombos.Any();
+    
+    // Calculate totals
+    var seatTotal = seats.Sum(s => s.Price);
+    var comboTotal = bookingCombos.Sum(bc => bc.Quantity * bc.UnitPrice);
+    var displayTotalAmount = seatTotal + comboTotal;
+    
+    // Use the calculated total or the model's TotalAmount
+    var finalTotalAmount = Model.TotalAmount > 0 ? Model.TotalAmount : displayTotalAmount;
 }
 
 <style>
@@ -119,9 +131,91 @@
         box-shadow: 0 12px 24px rgba(34,197,94,0.25);
     }
 
+    .combo-area {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .combo-title {
+        font-size: 20px;
+        font-weight: 900;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .combo-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .combo-item-payment {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .combo-info-payment {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+    }
+
+    .combo-img-payment {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .combo-name-payment {
+        font-weight: 800;
+        font-size: 14px;
+    }
+
+    .combo-price-payment {
+        font-size: 12px;
+        color: #86efac;
+    }
+
+    .combo-quantity-payment {
+        font-weight: 800;
+        color: #facc15;
+        min-width: 40px;
+        text-align: center;
+    }
+
     .payment-card {
         position: sticky;
         top: 24px;
+    }
+
+    .price-breakdown {
+        margin-bottom: 20px;
+    }
+
+    .price-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        font-size: 14px;
+    }
+
+    .price-item.total {
+        border-bottom: none;
+        margin-top: 10px;
+        padding-top: 15px;
+        font-size: 18px;
+        font-weight: 900;
     }
 
     .payment-options {
@@ -143,24 +237,24 @@
         position: relative;
     }
 
-        .payment-option:hover {
-            transform: translateY(-4px);
-            background: rgba(255,255,255,0.12);
-            border-color: rgba(56,189,248,0.45);
-            box-shadow: 0 14px 34px rgba(0,0,0,0.28);
-        }
+    .payment-option:hover {
+        transform: translateY(-4px);
+        background: rgba(255,255,255,0.12);
+        border-color: rgba(56,189,248,0.45);
+        box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    }
 
-        .payment-option input {
-            width: 18px;
-            height: 18px;
-            accent-color: #22c55e;
-        }
+    .payment-option input {
+        width: 18px;
+        height: 18px;
+        accent-color: #22c55e;
+    }
 
-        .payment-option.active {
-            border-color: rgba(34,197,94,0.65);
-            background: rgba(34,197,94,0.13);
-            box-shadow: 0 0 0 4px rgba(34,197,94,0.08);
-        }
+    .payment-option.active {
+        border-color: rgba(34,197,94,0.65);
+        background: rgba(34,197,94,0.13);
+        box-shadow: 0 0 0 4px rgba(34,197,94,0.08);
+    }
 
     .pay-logo {
         width: 74px;
@@ -178,25 +272,10 @@
         box-shadow: 0 10px 22px rgba(0,0,0,0.25);
     }
 
-    .bank-logo {
-        background: linear-gradient(135deg, #0f766e, #22c55e);
-    }
-
-    .momo-logo {
-        background: linear-gradient(135deg, #a50064, #d82d8b);
-        font-size: 14px;
-    }
-
-    .zalo-logo {
-        background: linear-gradient(135deg, #0068ff, #00a3ff);
-        font-size: 13px;
-    }
-
-    .cash-logo {
-        background: linear-gradient(135deg, #f59e0b, #f97316);
-        color: #111827;
-        font-size: 13px;
-    }
+    .bank-logo { background: linear-gradient(135deg, #0f766e, #22c55e); }
+    .momo-logo { background: linear-gradient(135deg, #a50064, #d82d8b); font-size: 14px; }
+    .zalo-logo { background: linear-gradient(135deg, #0068ff, #00a3ff); font-size: 13px; }
+    .cash-logo { background: linear-gradient(135deg, #f59e0b, #f97316); color: #111827; font-size: 13px; }
 
     .payment-name {
         flex: 1;
@@ -212,26 +291,6 @@
         margin-top: 4px;
     }
 
-    .total-box {
-        border-radius: 22px;
-        padding: 22px;
-        background: rgba(250,204,21,0.12);
-        border: 1px solid rgba(250,204,21,0.35);
-        margin-bottom: 24px;
-    }
-
-    .total-label {
-        color: #fde68a;
-        font-weight: 900;
-        margin-bottom: 8px;
-    }
-
-    .total-price {
-        font-size: 34px;
-        font-weight: 900;
-        color: #facc15;
-    }
-
     .continue-btn {
         width: 100%;
         border-radius: 999px;
@@ -240,11 +299,11 @@
         box-shadow: 0 14px 30px rgba(34,197,94,0.28);
     }
 
-        .continue-btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
+    .continue-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
 
     .back-btn {
         width: 100%;
@@ -252,6 +311,16 @@
         padding: 13px;
         font-weight: 900;
         margin-top: 12px;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .back-btn:hover {
+        background: rgba(255,255,255,0.2);
+        color: white;
     }
 
     .alert-custom {
@@ -264,11 +333,9 @@
         .payment-layout {
             grid-template-columns: 1fr;
         }
-
         .payment-card {
             position: static;
         }
-
         .info-grid {
             grid-template-columns: 1fr;
         }
@@ -300,22 +367,22 @@
                 <div class="info-grid">
                     <div class="info-box">
                         <div class="info-label">Tên phim</div>
-                        <div class="info-value">@Model.Showtime.Movie.Title</div>
+                        <div class="info-value">@Model.Showtime?.Movie?.Title</div>
                     </div>
 
                     <div class="info-box">
                         <div class="info-label">Rạp</div>
-                        <div class="info-value">@Model.Showtime.Room.Cinema.CinemaName</div>
+                        <div class="info-value">@Model.Showtime?.Room?.Cinema?.CinemaName</div>
                     </div>
 
                     <div class="info-box">
                         <div class="info-label">Thời gian</div>
-                        <div class="info-value">@Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                        <div class="info-value">@Model.Showtime?.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
                     </div>
 
                     <div class="info-box">
                         <div class="info-label">Phòng chiếu</div>
-                        <div class="info-value">@Model.Showtime.Room.RoomName</div>
+                        <div class="info-value">@Model.Showtime?.Room?.RoomName</div>
                     </div>
 
                     <div class="info-box">
@@ -331,37 +398,86 @@
 
                 <div class="seat-area">
                     <div class="seat-title">Số ghế</div>
-
                     <div class="seat-list">
                         @foreach (var seatName in seatNames)
                         {
-                            <div class="seat-pill">
-                                @seatName
-                            </div>
+                            <div class="seat-pill">@seatName</div>
                         }
                     </div>
                 </div>
+
+                <!-- Hiển thị danh sách combo đã chọn -->
+                @if (hasCombos)
+                {
+                    <div class="combo-area">
+                        <div class="combo-title">
+                            <i class="bi bi-cup-straw"></i> Combo đã chọn
+                        </div>
+                        <div class="combo-list">
+                            @foreach (var bookingCombo in bookingCombos)
+                            {
+                                var combo = bookingCombo.Combo;
+                                <div class="combo-item-payment">
+                                    <div class="combo-info-payment">
+                                        <img src="@(string.IsNullOrEmpty(combo?.ImageUrl) ? "/images/placeholder.png" : combo.ImageUrl)" 
+                                             class="combo-img-payment" 
+                                             onerror="this.src='/images/placeholder.png'" />
+                                        <div>
+                                            <div class="combo-name-payment">@(combo?.ComboName ?? "Combo")</div>
+                                            <div class="combo-price-payment">@bookingCombo.UnitPrice.ToString("N0") VNĐ</div>
+                                        </div>
+                                    </div>
+                                    <div class="combo-quantity-payment">
+                                        x @bookingCombo.Quantity
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="combo-area">
+                        <div class="combo-title">
+                            <i class="bi bi-cup-straw"></i> Combo đã chọn
+                        </div>
+                        <div class="text-center text-muted py-3">
+                            <i class="bi bi-emoji-frown"></i> Chưa chọn combo
+                        </div>
+                    </div>
+                }
             </div>
 
             <div class="payment-card">
                 <div class="section-title">Hình thức thanh toán</div>
 
-                <form asp-controller="Booking"
-                      asp-action="ReviewPayment"
-                      asp-route-bookingId="@Model.BookingId"
-                      method="post">
-
+                <form asp-controller="Booking" asp-action="ReviewPayment" asp-route-bookingId="@Model.BookingId" method="post">
                     @Html.AntiForgeryToken()
 
-                    <div class="payment-options">
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <span>Tiền vé (@seatNames.Count ghế)</span>
+                            <span>@seatTotal.ToString("N0") VNĐ</span>
+                        </div>
+                        
+                        @if (hasCombos)
+                        {
+                            <div class="price-item">
+                                <span>Tiền combo</span>
+                                <span>@comboTotal.ToString("N0") VNĐ</span>
+                            </div>
+                        }
+                        
+                        <div class="price-item total">
+                            <span class="fw-bold">Tổng cộng</span>
+                            <span class="fw-bold text-warning">@finalTotalAmount.ToString("N0") VNĐ</span>
+                        </div>
+                    </div>
 
+                    <div class="payment-options">
                         <label class="payment-option">
                             <input type="radio" name="paymentMethod" value="Chuyển khoản ngân hàng" />
-
-                            <div class="pay-logo bank-logo">
-                                BANK
-                            </div>
-
+                            <div class="pay-logo bank-logo">BANK</div>
                             <div>
                                 <div class="payment-name">Chuyển khoản ngân hàng</div>
                                 <div class="payment-note">Hỗ trợ chuyển khoản qua tài khoản ngân hàng</div>
@@ -370,11 +486,7 @@
 
                         <label class="payment-option">
                             <input type="radio" name="paymentMethod" value="Ví điện tử MoMo" />
-
-                            <div class="pay-logo momo-logo">
-                                MoMo
-                            </div>
-
+                            <div class="pay-logo momo-logo">MoMo</div>
                             <div>
                                 <div class="payment-name">Ví điện tử MoMo</div>
                                 <div class="payment-note">Thanh toán nhanh bằng ví MoMo</div>
@@ -383,11 +495,7 @@
 
                         <label class="payment-option">
                             <input type="radio" name="paymentMethod" value="Ví điện tử ZaloPay" />
-
-                            <div class="pay-logo zalo-logo">
-                                ZaloPay
-                            </div>
-
+                            <div class="pay-logo zalo-logo">ZaloPay</div>
                             <div>
                                 <div class="payment-name">Ví điện tử ZaloPay</div>
                                 <div class="payment-note">Thanh toán qua ví điện tử ZaloPay</div>
@@ -396,32 +504,19 @@
 
                         <label class="payment-option">
                             <input type="radio" name="paymentMethod" value="Thanh toán tại quầy" />
-
-                            <div class="pay-logo cash-logo">
-                                CASH
-                            </div>
-
+                            <div class="pay-logo cash-logo">CASH</div>
                             <div>
                                 <div class="payment-name">Thanh toán tại quầy</div>
                                 <div class="payment-note">Đến quầy nafCine để thanh toán và nhận vé</div>
                             </div>
                         </label>
-
-                    </div>
-
-                    <div class="total-box">
-                        <div class="total-label">Tổng tiền</div>
-                        <div class="total-price">@Model.TotalAmount.ToString("N0") VNĐ</div>
                     </div>
 
                     <button type="submit" id="continueBtn" class="btn btn-success continue-btn" disabled>
                         Tiếp tục
                     </button>
 
-                    <a asp-controller="Booking"
-                           asp-action="SelectSeats"
-                           asp-route-showtimeId="@Model.ShowtimeId"
-                           class="btn btn-outline-light back-btn">
+                    <a asp-controller="Booking" asp-action="SelectSeats" asp-route-showtimeId="@Model.ShowtimeId" class="back-btn">
                         Quay lại chọn ghế
                     </a>
                 </form>
@@ -441,10 +536,8 @@
             option.addEventListener("click", function () {
                 paymentOptions.forEach(item => item.classList.remove("active"));
                 this.classList.add("active");
-
                 const radio = this.querySelector("input[type='radio']");
                 radio.checked = true;
-
                 continueBtn.disabled = false;
             });
         });

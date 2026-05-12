@@ -1,0 +1,165 @@
+@model IEnumerable<nafCine.Models.Room>
+
+@{
+    ViewData["Title"] = "Quản lý phòng chiếu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/cinema.css" />
+
+<div class="cinema-page">
+    <div class="container">
+        <div class="cinema-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="cinema-title">
+                        <i class="bi bi-door-closed me-2"></i>Quản lý phòng chiếu
+                    </h1>
+                    <p class="cinema-subtitle">Quản lý tất cả các phòng chiếu trong hệ thống</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <select id="cinemaFilter" class="form-select rounded-pill" style="width: auto;" onchange="filterByCinema()">
+                        <option value="">-- Tất cả rạp --</option>
+                        @if (ViewBag.Cinemas != null)
+                        {
+                            foreach (var cinema in ViewBag.Cinemas as List<nafCine.Models.Cinema> ?? new List<nafCine.Models.Cinema>())
+                            {
+                                <option value="@cinema.CinemaId" selected="@(ViewBag.SelectedCinemaId == cinema.CinemaId)">
+                                    @cinema.CinemaName
+                                </option>
+                            }
+                        }
+                    </select>
+                    <a asp-action="CreateRoom" asp-route-cinemaId="@ViewBag.SelectedCinemaId" class="btn btn-success-custom">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm phòng mới
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 shadow-sm" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show border-0 rounded-3 shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="card card-cinema shadow">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table cinema-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên phòng</th>
+                                <th>Rạp</th>
+                                <th class="text-center">Số ghế</th>
+                                <th class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@item.RoomId</td>
+                                    <td>
+                                        <i class="bi bi-door-closed text-primary me-1"></i>
+                                        @item.RoomName
+                                    </td>
+                                    <td>@item.Cinema?.CinemaName</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info rounded-pill px-3">
+                                            <i class="bi bi-grid-3x3-gap-fill me-1"></i>@item.TotalSeats
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            <a asp-action="EditRoom" asp-route-id="@item.RoomId" class="btn btn-warning-custom btn-sm">
+                                                <i class="bi bi-pencil"></i> Sửa
+                                            </a>
+                                            <button type="button" 
+                                                    class="btn btn-danger-custom btn-sm" 
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#deleteModal@(item.RoomId)">
+                                                <i class="bi bi-trash"></i> Xóa
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach (var item in Model)
+{
+    <!-- Modal xóa -->
+    <div class="modal fade" id="deleteModal@(item.RoomId)" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-body text-center px-4 pt-4 pb-3">
+                    <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-door-closed text-danger fs-2"></i>
+                    </div>
+                    <h6 class="fw-bold mb-2">Xóa phòng này?</h6>
+                    <p class="text-muted small mb-4">
+                        Bạn có chắc muốn xóa phòng <strong class="text-danger">@item.RoomName</strong>?<br>
+                        Hành động này không thể hoàn tác.
+                    </p>
+
+                    @if ((item.Showtimes != null && item.Showtimes.Any()) || (item.Seats != null && item.Seats.Any()))
+                    {
+                        <div class="alert alert-warning p-2 small mb-3">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            @if (item.Showtimes != null && item.Showtimes.Any())
+                            {
+                                <span>Phòng có @item.Showtimes.Count suất chiếu. </span>
+                            }
+                            @if (item.Seats != null && item.Seats.Any())
+                            {
+                                <span>Phòng có @item.Seats.Count ghế. </span>
+                            }
+                            Không thể xóa!
+                        </div>
+                    }
+
+                    <form asp-action="DeleteRoom" method="post">
+                        <input type="hidden" name="id" value="@item.RoomId" />
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-light rounded-pill flex-fill" data-bs-dismiss="modal">
+                                <i class="bi bi-x-circle me-1"></i>Hủy
+                            </button>
+                            <button type="submit" class="btn btn-danger rounded-pill flex-fill" 
+                                    @((item.Showtimes != null && item.Showtimes.Any()) || (item.Seats != null && item.Seats.Any()) ? "disabled" : "")>
+                                <i class="bi bi-trash3 me-1"></i>Xóa
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    function filterByCinema() {
+        var cinemaId = document.getElementById("cinemaFilter").value;
+        if (cinemaId) {
+            window.location.href = '/Room/RoomList?cinemaId=' + cinemaId;
+        } else {
+            window.location.href = '/Room/RoomList';
+        }
+    }
+</script>

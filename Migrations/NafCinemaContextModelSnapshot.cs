@@ -69,7 +69,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Bookings");
+                    b.ToTable("Bookings", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.BookingCombo", b =>
@@ -98,7 +98,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("ComboId");
 
-                    b.ToTable("BookingCombo");
+                    b.ToTable("BookingCombo", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.BookingSeat", b =>
@@ -124,7 +124,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("SeatId");
 
-                    b.ToTable("BookingSeats");
+                    b.ToTable("BookingSeats", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Cinema", b =>
@@ -170,7 +170,7 @@ namespace nafCine.Migrations
 
                     b.HasKey("CinemaId");
 
-                    b.ToTable("Cinemas");
+                    b.ToTable("Cinemas", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Combo", b =>
@@ -202,7 +202,7 @@ namespace nafCine.Migrations
 
                     b.HasKey("ComboId");
 
-                    b.ToTable("Combo");
+                    b.ToTable("Combo", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Movie", b =>
@@ -263,7 +263,7 @@ namespace nafCine.Migrations
 
                     b.HasKey("MovieId");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Movies", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Payment", b =>
@@ -294,7 +294,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("BookingId");
 
-                    b.ToTable("Payments");
+                    b.ToTable("Payments", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Room", b =>
@@ -320,7 +320,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("CinemaId");
 
-                    b.ToTable("Rooms");
+                    b.ToTable("Rooms", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Seat", b =>
@@ -352,7 +352,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Seats");
+                    b.ToTable("Seats", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Showtime", b =>
@@ -384,7 +384,7 @@ namespace nafCine.Migrations
 
                     b.HasIndex("RoomId");
 
-                    b.ToTable("Showtimes");
+                    b.ToTable("Showtimes", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.User", b =>
@@ -430,7 +430,7 @@ namespace nafCine.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("nafCine.Models.Booking", b =>

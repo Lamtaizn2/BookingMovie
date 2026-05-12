@@ -146,11 +146,12 @@
                             <span class="total-price"><span id="totalPrice">0</span> VNĐ</span>
                         </div>
 
-                        <form asp-controller="Booking" asp-action="ConfirmBooking" method="post" id="bookingForm">
+                        <!-- FORM SUBMIT - Tạo input riêng cho combo giống ghế -->
+                        <form asp-controller="Booking" asp-action="ConfirmBookingForm" method="post" id="bookingForm">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="showtimeId" value="@Model.ShowtimeId" />
                             <div id="selectedSeatInputs"></div>
-                            <input type="hidden" name="combosData" id="combosData" />
+                            <div id="selectedComboInputs"></div>
 
                             <button type="submit" class="confirm-btn" id="confirmBtn" disabled>
                                 <i class="bi bi-credit-card"></i> Xác nhận đặt vé
@@ -250,6 +251,7 @@
         
         updateComboUI();
         updateTotalAmount();
+        updateSelectedCombosInputs(); // Gọi hàm cập nhật input combo
     }
 
     function updateComboUI() {
@@ -329,12 +331,38 @@
         confirmBtn.disabled = false;
     }
 
+    // HÀM MỚI: Tạo input hidden riêng cho từng combo (giống ghế)
+    function updateSelectedCombosInputs() {
+        var container = document.getElementById("selectedComboInputs");
+        container.innerHTML = "";
+        
+        selectedCombos.forEach(function(combo) {
+            // Input cho ComboId
+            var idInput = document.createElement("input");
+            idInput.type = "hidden";
+            idInput.name = "comboIds";
+            idInput.value = combo.comboId;
+            container.appendChild(idInput);
+            
+            // Input cho Quantity
+            var qtyInput = document.createElement("input");
+            qtyInput.type = "hidden";
+            qtyInput.name = "comboQuantities";
+            qtyInput.value = combo.quantity;
+            container.appendChild(qtyInput);
+        });
+        
+        console.log("Updated combo inputs:", selectedCombos.length);
+    }
+
     function updateTotalAmount() {
         var seatTotal = selectedSeats.reduce(function(sum, seat) { return sum + seat.price; }, 0);
         var comboTotal = selectedCombos.reduce(function(sum, combo) { return sum + (combo.price * combo.quantity); }, 0);
         var total = seatTotal + comboTotal;
         
         document.getElementById("totalPrice").innerText = total.toLocaleString("vi-VN");
-        document.getElementById("combosData").value = JSON.stringify(selectedCombos);
+        
+        // Cập nhật input combo mỗi khi tổng tiền thay đổi
+        updateSelectedCombosInputs();
     }
 </script>

@@ -1,0 +1,47 @@
+@model nafCine.Models.Room
+
+@{
+    ViewData["Title"] = "Chi tiết phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4><i class="bi bi-door-closed"></i> Chi tiết phòng: @Model.RoomName</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th style="width: 40%">Mã phòng</th>
+                            <td>@Model.RoomId</td>
+                        </tr>
+                        <tr>
+                            <th>Tên phòng</th>
+                            <td>@Model.RoomName</td>
+                        </tr>
+                        <tr>
+                            <th>Rạp</th>
+                            <td>@Model.Cinema?.CinemaName</td>
+                        </tr>
+                        <tr>
+                            <th>Tổng số ghế</th>
+                            <td>@Model.TotalSeats</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <a asp-action="EditRoom" asp-route-id="@Model.RoomId" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Sửa
+                </a>
+                <a asp-action="RoomList" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

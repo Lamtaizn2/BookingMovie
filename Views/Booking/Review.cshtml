@@ -3,18 +3,26 @@
 @{
     ViewData["Title"] = "Xác nhận thông tin";
 
-    var payment = Model.Payments.FirstOrDefault();
+    var payment = Model.Payments?.FirstOrDefault();
 
-    var seats = Model.BookingSeats
+    var seats = Model.BookingSeats?
         .OrderBy(bs => bs.Seat.SeatRow)
         .ThenBy(bs => bs.Seat.SeatNumber)
-        .ToList();
+        .ToList() ?? new List<BookingSeat>();
 
     var seatNames = seats
         .Select(bs => $"{bs.Seat.SeatRow}{bs.Seat.SeatNumber}")
         .ToList();
 
     var movieFormat = "2D Phụ đề";
+    
+    // Lấy danh sách combo từ booking
+    var bookingCombos = Model.BookingCombos?.ToList() ?? new List<BookingCombo>();
+    var hasCombos = bookingCombos.Any();
+    
+    // Tính tổng tiền combo
+    var comboTotal = bookingCombos.Sum(bc => bc.Quantity * bc.UnitPrice);
+    var seatTotal = seats.Sum(s => s.Price);
 }
 
 <style>
@@ -92,14 +100,14 @@
         gap: 10px;
     }
 
-        .section-title::before {
-            content: "";
-            width: 8px;
-            height: 26px;
-            border-radius: 999px;
-            background: #38bdf8;
-            display: inline-block;
-        }
+    .section-title::before {
+        content: "";
+        width: 8px;
+        height: 26px;
+        border-radius: 999px;
+        background: #38bdf8;
+        display: inline-block;
+    }
 
     .info-grid {
         display: grid;
@@ -132,7 +140,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 34px;
+        margin-bottom: 20px;
     }
 
     .seat-pill {
@@ -141,6 +149,70 @@
         background: linear-gradient(135deg, #22c55e, #16a34a);
         color: white;
         font-weight: 900;
+    }
+
+    /* Combo styles */
+    .combo-area {
+        margin-top: 20px;
+        margin-bottom: 34px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .combo-title {
+        font-size: 20px;
+        font-weight: 900;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .combo-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .combo-item-review {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .combo-info-review {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+    }
+
+    .combo-img-review {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .combo-name-review {
+        font-weight: 800;
+        font-size: 14px;
+    }
+
+    .combo-price-review {
+        font-size: 12px;
+        color: #86efac;
+    }
+
+    .combo-quantity-review {
+        font-weight: 800;
+        color: #facc15;
+        min-width: 40px;
+        text-align: center;
     }
 
     .total-box {
@@ -168,11 +240,31 @@
         margin-top: 30px;
     }
 
-        .action-area .btn {
-            border-radius: 999px;
-            padding: 13px 24px;
-            font-weight: 900;
-        }
+    .action-area .btn {
+        border-radius: 999px;
+        padding: 13px 24px;
+        font-weight: 900;
+    }
+
+    .price-breakdown {
+        margin-bottom: 20px;
+    }
+
+    .price-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        font-size: 14px;
+    }
+
+    .price-item.total {
+        border-bottom: none;
+        margin-top: 10px;
+        padding-top: 15px;
+        font-size: 18px;
+        font-weight: 900;
+    }
 
     @@media (max-width: 768px) {
         .info-grid {
@@ -215,22 +307,22 @@
                     <div class="info-grid">
                         <div class="info-box">
                             <div class="info-label">Tên phim</div>
-                            <div class="info-value">@Model.Showtime.Movie.Title</div>
+                            <div class="info-value">@Model.Showtime?.Movie?.Title</div>
                         </div>
 
                         <div class="info-box">
                             <div class="info-label">Rạp</div>
-                            <div class="info-value">@Model.Showtime.Room.Cinema.CinemaName</div>
+                            <div class="info-value">@Model.Showtime?.Room?.Cinema?.CinemaName</div>
                         </div>
 
                         <div class="info-box">
                             <div class="info-label">Thời gian</div>
-                            <div class="info-value">@Model.Showtime.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div class="info-value">@Model.Showtime?.StartTime.ToString("dd/MM/yyyy HH:mm")</div>
                         </div>
 
                         <div class="info-box">
                             <div class="info-label">Phòng chiếu</div>
-                            <div class="info-value">@Model.Showtime.Room.RoomName</div>
+                            <div class="info-value">@Model.Showtime?.Room?.RoomName</div>
                         </div>
 
                         <div class="info-box">
@@ -253,17 +345,47 @@
                         }
                     </div>
 
+                    <!-- Hiển thị danh sách combo đã chọn -->
+                    @if (hasCombos)
+                    {
+                        <div class="combo-area">
+                            <div class="combo-title">
+                                <i class="bi bi-cup-straw"></i> Combo đã chọn
+                            </div>
+                            <div class="combo-list">
+                                @foreach (var bookingCombo in bookingCombos)
+                                {
+                                    var combo = bookingCombo.Combo;
+                                    <div class="combo-item-review">
+                                        <div class="combo-info-review">
+                                            <img src="@(string.IsNullOrEmpty(combo?.ImageUrl) ? "/images/placeholder.png" : combo.ImageUrl)" 
+                                                 class="combo-img-review" 
+                                                 onerror="this.src='/images/placeholder.png'" />
+                                            <div>
+                                                <div class="combo-name-review">@(combo?.ComboName ?? "Combo")</div>
+                                                <div class="combo-price-review">@bookingCombo.UnitPrice.ToString("N0") VNĐ</div>
+                                            </div>
+                                        </div>
+                                        <div class="combo-quantity-review">
+                                            x @bookingCombo.Quantity
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
                     <div class="section-title">Thông tin người nhận</div>
 
                     <div class="info-grid">
                         <div class="info-box">
                             <div class="info-label">Họ tên</div>
-                            <div class="info-value">@Model.User.FullName</div>
+                            <div class="info-value">@Model.User?.FullName</div>
                         </div>
 
                         <div class="info-box">
-                            <div class="info-label">Gmail</div>
-                            <div class="info-value">@Model.User.Email</div>
+                            <div class="info-label">Email</div>
+                            <div class="info-value">@Model.User?.Email</div>
                         </div>
                     </div>
 
@@ -279,6 +401,22 @@
                             <div class="info-label">Trạng thái thanh toán</div>
                             <div class="info-value">Đã quét QR - Chờ xác nhận cuối</div>
                         </div>
+                    </div>
+
+                    <!-- Chi tiết giá vé và combo -->
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <span>Tiền vé (@seats.Count ghế)</span>
+                            <span>@seatTotal.ToString("N0") VNĐ</span>
+                        </div>
+                        
+                        @if (hasCombos)
+                        {
+                            <div class="price-item">
+                                <span>Tiền combo</span>
+                                <span>@comboTotal.ToString("N0") VNĐ</span>
+                            </div>
+                        }
                     </div>
 
                     <div class="total-box">
@@ -301,15 +439,15 @@
                             <input type="hidden" name="bookingId" value="@Model.BookingId" />
 
                             <button type="submit" class="btn btn-success">
-                                Xác nhận đặt vé
+                                <i class="bi bi-check-circle"></i> Xác nhận đặt vé
                             </button>
                         </form>
 
                         <a asp-controller="Booking"
-                               asp-action="Payment"
-                               asp-route-bookingId="@Model.BookingId"
-                               class="btn btn-outline-light">
-                            Quay lại thanh toán
+                           asp-action="Payment"
+                           asp-route-bookingId="@Model.BookingId"
+                           class="btn btn-outline-light">
+                            <i class="bi bi-arrow-left"></i> Quay lại thanh toán
                         </a>
                     </div>
 
