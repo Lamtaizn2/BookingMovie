@@ -2,7 +2,32 @@
 
 @{
     ViewData["Title"] = "Trang chủ";
+
+    var movies = Model ?? new List<nafCine.Models.Movie>();
+    var cinemas = ViewBag.Cinemas as List<nafCine.Models.Cinema> ?? new List<nafCine.Models.Cinema>();
     var hotMovies = ViewBag.HotMovies as List<nafCine.Models.Movie> ?? new List<nafCine.Models.Movie>();
+
+    var heroMovies = hotMovies.Any()
+        ? hotMovies.Take(5).ToList()
+        : movies.Take(5).ToList();
+
+    var showtimeData = movies
+        .SelectMany(m => m.Showtimes.Select(s => new
+        {
+            showtimeId = s.ShowtimeId,
+            movieId = m.MovieId,
+            movieTitle = m.Title,
+            cinemaId = s.Room.Cinema.CinemaId,
+            cinemaName = s.Room.Cinema.CinemaName,
+            roomName = s.Room.RoomName,
+            date = s.StartTime.ToString("yyyy-MM-dd"),
+            dateText = s.StartTime.ToString("dd/MM/yyyy"),
+            timeText = s.StartTime.ToString("HH:mm"),
+            startTime = s.StartTime
+        }))
+        .Where(x => x.startTime >= DateTime.Now)
+        .OrderBy(x => x.startTime)
+        .ToList();
 }
 
 @functions {
@@ -25,170 +50,459 @@
 @section Styles {
     <style>
         body {
-            background: radial-gradient(circle at top left, rgba(13,110,253,0.18), transparent 30%), radial-gradient(circle at top right, rgba(168,85,247,0.16), transparent 32%), linear-gradient(135deg, #07111f 0%, #111827 60%, #0f172a 100%);
+            background: radial-gradient(circle at top right, rgba(111, 66, 193, 0.24), transparent 30%), radial-gradient(circle at top left, rgba(13, 110, 253, 0.16), transparent 32%), linear-gradient(135deg, #070d1c 0%, #0b1020 48%, #090d18 100%);
             color: white;
         }
 
         .home-page {
-            padding: 50px 0 70px;
+            padding: 34px 0 80px;
         }
 
-        .hero-box {
+        .hero-section {
             border-radius: 34px;
-            padding: 42px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.14);
-            backdrop-filter: blur(18px);
-            box-shadow: 0 28px 70px rgba(0,0,0,0.38);
-            margin-bottom: 42px;
+            min-height: 360px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.42);
+            margin-bottom: 28px;
+            background: #111827;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 1s ease, transform 5s ease;
+            z-index: 1;
+        }
+
+            .hero-slide.active {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            .hero-slide::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(7, 13, 28, 0.96) 0%, rgba(7, 13, 28, 0.72) 48%, rgba(7, 13, 28, 0.28) 100%), radial-gradient(circle at right, rgba(111,66,193,0.22), transparent 36%);
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #6f42c1, #9b5de5);
+            color: white;
+            font-weight: 900;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 28px rgba(111,66,193,0.32);
         }
 
         .hero-title {
-            font-size: 46px;
+            font-size: 52px;
             font-weight: 900;
+            max-width: 720px;
+            line-height: 1.08;
             letter-spacing: -1px;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
         }
 
         .hero-subtitle {
-            color: #cbd5e1;
-            max-width: 720px;
-            line-height: 1.7;
-            font-weight: 600;
+            color: #dbe4f0;
+            max-width: 650px;
+            font-size: 17px;
+            line-height: 1.8;
+            font-weight: 650;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+            .hero-actions .btn {
+                border-radius: 999px;
+                padding: 13px 24px;
+                font-weight: 900;
+                box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+            }
+
+        .hero-dots {
+            position: absolute;
+            right: 34px;
+            bottom: 26px;
+            display: flex;
+            gap: 9px;
+            z-index: 5;
+        }
+
+        .hero-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255,255,255,0.42);
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+
+            .hero-dot.active {
+                width: 34px;
+                background: #facc15;
+            }
+
+        .quick-booking {
+            margin-top: -18px;
+            margin-bottom: 58px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .booking-box {
+            border-radius: 18px;
+            background: #f4f7fb;
+            color: #111827;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1.15fr repeat(4, 1fr) 140px;
+            gap: 12px;
+            align-items: center;
+            box-shadow: 0 28px 60px rgba(0,0,0,0.34);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .booking-title {
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #374151;
+            white-space: nowrap;
+        }
+
+        .booking-control {
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-weight: 900;
+            color: #5b21b6;
+            padding: 0 14px;
+            background: white;
+        }
+
+            .booking-control:focus {
+                border-color: #6f42c1;
+                box-shadow: 0 0 0 4px rgba(111,66,193,0.14);
+            }
+
+        .booking-btn {
+            height: 52px;
+            border-radius: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #6f42c1, #4c1d95);
+            border: none;
+            color: white;
+        }
+
+            .booking-btn:hover {
+                background: linear-gradient(135deg, #7c3aed, #5b21b6);
+                color: white;
+            }
+
+        .section-head {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 36px;
+            text-align: center;
         }
 
         .section-title {
-            font-size: 30px;
+            font-size: 42px;
             font-weight: 900;
-            margin: 34px 0 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            margin: 0;
+            position: relative;
         }
+
+            .section-title::after {
+                content: "";
+                width: 90px;
+                height: 5px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #facc15, #6f42c1);
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -14px;
+            }
 
         .movie-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 24px;
+            gap: 28px;
         }
 
         .movie-card {
-            border-radius: 26px;
+            position: relative;
+            border-radius: 16px;
             overflow: hidden;
-            background: rgba(255,255,255,0.1);
+            background: #111827;
             border: 1px solid rgba(255,255,255,0.14);
-            box-shadow: 0 24px 50px rgba(0,0,0,0.28);
-            transition: 0.3s ease;
-            height: 100%;
+            box-shadow: 0 26px 58px rgba(0,0,0,0.38);
+            transition: 0.32s ease;
         }
 
             .movie-card:hover {
                 transform: translateY(-10px);
-                box-shadow: 0 34px 70px rgba(0,0,0,0.42);
-                border-color: rgba(56,189,248,0.45);
+                box-shadow: 0 36px 80px rgba(0,0,0,0.55);
+                border-color: rgba(250,204,21,0.5);
             }
 
         .poster-box {
-            height: 360px;
+            height: 460px;
             overflow: hidden;
+            background: #0f172a;
             position: relative;
-            background: #111827;
         }
 
         .poster-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: 0.4s ease;
+            transition: 0.42s ease;
         }
 
         .movie-card:hover .poster-img {
-            transform: scale(1.1);
-            filter: brightness(70%);
+            transform: scale(1.08);
+            filter: brightness(62%);
         }
 
-        .poster-overlay {
+        .age-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            overflow: hidden;
+            border-radius: 5px;
+            font-weight: 900;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+            .age-badge .format {
+                background: #f59e0b;
+                color: #111827;
+                padding: 6px 8px;
+                font-size: 13px;
+            }
+
+            .age-badge .age {
+                background: #e11d48;
+                color: white;
+                padding: 6px 10px;
+                font-size: 18px;
+                line-height: 1;
+            }
+
+        .movie-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.92), rgba(0,0,0,0.16), transparent);
             opacity: 0;
             transition: 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .movie-card:hover .poster-overlay {
+        .movie-card:hover .movie-overlay {
             opacity: 1;
         }
 
-        .overlay-pill {
-            border-radius: 999px;
-            border: 2px solid white;
-            padding: 10px 18px;
+        .overlay-title {
+            font-size: 20px;
             font-weight: 900;
+            margin-bottom: 8px;
             color: white;
-            background: rgba(255,255,255,0.12);
-            backdrop-filter: blur(6px);
         }
 
-        .movie-body {
-            padding: 18px;
+        .movie-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
         }
 
-        .movie-title {
+        .meta-pill {
+            border-radius: 999px;
+            padding: 6px 10px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.16);
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .movie-desc {
+            color: #dbe4f0;
+            font-weight: 650;
+            line-height: 1.6;
+            font-size: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .movie-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+            .movie-actions .btn {
+                border-radius: 999px;
+                font-weight: 900;
+                padding: 10px;
+            }
+
+        .movie-info-bottom {
+            padding: 16px 14px 18px;
+            background: rgba(7, 13, 28, 0.96);
+        }
+
+        .bottom-title {
             color: white;
             font-size: 18px;
             font-weight: 900;
             min-height: 44px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .movie-meta {
+        .bottom-meta {
             color: #cbd5e1;
-            font-weight: 650;
             font-size: 14px;
-            line-height: 1.7;
-            min-height: 72px;
-        }
-
-        .movie-btn {
-            border-radius: 999px;
-            padding: 11px;
-            font-weight: 900;
-            margin-top: 12px;
+            font-weight: 700;
         }
 
         .empty-box {
-            padding: 35px;
-            border-radius: 24px;
-            background: rgba(255,255,255,0.1);
+            border-radius: 26px;
+            padding: 45px;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.14);
             color: #cbd5e1;
-            text-align: center;
             font-weight: 800;
         }
 
+        .promo-strip {
+            margin-top: 60px;
+            border-radius: 28px;
+            padding: 34px;
+            background: linear-gradient(135deg, rgba(250,204,21,0.18), rgba(111,66,193,0.22)), rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 24px 58px rgba(0,0,0,0.28);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+            .promo-strip h3 {
+                font-size: 30px;
+                font-weight: 900;
+                margin: 0 0 6px;
+            }
+
+            .promo-strip p {
+                color: #dbe4f0;
+                margin: 0;
+                font-weight: 650;
+            }
+
+            .promo-strip .btn {
+                border-radius: 999px;
+                padding: 13px 24px;
+                font-weight: 900;
+            }
+
         @@media (max-width: 1200px) {
+            .booking-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
             .movie-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
         @@media (max-width: 992px) {
+            .hero-section {
+                padding: 36px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+
             .movie-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .poster-box {
+                height: 420px;
             }
         }
 
         @@media (max-width: 576px) {
+            .booking-box {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-title {
+                font-size: 22px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
             .movie-grid {
                 grid-template-columns: 1fr;
             }
 
-            .hero-title {
-                font-size: 34px;
+            .poster-box {
+                height: 430px;
             }
 
-            .hero-box {
-                padding: 28px;
+            .hero-dots {
+                right: 24px;
+                bottom: 20px;
             }
         }
     </style>
@@ -197,100 +511,356 @@
 <div class="home-page">
     <div class="container">
 
-        <div class="hero-box">
-            <h1 class="hero-title">Đặt vé xem phim dễ dàng cùng nafCine</h1>
-            <div class="hero-subtitle">
-                Chọn phim, chọn rạp, chọn suất chiếu, chọn ghế và thanh toán nhanh chóng chỉ trong vài bước.
-            </div>
-        </div>
+        <section class="hero-section">
 
-        <h2 class="section-title">Phim hot nhất</h2>
-
-        @if (hotMovies.Any())
-        {
-            <div class="movie-grid">
-                @foreach (var movie in hotMovies)
+            @if (heroMovies.Any())
+            {
+                for (int i = 0; i < heroMovies.Count; i++)
                 {
-                    <div class="movie-card">
-                        <div class="poster-box">
-                            <img src="@PosterOf(movie)"
-                                 class="poster-img"
-                                 alt="@movie.Title"
-                                 onerror="this.src='/images/movies/no-image.png';" />
+                    var movie = heroMovies[i];
 
-                            <div class="poster-overlay">
-                                <span class="overlay-pill">Xem ngay</span>
-                            </div>
-                        </div>
-
-                        <div class="movie-body">
-                            <div class="movie-title">@movie.Title</div>
-
-                            <div class="movie-meta">
-                                <div><strong>Thể loại:</strong> @movie.Genre</div>
-                                <div><strong>Thời lượng:</strong> @movie.Duration phút</div>
-                                <div><strong>Độ tuổi:</strong> @movie.AgeRating</div>
-                            </div>
-
-                            <a asp-controller="Movie"
-                                   asp-action="Details"
-                                   asp-route-id="@movie.MovieId"
-                                   class="btn btn-primary w-100 movie-btn">
-                                Xem chi tiết
-                            </a>
-                        </div>
+                    <div class="hero-slide @(i == 0 ? "active" : "")"
+                         style="background-image: url('@PosterOf(movie)');">
                     </div>
                 }
+            }
+            else
+            {
+                <div class="hero-slide active"
+                     style="background-image: url('/images/movies/no-image.png');">
+                </div>
+            }
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    Đặt vé online nhanh chóng
+                </div>
+
+                <h1 class="hero-title">
+                    Trải nghiệm điện ảnh cùng nafCine
+                </h1>
+
+                <div class="hero-subtitle">
+                    Chọn rạp, chọn phim, chọn ngày, chọn suất chiếu và đặt ghế chỉ trong vài bước.
+                    Giao diện hiện đại, thao tác dễ dàng, phù hợp cho mọi khách hàng.
+                </div>
+
+                <div class="hero-actions">
+                    <a asp-controller="Movie" asp-action="Search" class="btn btn-primary">
+                        Xem phim ngay
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Promotion" class="btn btn-outline-light">
+                        Xem khuyến mãi
+                    </a>
+                </div>
             </div>
-        }
-        else
-        {
-            <div class="empty-box">Chưa có phim hot trong hệ thống.</div>
-        }
 
-        <h2 class="section-title">Phim đang chiếu</h2>
+            @if (heroMovies.Count > 1)
+            {
+                <div class="hero-dots">
+                    @for (int i = 0; i < heroMovies.Count; i++)
+                    {
+                        <button type="button"
+                                class="hero-dot @(i == 0 ? "active" : "")"
+                                data-slide="@i">
+                        </button>
+                    }
+                </div>
+            }
+        </section>
 
-        @if (Model != null && Model.Any())
-        {
-            <div class="movie-grid">
-                @foreach (var movie in Model)
-                {
-                    <div class="movie-card">
-                        <div class="poster-box">
-                            <img src="@PosterOf(movie)"
-                                 class="poster-img"
-                                 alt="@movie.Title"
-                                 onerror="this.src='/images/movies/no-image.png';" />
+        <section class="quick-booking">
+            <div class="booking-box">
+                <div class="booking-title">
+                    Đặt vé nhanh
+                </div>
 
-                            <div class="poster-overlay">
-                                <span class="overlay-pill">Đặt vé</span>
+                <select id="cinemaSelect" class="form-select booking-control">
+                    <option value="">1. Chọn rạp</option>
+                    @foreach (var cinema in cinemas)
+                    {
+                        <option value="@cinema.CinemaId">
+                            @cinema.CinemaName
+                        </option>
+                    }
+                </select>
+
+                <select id="movieSelect" class="form-select booking-control">
+                    <option value="">2. Chọn phim</option>
+                </select>
+
+                <select id="dateSelect" class="form-select booking-control">
+                    <option value="">3. Chọn ngày</option>
+                </select>
+
+                <select id="showtimeSelect" class="form-select booking-control">
+                    <option value="">4. Chọn suất</option>
+                </select>
+
+                <button type="button" id="quickBookingBtn" class="btn booking-btn">
+                    Đặt ngay
+                </button>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2 class="section-title">
+                    Phim đang chiếu
+                </h2>
+            </div>
+
+            @if (movies.Any())
+            {
+                <div class="movie-grid">
+                    @foreach (var movie in movies)
+                    {
+                        <div class="movie-card">
+                            <div class="poster-box">
+                                <div class="age-badge">
+                                    <span class="format">2D</span>
+                                    <span class="age">
+                                        @(string.IsNullOrWhiteSpace(movie.AgeRating) ? "P" : movie.AgeRating)
+                                    </span>
+                                </div>
+
+                                <img src="@PosterOf(movie)"
+                                     class="poster-img"
+                                     alt="@movie.Title"
+                                     onerror="this.src='/images/movies/no-image.png';" />
+
+                                <div class="movie-overlay">
+                                    <div class="overlay-title">
+                                        @movie.Title
+                                    </div>
+
+                                    <div class="movie-meta">
+                                        <span class="meta-pill">@movie.Genre</span>
+                                        <span class="meta-pill">@movie.Duration phút</span>
+                                        <span class="meta-pill">@movie.Status</span>
+                                    </div>
+
+                                    <div class="movie-desc">
+                                        @movie.Description
+                                    </div>
+
+                                    <div class="movie-actions">
+                                        <a asp-controller="Movie"
+                                               asp-action="Details"
+                                               asp-route-id="@movie.MovieId"
+                                               class="btn btn-outline-light">
+                                            Chi tiết
+                                        </a>
+
+                                        <a asp-controller="Movie"
+                                               asp-action="Details"
+                                               asp-route-id="@movie.MovieId"
+                                               class="btn btn-warning">
+                                            Đặt vé
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="movie-info-bottom">
+                                <div class="bottom-title">
+                                    @movie.Title
+                                </div>
+
+                                <div class="bottom-meta">
+                                    @movie.Genre · @movie.Duration phút
+                                </div>
                             </div>
                         </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-box">
+                    Hiện chưa có phim đang chiếu trong hệ thống.
+                </div>
+            }
+        </section>
 
-                        <div class="movie-body">
-                            <div class="movie-title">@movie.Title</div>
-
-                            <div class="movie-meta">
-                                <div><strong>Thể loại:</strong> @movie.Genre</div>
-                                <div><strong>Thời lượng:</strong> @movie.Duration phút</div>
-                                <div><strong>Trạng thái:</strong> @movie.Status</div>
-                            </div>
-
-                            <a asp-controller="Movie"
-                                   asp-action="Details"
-                                   asp-route-id="@movie.MovieId"
-                                   class="btn btn-success w-100 movie-btn">
-                                Đặt vé
-                            </a>
-                        </div>
-                    </div>
-                }
+        <section class="promo-strip">
+            <div>
+                <h3>Khuyến mãi đặt vé online</h3>
+                <p>Đặt vé trực tuyến tại nafCine để nhận nhiều ưu đãi hấp dẫn trong tuần.</p>
             </div>
-        }
-        else
-        {
-            <div class="empty-box">Chưa có phim đang chiếu trong database.</div>
-        }
+
+            <a asp-controller="Home" asp-action="Promotion" class="btn btn-warning">
+                Xem khuyến mãi
+            </a>
+        </section>
 
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        const heroSlides = document.querySelectorAll(".hero-slide");
+        const heroDots = document.querySelectorAll(".hero-dot");
+
+        let currentHeroSlide = 0;
+
+        function showHeroSlide(index) {
+            if (heroSlides.length === 0) {
+                return;
+            }
+
+            heroSlides[currentHeroSlide].classList.remove("active");
+
+            if (heroDots.length > 0) {
+                heroDots[currentHeroSlide].classList.remove("active");
+            }
+
+            currentHeroSlide = index;
+
+            heroSlides[currentHeroSlide].classList.add("active");
+
+            if (heroDots.length > 0) {
+                heroDots[currentHeroSlide].classList.add("active");
+            }
+        }
+
+        function nextHeroSlide() {
+            if (heroSlides.length <= 1) {
+                return;
+            }
+
+            const nextIndex = (currentHeroSlide + 1) % heroSlides.length;
+            showHeroSlide(nextIndex);
+        }
+
+        let heroTimer = setInterval(nextHeroSlide, 4000);
+
+        heroDots.forEach(dot => {
+            dot.addEventListener("click", function () {
+                const index = Number(this.dataset.slide);
+                showHeroSlide(index);
+
+                clearInterval(heroTimer);
+                heroTimer = setInterval(nextHeroSlide, 4000);
+            });
+        });
+
+
+        const showtimeData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(showtimeData));
+
+        const cinemaSelect = document.getElementById("cinemaSelect");
+        const movieSelect = document.getElementById("movieSelect");
+        const dateSelect = document.getElementById("dateSelect");
+        const showtimeSelect = document.getElementById("showtimeSelect");
+        const quickBookingBtn = document.getElementById("quickBookingBtn");
+
+        function resetSelect(select, defaultText) {
+            select.innerHTML = `<option value="">${defaultText}</option>`;
+        }
+
+        function uniqueBy(array, keyFn) {
+            const map = new Map();
+
+            array.forEach(item => {
+                const key = keyFn(item);
+
+                if (!map.has(key)) {
+                    map.set(key, item);
+                }
+            });
+
+            return Array.from(map.values());
+        }
+
+        cinemaSelect.addEventListener("change", function () {
+            const cinemaId = Number(this.value);
+
+            resetSelect(movieSelect, "2. Chọn phim");
+            resetSelect(dateSelect, "3. Chọn ngày");
+            resetSelect(showtimeSelect, "4. Chọn suất");
+
+            if (!cinemaId) {
+                return;
+            }
+
+            const filtered = showtimeData.filter(x => x.cinemaId === cinemaId);
+            const uniqueMovies = uniqueBy(filtered, x => x.movieId);
+
+            uniqueMovies.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.movieId;
+                option.textContent = item.movieTitle;
+                movieSelect.appendChild(option);
+            });
+        });
+
+        movieSelect.addEventListener("change", function () {
+            const cinemaId = Number(cinemaSelect.value);
+            const movieId = Number(this.value);
+
+            resetSelect(dateSelect, "3. Chọn ngày");
+            resetSelect(showtimeSelect, "4. Chọn suất");
+
+            if (!cinemaId || !movieId) {
+                return;
+            }
+
+            const filtered = showtimeData.filter(x =>
+                x.cinemaId === cinemaId &&
+                x.movieId === movieId
+            );
+
+            const uniqueDates = uniqueBy(filtered, x => x.date);
+
+            uniqueDates.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.date;
+                option.textContent = item.dateText;
+                dateSelect.appendChild(option);
+            });
+        });
+
+        dateSelect.addEventListener("change", function () {
+            const cinemaId = Number(cinemaSelect.value);
+            const movieId = Number(movieSelect.value);
+            const date = this.value;
+
+            resetSelect(showtimeSelect, "4. Chọn suất");
+
+            if (!cinemaId || !movieId || !date) {
+                return;
+            }
+
+            const filtered = showtimeData.filter(x =>
+                x.cinemaId === cinemaId &&
+                x.movieId === movieId &&
+                x.date === date
+            );
+
+            filtered.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.showtimeId;
+                option.textContent = `${item.timeText} - ${item.roomName}`;
+                showtimeSelect.appendChild(option);
+            });
+        });
+
+        quickBookingBtn.addEventListener("click", function () {
+            const showtimeId = showtimeSelect.value;
+            const movieId = movieSelect.value;
+
+            if (showtimeId) {
+                window.location.href = `/Booking/SelectSeats?showtimeId=${showtimeId}`;
+                return;
+            }
+
+            if (movieId) {
+                window.location.href = `/Movie/Details/${movieId}`;
+                return;
+            }
+
+            alert("Vui lòng chọn rạp, phim, ngày và suất chiếu.");
+        });
+    </script>
+}

@@ -1,0 +1,186 @@
+﻿@model List<nafCine.Models.Movie>
+
+@{
+    ViewData["Title"] = "Tìm kiếm phim";
+    var keyword = ViewBag.Keyword as string;
+}
+
+@functions {
+    string PosterOf(nafCine.Models.Movie movie)
+    {
+        if (!string.IsNullOrWhiteSpace(movie.PosterImageUrl))
+        {
+            return movie.PosterImageUrl;
+        }
+
+        if (!string.IsNullOrWhiteSpace(movie.PosterUrl))
+        {
+            return movie.PosterUrl;
+        }
+
+        return "/images/movies/no-image.png";
+    }
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #07111f, #111827);
+        color: white;
+    }
+
+    .search-page {
+        padding: 50px 0 70px;
+    }
+
+    .page-title {
+        font-size: 36px;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+        color: #cbd5e1;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+    .movie-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .movie-card {
+        border-radius: 26px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 24px 50px rgba(0,0,0,0.28);
+        transition: 0.3s ease;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(56,189,248,0.5);
+        }
+
+    .poster-box {
+        height: 350px;
+        overflow: hidden;
+        background: #111827;
+    }
+
+        .poster-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.35s ease;
+        }
+
+    .movie-card:hover img {
+        transform: scale(1.08);
+        filter: brightness(75%);
+    }
+
+    .movie-body {
+        padding: 18px;
+    }
+
+    .movie-title {
+        font-size: 18px;
+        font-weight: 900;
+        min-height: 44px;
+    }
+
+    .movie-meta {
+        color: #cbd5e1;
+        font-weight: 650;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .movie-btn {
+        border-radius: 999px;
+        font-weight: 900;
+        margin-top: 12px;
+    }
+
+    .empty-box {
+        padding: 40px;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.1);
+        text-align: center;
+        color: #cbd5e1;
+        font-weight: 800;
+    }
+
+    @@media (max-width: 992px) {
+        .movie-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .movie-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="search-page">
+    <div class="container">
+        <h1 class="page-title">Tìm kiếm phim</h1>
+
+        @if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            <div class="page-subtitle">
+                Kết quả tìm kiếm cho: <strong>@keyword</strong>
+            </div>
+        }
+        else
+        {
+            <div class="page-subtitle">
+                Danh sách tất cả phim đang chiếu.
+            </div>
+        }
+
+        @if (Model.Any())
+        {
+            <div class="movie-grid">
+                @foreach (var movie in Model)
+                {
+                    <div class="movie-card">
+                        <div class="poster-box">
+                            <img src="@PosterOf(movie)"
+                                 alt="@movie.Title"
+                                 onerror="this.src='/images/movies/no-image.png';" />
+                        </div>
+
+                        <div class="movie-body">
+                            <div class="movie-title">@movie.Title</div>
+
+                            <div class="movie-meta">
+                                <div><strong>Thể loại:</strong> @movie.Genre</div>
+                                <div><strong>Thời lượng:</strong> @movie.Duration phút</div>
+                                <div><strong>Độ tuổi:</strong> @movie.AgeRating</div>
+                            </div>
+
+                            <a asp-controller="Movie"
+                                   asp-action="Details"
+                                   asp-route-id="@movie.MovieId"
+                                   class="btn btn-primary w-100 movie-btn">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-box">
+                Không tìm thấy phim phù hợp.
+            </div>
+        }
+    </div>
+</div>

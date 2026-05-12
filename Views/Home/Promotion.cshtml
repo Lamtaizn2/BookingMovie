@@ -1,0 +1,771 @@
+﻿@{
+    ViewData["Title"] = "Khuyến mãi";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(13,110,253,0.18), transparent 25%), radial-gradient(circle at top right, rgba(111,66,193,0.18), transparent 28%), linear-gradient(135deg, #050b18 0%, #091224 45%, #07111f 100%);
+            color: white;
+        }
+
+        .promotion-page {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            padding: 40px 0 90px;
+        }
+
+            .promotion-page::before,
+            .promotion-page::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(90px);
+                opacity: 0.28;
+                z-index: 0;
+                animation: floatBlob 8s ease-in-out infinite;
+            }
+
+            .promotion-page::before {
+                width: 280px;
+                height: 280px;
+                background: #0d6efd;
+                top: 80px;
+                left: -80px;
+            }
+
+            .promotion-page::after {
+                width: 320px;
+                height: 320px;
+                background: #8b5cf6;
+                right: -90px;
+                top: 160px;
+                animation-delay: 2s;
+            }
+
+        @@keyframes floatBlob {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-18px) translateX(12px);
+            }
+        }
+
+        .promo-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-hero {
+            position: relative;
+            border-radius: 34px;
+            overflow: hidden;
+            padding: 48px;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(100deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.72) 45%, rgba(15,23,42,0.30) 100%), linear-gradient(135deg, #8b1e3f, #6f42c1, #0d6efd);
+            border: 1px solid rgba(255,255,255,0.10);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+            margin-bottom: 36px;
+        }
+
+            .promo-hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15), transparent 20%), radial-gradient(circle at 85% 65%, rgba(255,255,255,0.08), transparent 18%);
+                animation: pulseLight 6s ease-in-out infinite;
+            }
+
+        @@keyframes pulseLight {
+            0%, 100% {
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .promo-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+        }
+
+        .promo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 999px;
+            padding: 10px 18px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            font-weight: 800;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+        }
+
+        .promo-hero-title {
+            font-size: 58px;
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .promo-hero-subtitle {
+            font-size: 19px;
+            color: #e5e7eb;
+            line-height: 1.8;
+            max-width: 700px;
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .promo-hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+            .promo-hero-actions .btn {
+                border-radius: 999px;
+                padding: 13px 24px;
+                font-weight: 900;
+                box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+                transition: 0.28s ease;
+            }
+
+                .promo-hero-actions .btn:hover {
+                    transform: translateY(-3px);
+                }
+
+        .promo-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 42px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+            padding: 24px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 42px rgba(0,0,0,0.24);
+            transition: 0.3s ease;
+        }
+
+            .stat-box:hover {
+                transform: translateY(-8px);
+                border-color: rgba(250,204,21,0.35);
+                box-shadow: 0 28px 60px rgba(0,0,0,0.34);
+            }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+            .section-title::after {
+                content: "";
+                width: 90px;
+                height: 5px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #facc15, #8b5cf6);
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -12px;
+            }
+
+        .section-subtitle {
+            color: #cbd5e1;
+            font-size: 17px;
+            font-weight: 600;
+            max-width: 780px;
+            margin: 18px auto 0;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            margin-bottom: 50px;
+        }
+
+        .promo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            padding: 28px;
+            min-height: 260px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.28);
+            transition: 0.35s ease;
+        }
+
+            .promo-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(120deg, transparent, rgba(255,255,255,0.12), transparent);
+                transform: translateX(-100%);
+                transition: 0.7s ease;
+            }
+
+            .promo-card:hover::before {
+                transform: translateX(100%);
+            }
+
+            .promo-card:hover {
+                transform: translateY(-12px) scale(1.01);
+                box-shadow: 0 32px 75px rgba(0,0,0,0.38);
+                border-color: rgba(250,204,21,0.30);
+            }
+
+        .promo-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .promo-tag {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            color: #111827;
+            box-shadow: 0 8px 18px rgba(250,204,21,0.25);
+        }
+
+        .promo-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .promo-card-title {
+            font-size: 21px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .promo-card-desc {
+            color: #dbe4f0;
+            font-size: 16px;
+            line-height: 1.75;
+            font-weight: 500;
+            min-height: 92px;
+        }
+
+        .promo-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .promo-expire {
+            color: #fef3c7;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .promo-link {
+            color: #93c5fd;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+            .promo-link:hover {
+                color: #fff;
+            }
+
+        .member-banner {
+            margin-bottom: 50px;
+            border-radius: 32px;
+            padding: 36px;
+            background: linear-gradient(120deg, rgba(13,110,253,0.22), rgba(139,92,246,0.22)), rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .member-title {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .member-desc {
+            color: #dbe4f0;
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .member-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .member-item {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        .member-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .member-circle {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.18), transparent 40%), linear-gradient(135deg, #0d6efd, #8b5cf6);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.30);
+            border: 6px solid rgba(255,255,255,0.10);
+            animation: pulseMember 3s ease-in-out infinite;
+        }
+
+        @@keyframes pulseMember {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        .member-circle strong {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .member-circle span {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .promo-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            border-radius: 26px;
+            padding: 28px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 20px 46px rgba(0,0,0,0.22);
+            transition: 0.3s ease;
+        }
+
+            .step-card:hover {
+                transform: translateY(-8px);
+            }
+
+        .step-number {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 24px rgba(249,115,22,0.28);
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            color: #dbe4f0;
+            line-height: 1.75;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: all 0.8s ease;
+        }
+
+            .reveal.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        @@media (max-width: 1200px) {
+            .promo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promo-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .member-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .promo-hero {
+                padding: 32px 24px;
+                min-height: auto;
+            }
+
+            .promo-hero-title {
+                font-size: 40px;
+            }
+
+            .promo-hero-subtitle {
+                font-size: 16px;
+            }
+
+            .promo-grid,
+            .promo-steps,
+            .promo-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .member-title {
+                font-size: 28px;
+            }
+
+            .member-circle {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+}
+
+<div class="promotion-page">
+    <div class="container promo-container">
+
+        <section class="promo-hero reveal">
+            <div class="promo-hero-content">
+                <div class="promo-badge">
+                    ✨ Ưu đãi nổi bật mỗi tuần
+                </div>
+
+                <h1 class="promo-hero-title">
+                    Khuyến mãi siêu hấp dẫn tại nafCine
+                </h1>
+
+                <div class="promo-hero-subtitle">
+                    Đặt vé online, mua combo bắp nước và tham gia chương trình thành viên để nhận hàng loạt ưu đãi hấp dẫn.
+                    Tiết kiệm chi phí nhưng vẫn tận hưởng trọn vẹn trải nghiệm điện ảnh hiện đại.
+                </div>
+
+                <div class="promo-hero-actions">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-warning">
+                        Đặt vé ngay
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Event" class="btn btn-outline-light">
+                        Xem sự kiện
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="promo-stats">
+            <div class="stat-box reveal">
+                <div class="stat-label">Ưu đãi đang áp dụng</div>
+                <div class="stat-value">06+</div>
+            </div>
+
+            <div class="stat-box reveal">
+                <div class="stat-label">Giảm giá tối đa</div>
+                <div class="stat-value">20%</div>
+            </div>
+
+            <div class="stat-box reveal">
+                <div class="stat-label">Combo tiết kiệm</div>
+                <div class="stat-value">03</div>
+            </div>
+
+            <div class="stat-box reveal">
+                <div class="stat-label">Khách hàng thân thiết</div>
+                <div class="stat-value">1,500+</div>
+            </div>
+        </section>
+
+        <section class="section-title-wrap reveal">
+            <h2 class="section-title">Ưu đãi nổi bật</h2>
+            <div class="section-subtitle">
+                Chọn ngay những chương trình khuyến mãi phù hợp để có trải nghiệm xem phim tiết kiệm và thú vị hơn.
+            </div>
+        </section>
+
+        <section class="promo-grid">
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">-20%</span>
+                    <div class="promo-icon">🎟️</div>
+                </div>
+
+                <div class="promo-card-title">Giảm giá vé đầu tuần</div>
+                <div class="promo-card-desc">
+                    Giảm ngay 20% cho tất cả các suất chiếu từ thứ 2 đến thứ 4.
+                    Áp dụng khi đặt vé online trên hệ thống nafCine.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Hạn: 31/12/2026</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">Combo</span>
+                    <div class="promo-icon">🍿</div>
+                </div>
+
+                <div class="promo-card-title">Combo bắp nước siêu tiết kiệm</div>
+                <div class="promo-card-desc">
+                    Mua vé online kèm combo bắp nước để nhận mức giá cực ưu đãi,
+                    phù hợp cho cặp đôi hoặc nhóm bạn đi xem phim.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Áp dụng mỗi ngày</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">Student</span>
+                    <div class="promo-icon">🎓</div>
+                </div>
+
+                <div class="promo-card-title">Ưu đãi sinh viên</div>
+                <div class="promo-card-desc">
+                    Sinh viên được nhận giảm giá đặc biệt khi xuất trình thẻ còn hiệu lực
+                    tại quầy hoặc khi tham gia các ngày ưu đãi riêng.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Áp dụng theo lịch</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">Couple</span>
+                    <div class="promo-icon">💑</div>
+                </div>
+
+                <div class="promo-card-title">Ưu đãi cặp đôi</div>
+                <div class="promo-card-desc">
+                    Mua 2 vé xem phim cùng combo đôi để nhận mức giá hấp dẫn hơn,
+                    cực phù hợp cho những buổi hẹn hò cuối tuần.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Thứ 6 - Chủ nhật</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">Family</span>
+                    <div class="promo-icon">👨‍👩‍👧‍👦</div>
+                </div>
+
+                <div class="promo-card-title">Gói gia đình vui vẻ</div>
+                <div class="promo-card-desc">
+                    Gia đình từ 3 người trở lên sẽ được ưu đãi vé và combo thức ăn,
+                    mang đến trải nghiệm giải trí trọn vẹn cho mọi thành viên.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Cuối tuần</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="promo-card reveal">
+                <div class="promo-top">
+                    <span class="promo-tag">Member</span>
+                    <div class="promo-icon">👑</div>
+                </div>
+
+                <div class="promo-card-title">Quà tặng thành viên</div>
+                <div class="promo-card-desc">
+                    Tích điểm sau mỗi lần đặt vé để đổi voucher, nước miễn phí
+                    hoặc ưu đãi đặc biệt trong các dịp lễ và sinh nhật.
+                </div>
+
+                <div class="promo-card-footer">
+                    <span class="promo-expire">Không giới hạn</span>
+                    <a href="#" class="promo-link">Xem chi tiết</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="member-banner reveal">
+            <div>
+                <div class="member-title">Chương trình khách hàng thân thiết</div>
+                <div class="member-desc">
+                    Đăng ký thành viên nafCine để tích điểm nhanh hơn, nhận voucher sinh nhật,
+                    quà tặng độc quyền và nhiều quyền lợi ưu tiên khác khi mua vé.
+                </div>
+
+                <div class="member-list">
+                    <span class="member-item">✔ Tích điểm mỗi giao dịch</span>
+                    <span class="member-item">✔ Voucher sinh nhật</span>
+                    <span class="member-item">✔ Ưu đãi thành viên</span>
+                    <span class="member-item">✔ Quà tặng đặc biệt</span>
+                </div>
+            </div>
+
+            <div class="member-right">
+                <div class="member-circle">
+                    <strong>VIP</strong>
+                    <span>Member Club</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-title-wrap reveal">
+            <h2 class="section-title">Cách nhận ưu đãi</h2>
+            <div class="section-subtitle">
+                Chỉ vài bước đơn giản là bạn đã có thể áp dụng các chương trình giảm giá trên hệ thống.
+            </div>
+        </section>
+
+        <section class="promo-steps">
+            <div class="step-card reveal">
+                <div class="step-number">1</div>
+                <div class="step-title">Chọn phim và suất chiếu</div>
+                <div class="step-desc">
+                    Truy cập trang chủ, chọn phim yêu thích, rạp chiếu phù hợp và khung giờ mà bạn muốn xem.
+                </div>
+            </div>
+
+            <div class="step-card reveal">
+                <div class="step-number">2</div>
+                <div class="step-title">Áp dụng ưu đãi phù hợp</div>
+                <div class="step-desc">
+                    Chọn chương trình khuyến mãi, combo hoặc ưu đãi thành viên đang áp dụng để tiết kiệm chi phí.
+                </div>
+            </div>
+
+            <div class="step-card reveal">
+                <div class="step-number">3</div>
+                <div class="step-title">Thanh toán và nhận vé</div>
+                <div class="step-desc">
+                    Hoàn tất thanh toán, xác nhận thông tin và nhận vé điện tử hoặc mã đặt vé nhanh chóng.
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const revealItems = document.querySelectorAll(".reveal");
+
+        function revealOnScroll() {
+            revealItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 80;
+
+                if (isVisible) {
+                    setTimeout(() => {
+                        item.classList.add("show");
+                    }, index * 80);
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+    </script>
+}

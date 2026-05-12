@@ -1,0 +1,244 @@
+﻿@model nafCine.Models.Movie
+
+@{
+    ViewData["Title"] = "Sửa phim";
+}
+
+<style>
+    body {
+        background: radial-gradient(circle at top right, rgba(111,66,193,0.22), transparent 30%), radial-gradient(circle at top left, rgba(13,110,253,0.16), transparent 30%), linear-gradient(135deg, #070d1c 0%, #0b1020 48%, #090d18 100%);
+        color: white;
+    }
+
+    .edit-page {
+        min-height: 100vh;
+        padding: 55px 0;
+    }
+
+    .edit-box {
+        max-width: 1050px;
+        margin: auto;
+        border-radius: 30px;
+        padding: 32px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.13);
+        box-shadow: 0 24px 60px rgba(0,0,0,0.38);
+        backdrop-filter: blur(18px);
+    }
+
+    .edit-title {
+        font-size: 36px;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .edit-subtitle {
+        color: #cbd5e1;
+        font-weight: 600;
+        margin-bottom: 28px;
+    }
+
+    .form-label {
+        color: #e5e7eb;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 16px;
+        padding: 12px 14px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.16);
+        color: white;
+        font-weight: 700;
+    }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            color: white;
+            background: rgba(255,255,255,0.14);
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgba(56,189,248,0.14);
+        }
+
+        .form-select option {
+            color: #111827;
+        }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .poster-preview {
+        width: 155px;
+        height: 220px;
+        border-radius: 18px;
+        object-fit: cover;
+        background: #111827;
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+        margin-top: 14px;
+    }
+
+    .btn-area {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+        .btn-area .btn {
+            border-radius: 999px;
+            padding: 12px 26px;
+            font-weight: 900;
+        }
+
+    .text-danger {
+        font-size: 13px;
+        font-weight: 800;
+        margin-top: 5px;
+        display: block;
+    }
+</style>
+
+<div class="edit-page">
+    <div class="container">
+        <div class="edit-box">
+
+            <h1 class="edit-title">Sửa phim</h1>
+            <div class="edit-subtitle">
+                Cập nhật thông tin phim trong hệ thống nafCine.
+            </div>
+
+            <form asp-controller="AdminMovies"
+                  asp-action="Edit"
+                  asp-route-id="@Model.MovieId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="MovieId" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Title" class="form-label">Tên phim</label>
+                        <input asp-for="Title" class="form-control" placeholder="Nhập tên phim" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Genre" class="form-label">Thể loại</label>
+                        <input asp-for="Genre" class="form-control" placeholder="Ví dụ: Hành động, Hoạt hình..." />
+                        <span asp-validation-for="Genre" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Duration" class="form-label">Thời lượng</label>
+                        <input asp-for="Duration" type="number" min="1" class="form-control" placeholder="Nhập số phút" />
+                        <span asp-validation-for="Duration" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ReleaseDate" class="form-label">Ngày khởi chiếu</label>
+                        <input asp-for="ReleaseDate" type="date" class="form-control" />
+                        <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="AgeRating" class="form-label">Độ tuổi</label>
+                        <select asp-for="AgeRating" class="form-select">
+                            <option value="">-- Chọn độ tuổi --</option>
+                            <option value="P">P - Mọi độ tuổi</option>
+                            <option value="K">K - Dưới 13 tuổi có người lớn đi kèm</option>
+                            <option value="T13">T13 - Từ 13 tuổi</option>
+                            <option value="T16">T16 - Từ 16 tuổi</option>
+                            <option value="T18">T18 - Từ 18 tuổi</option>
+                        </select>
+                        <span asp-validation-for="AgeRating" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Status" class="form-label">Trạng thái</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Đang chiếu">Đang chiếu</option>
+                            <option value="Sắp chiếu">Sắp chiếu</option>
+                            <option value="Ngừng chiếu">Ngừng chiếu</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Director" class="form-label">Đạo diễn</label>
+                        <input asp-for="Director" class="form-control" placeholder="Nhập tên đạo diễn" />
+                        <span asp-validation-for="Director" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Actors" class="form-label">Diễn viên</label>
+                        <input asp-for="Actors" class="form-control" placeholder="Nhập danh sách diễn viên" />
+                        <span asp-validation-for="Actors" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="PosterImageUrl" class="form-label">Poster chính</label>
+                        <input asp-for="PosterImageUrl" class="form-control" placeholder="/images/movies/conan.png" />
+                        <span asp-validation-for="PosterImageUrl" class="text-danger"></span>
+
+                        <img src="@Model.PosterImageUrl"
+                             class="poster-preview"
+                             alt="@Model.Title"
+                             onerror="this.src='/images/movies/no-image.png';" />
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="PosterUrl" class="form-label">Poster phụ</label>
+                        <input asp-for="PosterUrl" class="form-control" placeholder="/images/movies/conan.png" />
+                        <span asp-validation-for="PosterUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="TrailerUrl" class="form-label">Trailer URL</label>
+                        <input asp-for="TrailerUrl" class="form-control" placeholder="Dán link trailer nếu có" />
+                        <span asp-validation-for="TrailerUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="Description" class="form-label">Mô tả phim</label>
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  placeholder="Nhập mô tả phim"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="btn-area">
+                    <button type="submit" class="btn btn-warning">
+                        Lưu thay đổi
+                    </button>
+
+                    <a asp-controller="AdminMovies"
+                           asp-action="Index"
+                           class="btn btn-outline-light">
+                        Quay lại danh sách
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -3,6 +3,58 @@
   "WorkspaceRootPath": "C:\\Users\\Asus\\Downloads\\BookingMovie\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminmovies\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\adminmovies\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\adminmoviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\adminmoviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminmovies\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\adminmovies\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\home\\event.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\home\\event.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\home\\promotion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\home\\promotion.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\movie\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\movie\\search.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\admin\\adminmovies\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\admin\\adminmovies\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -35,28 +87,12 @@
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\booking\\mytickets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\booking\\mytickets.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\movie\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\movie\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\moviecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminshowtimes\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -75,24 +111,12 @@
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\adminshowtimescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminmovies\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\adminmovies\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\admin\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\admin\\adminmovies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\adminmoviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\adminmoviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\admincontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -117,10 +141,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\controllers\\adminbookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:controllers\\adminbookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|solutionrelative:views\\booking\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8525FFBC-B383-4813-81DF-FDF2130E0FB6}|BookingMovie.csproj|c:\\users\\asus\\downloads\\bookingmovie\\views\\booking\\success.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -186,29 +206,151 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminMovies\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Edit.cshtml",
+              "RelativeToolTip": "Views\\AdminMovies\\Edit.cshtml",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAuwPMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T08:42:45.568Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAE4DAAAAAAAAAAAuwGEDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T17:33:19.41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAPUBAAAAAAAAAAAuwAgCAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T19:14:26.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminMovies\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Create.cshtml",
+              "RelativeToolTip": "Views\\AdminMovies\\Create.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAqwAEBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T23:44:47.41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminMovies\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Index.cshtml",
+              "RelativeToolTip": "Views\\AdminMovies\\Index.cshtml",
+              "ViewState": "AgIAAIACAAAAAAAAAAAuwIICAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T20:03:25.259Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Payment.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Payment.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Payment.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Payment.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Payment.cshtml",
+              "ViewState": "AgIAALYBAAAAAAAAAAAuwMkBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T18:45:56.424Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminMoviesController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminMoviesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminMoviesController.cs",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminMoviesController.cs",
+              "RelativeToolTip": "Controllers\\AdminMoviesController.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAADwv7QAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T19:48:14.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAFACAAAAAAAAAAAuwGMCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T07:14:32.241Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Event.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Event.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Event.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Event.cshtml",
+              "RelativeToolTip": "Views\\Home\\Event.cshtml",
+              "ViewState": "AgIAADwCAAAAAAAAAAAuwE8CAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T07:13:41.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Promotion.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Promotion.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Promotion.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Promotion.cshtml",
+              "RelativeToolTip": "Views\\Home\\Promotion.cshtml",
+              "ViewState": "AgIAANcCAAAAAAAAAADwvwIDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T07:13:11.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
               "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\HomeController.cs",
               "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAkwDMAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAADwAAAAAAAAAAAA0wFcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-11T17:32:55.592Z",
               "EditorCaption": ""
@@ -216,71 +358,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAIBAAAAAAAAAADwvycBAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T17:33:19.41Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Controllers\\AccountController.cs",
-              "ViewState": "AgIAAJ4AAAAAAAAAAAAowKIAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-11T15:25:27.978Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-11T15:02:08.309Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Register.cshtml",
-              "RelativeToolTip": "Views\\Account\\Register.cshtml",
-              "ViewState": "AgIAALYAAAAAAAAAAADwv9sAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-12T00:08:00.734Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-11T15:48:07.769Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Admin\\AdminMovies\\Edit.cshtml",
               "RelativeDocumentMoniker": "Views\\Admin\\AdminMovies\\Edit.cshtml",
@@ -293,94 +370,52 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "BookingController.cs",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\BookingController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\BookingController.cs",
-              "RelativeToolTip": "Controllers\\BookingController.cs",
-              "ViewState": "AgIAAAgBAAAAAAAAAAAewBIBAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-11T15:25:10.768Z",
-              "EditorCaption": ""
+              "DocumentIndex": 14,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-11T15:48:07.769Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 19,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\AdminMovies\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Index.cshtml",
-              "RelativeToolTip": "Views\\AdminMovies\\Index.cshtml",
-              "ViewState": "AgIAADkAAAAAAAAAAAAUwEQAAAAGAAAAAAAAAA==",
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAALYAAAAAAAAAAADwv9sAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T20:03:25.259Z",
+              "WhenOpened": "2026-05-12T00:08:00.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Search.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Movie\\Search.cshtml",
+              "RelativeDocumentMoniker": "Views\\Movie\\Search.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Movie\\Search.cshtml",
+              "RelativeToolTip": "Views\\Movie\\Search.cshtml",
+              "ViewState": "AgIAAJQAAAAAAAAAAADwv7kAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T06:57:24.589Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Review.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Review.cshtml",
-              "RelativeDocumentMoniker": "Views\\Booking\\Review.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Review.cshtml",
-              "RelativeToolTip": "Views\\Booking\\Review.cshtml",
-              "ViewState": "AgIAACUBAAAAAAAAAAAewC8BAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T18:53:47.016Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Login.cshtml",
-              "RelativeToolTip": "Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAAMsAAAAAAAAAAAAowNUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-12T00:14:31.469Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Views\\AdminShowtimes\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Edit.cshtml",
-              "RelativeToolTip": "Views\\AdminShowtimes\\Edit.cshtml",
-              "ViewState": "AgIAAJkAAAAAAAAAAAAowJ8AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T23:55:17.574Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAANUAAAAAAAAAAAAtwNwAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T19:14:26.521Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "MyTickets.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\MyTickets.cshtml",
-              "RelativeDocumentMoniker": "Views\\Booking\\MyTickets.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\MyTickets.cshtml",
-              "RelativeToolTip": "Views\\Booking\\MyTickets.cshtml",
-              "ViewState": "AgIAADsBAAAAAAAAAADwv2ABAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-12T00:01:27.193Z",
-              "EditorCaption": ""
+              "DocumentIndex": 15,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T15:02:08.309Z"
             },
             {
               "$type": "Document",
@@ -390,14 +425,86 @@
               "RelativeDocumentMoniker": "Controllers\\MovieController.cs",
               "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\MovieController.cs",
               "RelativeToolTip": "Controllers\\MovieController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAADwv0IAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-11T18:04:40.433Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 18,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAowKIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T15:25:27.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Controllers\\BookingController.cs",
+              "ViewState": "AgIAAAgBAAAAAAAAAAAewBIBAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-11T15:25:10.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Review.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Review.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Review.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Review.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Review.cshtml",
+              "ViewState": "AgIAACUBAAAAAAAAAAAewC8BAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T18:53:47.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAowNUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T00:14:31.469Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminShowtimes\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Edit.cshtml",
+              "RelativeToolTip": "Views\\AdminShowtimes\\Edit.cshtml",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAowJ8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T23:55:17.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MyTickets.cshtml",
+              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\MyTickets.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\MyTickets.cshtml",
+              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\MyTickets.cshtml",
+              "RelativeToolTip": "Views\\Booking\\MyTickets.cshtml",
+              "ViewState": "AgIAADsBAAAAAAAAAADwv2ABAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T00:01:27.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Movie\\Details.cshtml",
               "RelativeDocumentMoniker": "Views\\Movie\\Details.cshtml",
@@ -405,25 +512,11 @@
               "RelativeToolTip": "Views\\Movie\\Details.cshtml",
               "ViewState": "AgIAAEQBAAAAAAAAAADwv2ABAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T18:05:07.001Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-11T18:05:07.001Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Create.cshtml",
-              "RelativeDocumentMoniker": "Views\\AdminMovies\\Create.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminMovies\\Create.cshtml",
-              "RelativeToolTip": "Views\\AdminMovies\\Create.cshtml",
-              "ViewState": "AgIAAPcAAAAAAAAAAAAqwAEBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T23:44:47.41Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 26,
               "Title": "AdminShowtimesController.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminShowtimesController.cs",
               "RelativeDocumentMoniker": "Controllers\\AdminShowtimesController.cs",
@@ -431,12 +524,11 @@
               "RelativeToolTip": "Controllers\\AdminShowtimesController.cs",
               "ViewState": "AgIAAKoAAAAAAAAAAADwv8YAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-11T23:52:46.847Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-11T23:52:46.847Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 25,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\AdminShowtimes\\Index.cshtml",
@@ -444,12 +536,11 @@
               "RelativeToolTip": "Views\\AdminShowtimes\\Index.cshtml",
               "ViewState": "AgIAALkBAAAAAAAAAADwv94BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T23:54:02.977Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-11T23:54:02.977Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 24,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminShowtimes\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\AdminShowtimes\\Create.cshtml",
@@ -457,12 +548,11 @@
               "RelativeToolTip": "Views\\AdminShowtimes\\Create.cshtml",
               "ViewState": "AgIAAHkAAAAAAAAAAADwv54AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T23:54:43.245Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-11T23:54:43.245Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 28,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Admin\\AdminMovies\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Admin\\AdminMovies\\Index.cshtml",
@@ -474,7 +564,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 27,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Admin\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Admin\\Index.cshtml",
@@ -486,19 +576,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "AdminMoviesController.cs",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminMoviesController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AdminMoviesController.cs",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminMoviesController.cs",
-              "RelativeToolTip": "Controllers\\AdminMoviesController.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAqwAgAAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-11T19:48:14.921Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 29,
               "Title": "AdminControllers.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminControllers.cs",
               "RelativeDocumentMoniker": "Controllers\\AdminControllers.cs",
@@ -510,7 +588,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 30,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Admin\\AdminMovies\\Create.cshtml",
               "RelativeDocumentMoniker": "Views\\Admin\\AdminMovies\\Create.cshtml",
@@ -522,7 +600,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 32,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminBookings\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\AdminBookings\\Index.cshtml",
@@ -534,7 +612,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 31,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Admin\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "Views\\Admin\\Dashboard.cshtml",
@@ -546,7 +624,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 33,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\AdminBookings\\Details.cshtml",
               "RelativeDocumentMoniker": "Views\\AdminBookings\\Details.cshtml",
@@ -558,7 +636,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 34,
               "Title": "AdminBookingsController.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Controllers\\AdminBookingsController.cs",
               "RelativeDocumentMoniker": "Controllers\\AdminBookingsController.cs",
@@ -570,7 +648,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 39,
               "Title": "Room.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Room.cs",
               "RelativeDocumentMoniker": "Models\\Room.cs",
@@ -582,7 +660,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 38,
               "Title": "BookingSeat.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\BookingSeat.cs",
               "RelativeDocumentMoniker": "Models\\BookingSeat.cs",
@@ -594,19 +672,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "Payment.cshtml",
-              "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Payment.cshtml",
-              "RelativeDocumentMoniker": "Views\\Booking\\Payment.cshtml",
-              "ToolTip": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Payment.cshtml",
-              "RelativeToolTip": "Views\\Booking\\Payment.cshtml",
-              "ViewState": "AgIAADoBAAAAAAAAAAAqwEIBAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-05-11T18:45:56.424Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 35,
               "Title": "Success.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\Success.cshtml",
               "RelativeDocumentMoniker": "Views\\Booking\\Success.cshtml",
@@ -618,7 +684,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 36,
               "Title": "SelectSeats.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\SelectSeats.cshtml",
               "RelativeDocumentMoniker": "Views\\Booking\\SelectSeats.cshtml",
@@ -630,7 +696,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 37,
               "Title": "SelectShowtime.cshtml",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Views\\Booking\\SelectShowtime.cshtml",
               "RelativeDocumentMoniker": "Views\\Booking\\SelectShowtime.cshtml",
@@ -642,7 +708,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 43,
               "Title": "Payment.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Payment.cs",
               "RelativeDocumentMoniker": "Models\\Payment.cs",
@@ -654,7 +720,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 40,
               "Title": "Showtime.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Showtime.cs",
               "RelativeDocumentMoniker": "Models\\Showtime.cs",
@@ -666,7 +732,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 42,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
@@ -678,7 +744,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 44,
               "Title": "Booking.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Booking.cs",
               "RelativeDocumentMoniker": "Models\\Booking.cs",
@@ -690,7 +756,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 45,
               "Title": "Seat.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Seat.cs",
               "RelativeDocumentMoniker": "Models\\Seat.cs",
@@ -702,7 +768,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 41,
               "Title": "RegisterViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\ViewModels\\RegisterViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ViewModels\\RegisterViewModel.cs",
@@ -714,7 +780,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 46,
               "Title": "NafCinemaContext.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\NafCinemaContext.cs",
               "RelativeDocumentMoniker": "Models\\NafCinemaContext.cs",
@@ -726,7 +792,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 48,
               "Title": "Movie.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Movie.cs",
               "RelativeDocumentMoniker": "Models\\Movie.cs",
@@ -738,7 +804,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 47,
               "Title": "Cinema.cs",
               "DocumentMoniker": "C:\\Users\\Asus\\Downloads\\BookingMovie\\Models\\Cinema.cs",
               "RelativeDocumentMoniker": "Models\\Cinema.cs",

@@ -12,21 +12,27 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
+    <!-- Icon Facebook, TikTok, YouTube -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
     <style>
             body {
                 font-family: 'Roboto', sans-serif;
                 background: #f8f9fa;
+                margin: 0;
             }
 
             .main-navbar {
-                background: linear-gradient(135deg, #07111f, #111827);
-                box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-                padding: 12px 0;
+                background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 28%), linear-gradient(135deg, #07111f, #111827);
+                box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+                padding: 14px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
             }
 
             .navbar-brand {
                 font-weight: 900;
-                font-size: 26px;
+                font-size: 28px;
                 color: #fff !important;
                 letter-spacing: 1px;
             }
@@ -37,10 +43,10 @@
 
             .navbar-nav .nav-link {
                 color: #e5e7eb !important;
-                font-weight: 700;
-                margin: 0 4px;
+                font-weight: 800;
+                margin: 0 3px;
                 border-radius: 999px;
-                padding: 8px 14px !important;
+                padding: 9px 14px !important;
                 transition: 0.25s ease;
             }
 
@@ -62,7 +68,7 @@
 
             .user-name {
                 color: #93c5fd !important;
-                font-weight: 800;
+                font-weight: 900;
             }
 
             .logout-form {
@@ -71,41 +77,215 @@
 
             .logout-btn {
                 color: #e5e7eb !important;
-                font-weight: 700;
+                font-weight: 800;
                 border: none;
                 background: transparent;
                 border-radius: 999px;
-                padding: 8px 14px;
+                padding: 9px 14px;
                 transition: 0.25s ease;
                 line-height: 1.5;
             }
 
                 .logout-btn:hover {
                     color: #fff !important;
-                    background: rgba(239, 68, 68, 0.28);
+                    background: rgba(239,68,68,0.28);
                     transform: translateY(-2px);
                 }
+
+            .search-form {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-left: 12px;
+            }
+
+            .search-input {
+                border-radius: 999px;
+                border: 1px solid rgba(255,255,255,0.16);
+                background: rgba(255,255,255,0.1);
+                color: white;
+                padding: 10px 16px;
+                min-width: 220px;
+                font-weight: 700;
+                outline: none;
+                transition: 0.25s ease;
+            }
+
+                .search-input::placeholder {
+                    color: #cbd5e1;
+                }
+
+                .search-input:focus {
+                    background: rgba(255,255,255,0.16);
+                    border-color: #38bdf8;
+                    box-shadow: 0 0 0 4px rgba(56,189,248,0.14);
+                }
+
+            .search-btn {
+                border-radius: 999px;
+                padding: 10px 17px;
+                font-weight: 900;
+                white-space: nowrap;
+            }
 
             main {
                 min-height: 75vh;
             }
 
             .site-footer {
-                background: #07111f;
+                background: radial-gradient(circle at top right, rgba(56,189,248,0.14), transparent 30%), linear-gradient(135deg, #07111f, #111827);
                 color: #cbd5e1;
-                padding: 20px 0;
-                margin-top: 50px;
+                padding: 48px 0 20px;
+                margin-top: 0;
+                border-top: 1px solid rgba(255,255,255,0.08);
             }
 
-                .site-footer a {
+            .footer-grid {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1fr 1fr;
+                gap: 28px;
+            }
+
+            .footer-logo {
+                font-size: 30px;
+                font-weight: 900;
+                color: white;
+                margin-bottom: 12px;
+            }
+
+                .footer-logo span {
                     color: #38bdf8;
-                    text-decoration: none;
-                    font-weight: 700;
                 }
 
-                    .site-footer a:hover {
-                        color: #fff;
-                    }
+            .footer-desc {
+                line-height: 1.8;
+                font-weight: 650;
+                color: #cbd5e1;
+            }
+
+            .site-footer h5 {
+                color: white;
+                font-weight: 900;
+                margin-bottom: 16px;
+            }
+
+            .site-footer a {
+                display: block;
+                color: #cbd5e1;
+                text-decoration: none;
+                margin-bottom: 10px;
+                font-weight: 700;
+                transition: 0.2s ease;
+            }
+
+                .site-footer a:hover {
+                    color: #38bdf8;
+                    transform: translateX(4px);
+                }
+
+            .footer-info p {
+                margin-bottom: 9px;
+                font-weight: 650;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .social-logo {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                color: white !important;
+                text-decoration: none !important;
+                font-size: 23px;
+                box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+                border: 1px solid rgba(255,255,255,0.16);
+                transition: 0.25s ease;
+                margin-bottom: 0 !important;
+                user-select: none;
+            }
+
+                .social-logo:hover {
+                    transform: translateY(-6px) scale(1.08);
+                    box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+                    color: white !important;
+                }
+
+            .facebook-logo {
+                background: #1877f2;
+            }
+
+            .zalo-logo {
+                background: #0068ff;
+                font-size: 13px;
+                font-weight: 900;
+                font-family: Arial, sans-serif;
+            }
+
+            .tiktok-logo {
+                background: linear-gradient(135deg, #111827, #ff0050);
+            }
+
+            .youtube-logo {
+                background: #ff0000;
+            }
+
+            .footer-bottom {
+                border-top: 1px solid rgba(255,255,255,0.12);
+                margin-top: 34px;
+                padding-top: 18px;
+                text-align: center;
+                color: #94a3b8;
+                font-weight: 700;
+            }
+
+            @@media (max-width: 1200px) {
+                .search-form {
+                    width: 100%;
+                    margin-left: 0;
+                    margin-top: 12px;
+                }
+
+                .search-input {
+                    width: 100%;
+                    min-width: unset;
+                }
+            }
+
+            @@media (max-width: 992px) {
+                .footer-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .navbar-nav .nav-link {
+                    margin-top: 6px;
+                }
+            }
+
+            @@media (max-width: 576px) {
+                .footer-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .navbar-brand {
+                    font-size: 24px;
+                }
+
+                .search-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .search-btn {
+                    width: 100%;
+                }
+            }
     </style>
 
     @RenderSection("Styles", required: false)
@@ -113,7 +293,7 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+        <nav class="navbar navbar-expand-xl navbar-dark main-navbar">
             <div class="container">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">
                     naf<span>Cine</span>
@@ -131,56 +311,39 @@
 
                 <div class="collapse navbar-collapse" id="mainNavbar">
 
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
                         {
-                            if (User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">
-                                        Dashboard
-                                        <span class="admin-badge">Admin</span>
-                                    </a>
-                                </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">
+                                    Dashboard
+                                    <span class="admin-badge">Admin</span>
+                                </a>
+                            </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="AdminMovies" asp-action="Index">
-                                        Quản lý phim
-                                    </a>
-                                </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="AdminMovies" asp-action="Index">
+                                    Quản lý phim
+                                </a>
+                            </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="AdminBookings" asp-action="Index">
-                                        Quản lý vé
-                                    </a>
-                                </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="AdminBookings" asp-action="Index">
+                                    Quản lý vé
+                                </a>
+                            </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="AdminShowtimes" asp-action="Index">
-                                        Quản lý suất chiếu
-                                    </a>
-                                </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="AdminShowtimes" asp-action="Index">
+                                    Quản lý suất chiếu
+                                </a>
+                            </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Home" asp-action="Index">
-                                        Xem trang User
-                                    </a>
-                                </li>
-                            }
-                            else
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Home" asp-action="Index">
-                                        Trang chủ
-                                    </a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Booking" asp-action="MyTickets">
-                                        Vé của tôi
-                                    </a>
-                                </li>
-                            }
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                    Xem trang User
+                                </a>
+                            </li>
                         }
                         else
                         {
@@ -189,10 +352,61 @@
                                     Trang chủ
                                 </a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Movie" asp-action="Search">
+                                    Phim
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Promotion">
+                                    Khuyến mãi
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Event">
+                                    Tổ chức sự kiện
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="About">
+                                    Giới thiệu
+                                </a>
+                            </li>
+
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Booking" asp-action="MyTickets">
+                                        Vé của tôi
+                                    </a>
+                                </li>
+                            }
                         }
                     </ul>
 
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    @if (!(User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin")))
+                    {
+                        <form asp-controller="Movie"
+                              asp-action="Search"
+                              method="get"
+                              class="search-form">
+                            <input name="q"
+                                   class="search-input"
+                                   type="search"
+                                   placeholder="Tìm phim..."
+                                   value="@Context.Request.Query["q"]" />
+
+                            <button class="btn btn-primary search-btn" type="submit">
+                                Tìm
+                            </button>
+                        </form>
+                    }
+
+                    <ul class="navbar-nav ms-xl-auto mb-2 mb-xl-0 align-items-xl-center">
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
@@ -240,9 +454,61 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container text-center">
-            &copy; 2025 - nafCine -
-            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div>
+                    <div class="footer-logo">naf<span>Cine</span></div>
+                    <p class="footer-desc">
+                        Hệ thống đặt vé xem phim trực tuyến, hỗ trợ chọn phim,
+                        chọn rạp, chọn suất chiếu, chọn ghế và thanh toán nhanh chóng.
+                    </p>
+                </div>
+
+                <div>
+                    <h5>Liên kết</h5>
+                    <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <a asp-controller="Movie" asp-action="Search">Phim đang chiếu</a>
+                    <a asp-controller="Home" asp-action="Promotion">Khuyến mãi</a>
+                    <a asp-controller="Home" asp-action="Event">Tổ chức sự kiện</a>
+                    <a asp-controller="Home" asp-action="About">Giới thiệu</a>
+                </div>
+
+                <div class="footer-info">
+                    <h5>Hỗ trợ khách hàng</h5>
+                    <p>Email: support@nafcine.vn</p>
+                    <p>Hotline: 1900 9999</p>
+                    <p>Thời gian: 8:00 - 22:00</p>
+                    <p>Địa chỉ: TP.HCM</p>
+                </div>
+
+                <div>
+                    <h5>Theo dõi chúng tôi</h5>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-logo facebook-logo" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" class="social-logo zalo-logo" title="Zalo">
+                            Zalo
+                        </a>
+
+                        <a href="#" class="social-logo tiktok-logo" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                        <a href="#" class="social-logo youtube-logo" title="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2025 - nafCine. All rights reserved.
+            </div>
         </div>
     </footer>
 

@@ -1,0 +1,592 @@
+﻿@{
+    ViewData["Title"] = "Tổ chức sự kiện";
+}
+
+@section Styles {
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(13,110,253,.22), transparent 28%),
+                radial-gradient(circle at top right, rgba(139,92,246,.22), transparent 32%),
+                linear-gradient(135deg, #050b18, #091224 48%, #07111f);
+            color: white;
+        }
+
+        .event-page {
+            min-height: 100vh;
+            padding: 55px 0 90px;
+            overflow: hidden;
+        }
+
+        .event-hero {
+            min-height: 430px;
+            border-radius: 36px;
+            padding: 46px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 32px;
+            align-items: center;
+            background:
+                linear-gradient(135deg, rgba(13,110,253,.25), rgba(139,92,246,.25)),
+                rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.14);
+            box-shadow: 0 30px 80px rgba(0,0,0,.45);
+            backdrop-filter: blur(18px);
+            margin-bottom: 38px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-hero::before {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            right: -90px;
+            top: -90px;
+            background: #8b5cf6;
+            filter: blur(100px);
+            opacity: .35;
+            animation: floatLight 6s ease-in-out infinite;
+        }
+
+        @@keyframes floatLight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(24px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.18);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 58px;
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .hero-desc {
+            color: #dbe4f0;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 720px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions .btn {
+            border-radius: 999px;
+            padding: 13px 25px;
+            font-weight: 900;
+            transition: .25s;
+        }
+
+        .hero-actions .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .visual-box {
+            min-height: 145px;
+            border-radius: 28px;
+            padding: 24px;
+            background: rgba(255,255,255,.11);
+            border: 1px solid rgba(255,255,255,.15);
+            box-shadow: 0 20px 45px rgba(0,0,0,.25);
+            transition: .3s;
+        }
+
+        .visual-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(56,189,248,.45);
+        }
+
+        .visual-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .visual-title {
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .section-head {
+            text-align: center;
+            margin: 45px 0 32px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 90px;
+            height: 5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+            position: absolute;
+            left: 50%;
+            bottom: -13px;
+            transform: translateX(-50%);
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .event-card {
+            position: relative;
+            min-height: 265px;
+            border-radius: 30px;
+            padding: 28px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.13);
+            box-shadow: 0 22px 55px rgba(0,0,0,.28);
+            overflow: hidden;
+            transition: .35s;
+        }
+
+        .event-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,.14), transparent);
+            transform: translateX(-100%);
+            transition: .7s;
+        }
+
+        .event-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .event-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(56,189,248,.42);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: linear-gradient(135deg, #0d6efd, #8b5cf6);
+            margin-bottom: 18px;
+            box-shadow: 0 12px 28px rgba(13,110,253,.28);
+        }
+
+        .card-title {
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            color: #dbe4f0;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .card-tags span {
+            padding: 8px 11px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.11);
+            border: 1px solid rgba(255,255,255,.12);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .step {
+            border-radius: 26px;
+            padding: 26px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.12);
+            transition: .3s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            border-color: rgba(250,204,21,.38);
+        }
+
+        .step-number {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .step-title {
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            color: #dbe4f0;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .contact-box {
+            margin-top: 48px;
+            border-radius: 34px;
+            padding: 38px;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 28px;
+            background:
+                linear-gradient(135deg, rgba(34,197,94,.18), rgba(13,110,253,.16)),
+                rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.13);
+            box-shadow: 0 24px 65px rgba(0,0,0,.32);
+        }
+
+        .contact-title {
+            font-size: 34px;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .contact-text {
+            color: #dbe4f0;
+            line-height: 1.8;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .contact-line {
+            padding: 15px 16px;
+            border-radius: 18px;
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.12);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .event-form {
+            border-radius: 26px;
+            padding: 24px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+
+        .event-form label {
+            font-weight: 900;
+            margin-bottom: 7px;
+        }
+
+        .event-form .form-control,
+        .event-form .form-select {
+            border-radius: 15px;
+            padding: 12px 14px;
+            background: rgba(255,255,255,.11);
+            border: 1px solid rgba(255,255,255,.15);
+            color: white;
+            font-weight: 700;
+        }
+
+        .event-form .form-control::placeholder {
+            color: #cbd5e1;
+        }
+
+        .event-form option {
+            color: #111827;
+        }
+
+        .event-form .btn {
+            border-radius: 999px;
+            padding: 13px;
+            font-weight: 900;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: .75s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @@media (max-width: 1200px) {
+            .event-hero,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .event-hero {
+                padding: 32px 24px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .hero-visual,
+            .event-grid,
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 31px;
+            }
+
+            .contact-box {
+                padding: 26px;
+            }
+        }
+    </style>
+}
+
+<div class="event-page">
+    <div class="container">
+
+        <section class="event-hero reveal">
+            <div class="hero-content">
+                <div class="hero-badge">🎬 Dịch vụ sự kiện tại rạp</div>
+
+                <h1 class="hero-title">Tổ chức sự kiện tại nafCine</h1>
+
+                <div class="hero-desc">
+                    Thuê phòng chiếu riêng, tổ chức sinh nhật, họp lớp, workshop, talkshow,
+                    ra mắt sản phẩm và sự kiện doanh nghiệp trong không gian điện ảnh hiện đại.
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#contactEvent" class="btn btn-warning">Liên hệ tư vấn</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light">Xem phim đang chiếu</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-box">
+                    <div class="visual-icon">🎥</div>
+                    <div class="visual-title">Phòng chiếu riêng</div>
+                </div>
+
+                <div class="visual-box">
+                    <div class="visual-icon">🎂</div>
+                    <div class="visual-title">Sinh nhật</div>
+                </div>
+
+                <div class="visual-box">
+                    <div class="visual-icon">💼</div>
+                    <div class="visual-title">Doanh nghiệp</div>
+                </div>
+
+                <div class="visual-box">
+                    <div class="visual-icon">🎤</div>
+                    <div class="visual-title">Workshop</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-head reveal">
+            <h2 class="section-title">Dịch vụ nổi bật</h2>
+        </section>
+
+        <section class="event-grid">
+            <div class="event-card reveal">
+                <div class="card-icon">🎥</div>
+                <div class="card-title">Thuê phòng chiếu riêng</div>
+                <div class="card-desc">
+                    Không gian riêng tư, màn hình lớn, âm thanh sống động, phù hợp cho nhóm bạn hoặc lớp học.
+                </div>
+                <div class="card-tags">
+                    <span>Phòng riêng</span>
+                    <span>Âm thanh lớn</span>
+                    <span>Linh hoạt</span>
+                </div>
+            </div>
+
+            <div class="event-card reveal">
+                <div class="card-icon">🎂</div>
+                <div class="card-title">Sinh nhật & họp nhóm</div>
+                <div class="card-desc">
+                    Tổ chức sinh nhật, họp lớp, buổi gặp mặt thân mật trong không gian điện ảnh hiện đại.
+                </div>
+                <div class="card-tags">
+                    <span>Combo</span>
+                    <span>Check-in</span>
+                    <span>Không gian riêng</span>
+                </div>
+            </div>
+
+            <div class="event-card reveal">
+                <div class="card-icon">💼</div>
+                <div class="card-title">Sự kiện doanh nghiệp</div>
+                <div class="card-desc">
+                    Phù hợp cho training, hội thảo, ra mắt sản phẩm, truyền thông nội bộ hoặc team building.
+                </div>
+                <div class="card-tags">
+                    <span>Workshop</span>
+                    <span>Training</span>
+                    <span>Ra mắt sản phẩm</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-head reveal">
+            <h2 class="section-title">Quy trình đặt sự kiện</h2>
+        </section>
+
+        <section class="timeline">
+            <div class="step reveal">
+                <div class="step-number">1</div>
+                <div class="step-title">Gửi yêu cầu</div>
+                <div class="step-desc">Chọn loại sự kiện, ngày tổ chức và số lượng người tham gia.</div>
+            </div>
+
+            <div class="step reveal">
+                <div class="step-number">2</div>
+                <div class="step-title">Tư vấn gói</div>
+                <div class="step-desc">nafCine tư vấn phòng, suất, combo và chi phí phù hợp.</div>
+            </div>
+
+            <div class="step reveal">
+                <div class="step-number">3</div>
+                <div class="step-title">Xác nhận lịch</div>
+                <div class="step-desc">Thống nhất lịch, nội dung trình chiếu và yêu cầu hỗ trợ.</div>
+            </div>
+
+            <div class="step reveal">
+                <div class="step-number">4</div>
+                <div class="step-title">Tổ chức</div>
+                <div class="step-desc">Khách hàng đến rạp và trải nghiệm sự kiện theo lịch đã đặt.</div>
+            </div>
+        </section>
+
+        <section id="contactEvent" class="contact-box reveal">
+            <div>
+                <div class="contact-title">Liên hệ đặt sự kiện</div>
+                <div class="contact-text">
+                    Để được tư vấn nhanh, hãy để lại thông tin hoặc gọi trực tiếp hotline.
+                </div>
+
+                <div class="contact-line">📞 Hotline: 1900 9999</div>
+                <div class="contact-line">✉ Email: event@nafcine.vn</div>
+                <div class="contact-line">⏰ Hỗ trợ: 8:00 - 22:00</div>
+            </div>
+
+            <div class="event-form">
+                <form onsubmit="event.preventDefault(); alert('Thông tin đã được ghi nhận. nafCine sẽ liên hệ lại với bạn!');">
+                    <div class="mb-3">
+                        <label class="form-label">Họ tên</label>
+                        <input class="form-control" placeholder="Nhập họ tên" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <input class="form-control" placeholder="Nhập số điện thoại" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Loại sự kiện</label>
+                        <select class="form-select" required>
+                            <option value="">-- Chọn loại sự kiện --</option>
+                            <option>Thuê phòng chiếu riêng</option>
+                            <option>Sinh nhật & họp nhóm</option>
+                            <option>Sự kiện doanh nghiệp</option>
+                            <option>Workshop / Talkshow</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Gửi thông tin tư vấn
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const revealItems = document.querySelectorAll(".reveal");
+
+        function revealOnScroll() {
+            revealItems.forEach((item, index) => {
+                const rect = item.getBoundingClientRect();
+
+                if (rect.top < window.innerHeight - 80) {
+                    setTimeout(() => {
+                        item.classList.add("show");
+                    }, index * 80);
+                }
+            });
+        }
+
+        window.addEventListener("load", revealOnScroll);
+        window.addEventListener("scroll", revealOnScroll);
+    </script>
+}
